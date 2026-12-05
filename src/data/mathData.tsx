@@ -606,7 +606,7 @@ export const practiceBank: Record<ChapterId, PracticeQuestion[]> = {
       type: 'frac',
       num: '-3',
       den: '2',
-      hint: 'عدد مخلوط ۲ و ۱/۴ را به کسر ۹/۴ تبدیل کنید و در معکوس -2/3 ضرب کنید.',
+      hint: 'عدد مخلوط 2 1/4 را به کسر 9/4 تبدیل کنید و در معکوس -3/2 ضرب کنید.',
       explain: <><MathBox><Frac num="9" den="4" /> <span>×</span> <Frac num="-2" den="3" /> <span>=</span> <Frac num="-3" den="2" /></MathBox>.</>,
     },
     {

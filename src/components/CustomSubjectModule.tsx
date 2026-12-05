@@ -81,9 +81,15 @@ import {
   type AudioCandidateItem,
   type LoadedAudioMap,
 } from '../utils/audioMatcher';
-import { areCourseAnswersEqual, normalizeMathLiveInput, toPersianDigits } from '../utils/mathHelpers';
+import {
+  areCourseAnswersEqual,
+  gcd,
+  normalizeMathLiveInput,
+  toPersianDigits,
+} from '../utils/mathHelpers';
 import { detectPlatformEnv, saveTextFileForUser } from '../utils/androidSupport';
 import { BidiText } from './MathPrimitives';
+import { FractionAnswerInput } from './FractionAnswerInput';
 import { AudioTrackCard, speakEnglishText } from './AudioTrackPlayer';
 import {
   PrintableWorksheetModal,
@@ -1285,6 +1291,51 @@ export function CustomSubjectModule({
     const raw = override ?? inputs[key] ?? '';
     if (!raw.trim()) return;
 
+    const expectsPersianWord = activeEx.acceptedAnswers.some((a) =>
+      /[\u0621-\u064A\u067E\u0686\u0698\u06A9\u06AF\u06CC]/.test(a)
+    );
+    const expectsFraction =
+      activeEx.type !== 'mcq' &&
+      !expectsPersianWord &&
+      activeEx.acceptedAnswers.some((a) => /^\s*-?\d+\s*\/\s*-?\d+\s*$/.test(a.trim()));
+
+    if (expectsFraction) {
+      const cleaned = normalizeMathLiveInput(raw).replace(/\s+/g, '');
+      const fracParts = cleaned.match(/^(-?\d+)?\/(-?\d+)?$/);
+      if (!cleaned.includes('/') || !fracParts || !fracParts[1] || !fracParts[2]) {
+        setFeedback((p) => ({
+          ...p,
+          [key]: { ok: false, msg: 'لطفاً هم صورت و هم مخرج کسر را کامل وارد کنید.' },
+        }));
+        return;
+      }
+      const n = Number(fracParts[1]);
+      const d = Number(fracParts[2]);
+      if (d === 0) {
+        setFeedback((p) => ({
+          ...p,
+          [key]: { ok: false, msg: 'مخرج کسر نمی‌تواند صفر باشد!' },
+        }));
+        return;
+      }
+      if (
+        activeEx.prompt.includes('ساده‌ترین') &&
+        areCourseAnswersEqual(cleaned, activeEx.acceptedAnswers) &&
+        Number.isInteger(n) &&
+        Number.isInteger(d) &&
+        gcd(Math.abs(n), Math.abs(d)) > 1
+      ) {
+        setFeedback((p) => ({
+          ...p,
+          [key]: {
+            ok: false,
+            msg: 'مقدار کسر درست است، اما هنوز ساده‌ترین حالت نیست! صورت و مخرج را بر ب.م.م آن‌ها تقسیم کنید.',
+          },
+        }));
+        return;
+      }
+    }
+
     let ok = false;
     if (activeEx.type === 'mcq' && activeEx.options && activeEx.ansIndex !== undefined) {
       const expectedOpt = activeEx.options[activeEx.ansIndex];
@@ -2077,7 +2128,41 @@ export function CustomSubjectModule({
                     const expectsPersianWord = ex.acceptedAnswers.some((a) =>
                       /[\u0621-\u064A\u067E\u0686\u0698\u06A9\u06AF\u06CC]/.test(a)
                     );
+                    const expectsFraction =
+                      !expectsPersianWord &&
+                      ex.acceptedAnswers.some((a) => /^\s*-?\d+\s*\/\s*-?\d+\s*$/.test(a.trim()));
                     const forceLtr = !expectsPersianWord;
+
+                    if (expectsFraction) {
+                      return (
+                        <div className="flex flex-wrap items-center gap-3">
+                          <FractionAnswerInput
+                            value={inputs[key] || ''}
+                            disabled={isLocked}
+                            onChange={(nextVal) =>
+                              setInputs((p) => ({ ...p, [key]: nextVal }))
+                            }
+                            onSubmit={() => checkExercise(exBase)}
+                          />
+                          <div className="flex flex-col gap-1">
+                            <button
+                              type="button"
+                              disabled={isLocked}
+                              onClick={() => checkExercise(exBase)}
+                              className="min-h-[44px] px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs sm:text-sm font-bold"
+                            >
+                              بررسی پاسخ
+                            </button>
+                            <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                              {isAutoLocked
+                                ? 'این سؤال پس از ۳ اشتباه قفل شده است'
+                                : 'صورت و مخرج را در کادر کسری وارد کنید'}
+                            </span>
+                          </div>
+                        </div>
+                      );
+                    }
+
                     return (
                       <div className="flex flex-wrap gap-2">
                         <input

@@ -23,11 +23,13 @@ export function MathBox({ children }: { children: ReactNode }) {
 const PERSIAN_LETTERS = '\\u0621-\\u064A\\u067E\\u0686\\u0698\\u06A9\\u06AF\\u06CC';
 const PAREN_GRP = `\\((?:[^()${PERSIAN_LETTERS}]+|\\([^()${PERSIAN_LETTERS}]*\\))*\\)`;
 const BRACK_GRP = `\\[(?:[^\\[\\]${PERSIAN_LETTERS}]+|\\[[^\\[\\]${PERSIAN_LETTERS}]*\\])*\\]`;
-const ATOM = `(?:√\\s*)?(?:[+\\-−±])?(?:[0-9۰-۹a-zA-Z₀-₉]*${PAREN_GRP}|${BRACK_GRP}|[0-9۰-۹a-zA-Z₀-₉]+(?:\\.[0-9۰-۹]+)?(?:[⁰¹²³⁴⁵⁶⁷⁸⁹⁻ⁿ]+)?)(?:[⁰¹²³⁴⁵⁶⁷⁸⁹⁻ⁿ]+)?`;
+const MIXED_NUM = `[+\\-−]?[0-9۰-۹]+\\s+[0-9۰-۹]+\\/[0-9۰-۹]+`;
+const ATOM = `(?:√\\s*)?(?:[+\\-−±])?(?:${MIXED_NUM}|[0-9۰-۹a-zA-Z₀-₉]*${PAREN_GRP}|${BRACK_GRP}|[0-9۰-۹a-zA-Z₀-₉]+(?:\\.[0-9۰-۹]+)?(?:[⁰¹²³⁴⁵⁶⁷⁸⁹⁻ⁿ]+)?)(?:[⁰¹²³⁴⁵⁶⁷⁸⁹⁻ⁿ]+)?`;
 const MATH_EXPR_RE = new RegExp(
   `${ATOM}(?:\\s*(?:[+\\-−×÷*/^=<>≤≥≠]|\\.\\.\\.)\\s*${ATOM})*`,
   'g'
 );
+const LEGACY_MIXED_VA_RE = /(?<![/\d۰-۹a-zA-Z.])([+\-−]?[0-9۰-۹]+)\s+و\s+([0-9۰-۹]+\/[0-9۰-۹]+)/g;
 
 const NON_MATH_SLASH_WORDS =
   /^(mp3|mp4|m4a|m4v|wav|ogg|pdf|apk|pwa|html|json|zip|usb|url|sb|wb|yes|no|and|or|am|is|are|he|she|on|off|true|false|min|max)$/i;
@@ -130,6 +132,17 @@ function renderMathNode(expr: string, keyPrefix: string): ReactNode {
     );
   }
 
+  // 1b) Mixed numbers (e.g. "-2 1/3" or "2 1/4") rendered as whole number next to stacked fraction
+  const mixedMatch = trimmed.trim().match(/^([+\-−]?[0-9۰-۹]+)\s+([0-9۰-۹]+)\/([0-9۰-۹]+)$/);
+  if (mixedMatch) {
+    return (
+      <span className="inline-flex items-center gap-0.5">
+        <span>{mixedMatch[1]}</span>
+        <Frac num={mixedMatch[2]} den={mixedMatch[3]} />
+      </span>
+    );
+  }
+
   // 2) Single term at depth 0: check top-level '/' count (only convert single '/', not dates 2026/11/22)
   const slashPositions: number[] = [];
   depth = 0;
@@ -147,6 +160,22 @@ function renderMathNode(expr: string, keyPrefix: string): ReactNode {
     if (isMathFractionSide(rawNum) && isMathFractionSide(rawDen)) {
       const cleanNum = stripBalancedParens(rawNum);
       const cleanDen = stripBalancedParens(rawDen);
+      // Place unparenthesized unary minus cleanly in front of the fraction bar (e.g. -a/b, -2/3)
+      // while preserving explicit parenthesized numerator/denominator notation like (-3)/4 or 3/(-4).
+      if (/^[-−](?![(-])/.test(rawNum) && !/^[-−]/.test(rawDen)) {
+        const unsignedNum = cleanNum.slice(1).trim();
+        if (unsignedNum) {
+          return (
+            <span className="inline-flex items-center gap-0.5">
+              <span>−</span>
+              <Frac
+                num={renderMathNode(unsignedNum, `${keyPrefix}-n`)}
+                den={renderMathNode(cleanDen, `${keyPrefix}-d`)}
+              />
+            </span>
+          );
+        }
+      }
       return (
         <Frac
           num={renderMathNode(cleanNum, `${keyPrefix}-n`)}
@@ -205,12 +234,13 @@ export function BidiText({
   text: string;
   highlightMath?: boolean;
 }) {
+  const normalizedText = text.replace(LEGACY_MIXED_VA_RE, '$1 $2');
   const parts: ReactNode[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
   MATH_EXPR_RE.lastIndex = 0;
 
-  while ((match = MATH_EXPR_RE.exec(text)) !== null) {
+  while ((match = MATH_EXPR_RE.exec(normalizedText)) !== null) {
     const token = match[0];
     const start = match.index;
 
@@ -219,11 +249,11 @@ export function BidiText({
     if (!isMath) continue;
 
     // Avoid isolating URL substrings after ://
-    const prevContext = text.slice(Math.max(0, start - 8), start);
+    const prevContext = normalizedText.slice(Math.max(0, start - 8), start);
     if (/https?:\/\/$|mailto:$/.test(prevContext) || /\/\//.test(token)) continue;
 
     if (start > lastIndex) {
-      parts.push(text.slice(lastIndex, start));
+      parts.push(normalizedText.slice(lastIndex, start));
     }
     parts.push(
       <span
@@ -241,8 +271,8 @@ export function BidiText({
     lastIndex = start + token.length;
   }
 
-  if (lastIndex < text.length) {
-    parts.push(text.slice(lastIndex));
+  if (lastIndex < normalizedText.length) {
+    parts.push(normalizedText.slice(lastIndex));
   }
 
   return <>{parts}</>;

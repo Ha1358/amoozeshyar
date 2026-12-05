@@ -23,6 +23,7 @@ import {
   Sparkles,
   Info,
   AlertTriangle,
+  Grid3X3,
 } from 'lucide-react';
 import appLogoUrl from './assets/images/app-logo.png';
 import type {
@@ -62,6 +63,7 @@ import { toPersianDigits } from './utils/mathHelpers';
 import { AudioLibraryModal } from './components/AudioLibraryModal';
 import { AboutModal } from './components/AboutModal';
 import { AddSubjectModal, CustomSubjectModule } from './components/CustomSubjectModule';
+import { MultiplicationTableModal } from './components/MultiplicationTableModal';
 import { OfflineBanner, PWAInstallModal } from './components/PWAInstallModal';
 import {
   APP_VERSION,
@@ -220,6 +222,7 @@ export default function App() {
   const [activeModal, setActiveModal] = useState<
     | 'formulas'
     | 'scratchpad'
+    | 'multiplication'
     | 'dashboard'
     | 'profile'
     | 'font'
@@ -817,6 +820,14 @@ export default function App() {
               <Home className="w-4 h-4" />
               صفحه اصلی
             </button>
+            <button
+              type="button"
+              onClick={() => setActiveModal('multiplication')}
+              className="inline-flex items-center gap-1.5 text-teal-700 dark:text-teal-300 hover:underline transition-colors whitespace-nowrap shrink-0 font-bold"
+            >
+              <Grid3X3 className="w-4 h-4" />
+              جدول ضرب
+            </button>
             {showCalculator && (
               <>
                 <button
@@ -1012,6 +1023,14 @@ export default function App() {
                 <Home className="w-4 h-4 shrink-0 text-blue-600 dark:text-blue-400" />
                 <span>صفحه اصلی</span>
               </button>
+              <button
+                type="button"
+                onClick={() => setActiveModal('multiplication')}
+                className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 border border-teal-200 dark:border-teal-700 bg-teal-50 dark:bg-teal-950/40 text-teal-800 dark:text-teal-200 hover:bg-teal-100"
+              >
+                <Grid3X3 className="w-4 h-4 shrink-0" />
+                <span>جدول ضرب</span>
+              </button>
 
               {showCalculator && (
                 <>
@@ -1143,6 +1162,21 @@ export default function App() {
             >
               <BarChart3 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
               کارنامه و سوابق
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setActiveModal('multiplication');
+              }}
+              className="col-span-2 min-h-[44px] flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-200"
+            >
+              <span className="flex items-center gap-2">
+                <Grid3X3 className="w-4 h-4 shrink-0" />
+                <span>جدول ضرب تعاملی و جوایز</span>
+              </span>
+              <span className="text-[11px] font-bold">همه پایه‌ها</span>
             </button>
 
             <button
@@ -1445,6 +1479,30 @@ export default function App() {
                   {hasEduProfile ? 'ویرایش پروفایل / تغییر پایه' : 'تکمیل پروفایل'}
                 </button>
               </div>
+
+              {/* Universal Quick Tool Banner: Interactive Multiplication Table (All Grades) */}
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-teal-50/75 dark:bg-teal-950/35 border border-teal-200 dark:border-teal-800 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0">
+                    <Grid3X3 className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100">
+                      جدول ضرب تعاملی و تمرین هوشمند (ویژه همه پایه‌ها)
+                    </div>
+                    <p className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300">
+                      تکرار هدفمند پاسخ‌های اشتباه، جدول دیداری، چالش ۶۰ ثانیه، ستاره و نشان افتخار
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveModal('multiplication')}
+                  className="min-h-[40px] px-4 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shrink-0 transition-colors"
+                >
+                  باز کردن جدول ضرب
+                </button>
+              </div>
             </section>
 
             {/* Course Selection Section */}
@@ -1714,6 +1772,10 @@ export default function App() {
         onClose={() => setActiveModal(null)}
         notes={notes}
         onNotesChange={setNotes}
+      />
+      <MultiplicationTableModal
+        open={activeModal === 'multiplication'}
+        onClose={() => setActiveModal(null)}
       />
       <DashboardModal
         open={activeModal === 'dashboard'}

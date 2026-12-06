@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Award,
   CheckCircle2,
   Delete,
+  Eye,
   Flame,
   Grid3X3,
+  HelpCircle,
   RotateCcw,
   Sparkles,
   Star,
@@ -25,7 +27,7 @@ function LtrMultiplyEq({
 }: {
   a: number;
   b: number;
-  product: number;
+  product: number | string;
   className?: string;
 }) {
   return (
@@ -37,7 +39,7 @@ function LtrMultiplyEq({
       <span>×</span>
       <span>{toPersianDigits(b)}</span>
       <span>=</span>
-      <span>{toPersianDigits(product)}</span>
+      <span>{typeof product === 'number' ? toPersianDigits(product) : product}</span>
     </span>
   );
 }
@@ -89,6 +91,14 @@ interface BadgeDef {
   check: (stats: MultiplicationStats) => boolean;
 }
 
+interface FeedbackMessage {
+  ok: boolean;
+  title: string;
+  detail: string;
+  bonusText?: string;
+  expectedProduct?: number;
+}
+
 const STORAGE_KEY = 'amoozeshyar_mult_stats_v1';
 
 const DEFAULT_STATS: MultiplicationStats = {
@@ -134,7 +144,7 @@ const BADGE_DEFS: BadgeDef[] = [
   {
     id: 'first_step',
     title: 'شروع پرانرژی',
-    desc: 'ثبت اولین پاسخ درست در تمرین جدول ضرب',
+    desc: 'ثبت اولین پاسخ درست در جدول ضرب',
     starReward: 10,
     check: (s) => s.totalCorrect >= 1,
   },
@@ -219,33 +229,132 @@ function buildTrickExplanation(a: number, b: number): string {
   }
   if (a === 9 || b === 9) {
     const other = a === 9 ? b : a;
-    return `ترفند عدد ۹: برای محاسبه، ۱۰ برابر را منهای خودش می‌کنیم: (${10} × ${other}) - ${other} = ${ans}.`;
+    return `ترفند عدد ۹: ۱۰ برابر منهای خودش یعنی (${10} × ${other}) - ${other} = ${ans}.`;
   }
   if (a === 11 || b === 11) {
     const other = a === 11 ? b : a;
-    return `ترفند عدد ۱۱: ۱۰ برابر به اضافه خودش: (${10} × ${other}) + ${other} = ${ans}.`;
+    return `ترفند عدد ۱۱: ۱۰ برابر به اضافه خودش یعنی (${10} × ${other}) + ${other} = ${ans}.`;
   }
   if (b > 5) {
     const p1 = a * 5;
     const rem = b - 5;
     const p2 = a * rem;
-    return `روش شکستن عدد (رنگ آبی + سبز): ${a} × (5 + ${rem}) = ${p1} + ${p2} = ${ans}.`;
+    return `روش شکستن عدد به دو بخش ساده‌تر: ${a} × (5 + ${rem}) = ${p1} + ${p2} = ${ans}.`;
   }
   const sumParts = Array.from({ length: a }, () => String(b)).join(' + ');
   if (a <= 5) {
     return `یعنی ${toPersianDigits(a)} بستهٔ ${toPersianDigits(b)}تایی: ${sumParts} = ${ans}.`;
   }
-  return `حاصل‌ضرب ${toPersianDigits(a)} در ${toPersianDigits(b)} برابر ${toPersianDigits(ans)} است (دقیقاً برابر با ${b} × ${a}).`;
+  return `حاصل‌ضرب ${toPersianDigits(a)} در ${toPersianDigits(b)} برابر ${toPersianDigits(ans)} است (برابر با ${b} × ${a}).`;
+}
+
+/** Tactile keypad rendered without any <input> so the mobile OS soft keyboard never opens. */
+function BuiltInNumericKeypad({
+  value,
+  onDigit,
+  onBackspace,
+  onSubmit,
+  submitLabel = 'ثبت پاسخ',
+  disabled = false,
+}: {
+  value: string;
+  onDigit: (d: string) => void;
+  onBackspace: () => void;
+  onSubmit: () => void;
+  submitLabel?: string;
+  disabled?: boolean;
+}) {
+  return (
+    <div dir="ltr" className="w-full max-w-[290px] mx-auto grid grid-cols-3 gap-2 select-none">
+      {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((d) => (
+        <button
+          key={d}
+          type="button"
+          onClick={() => onDigit(d)}
+          disabled={disabled}
+          className="min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 font-bold text-base text-slate-800 dark:text-slate-100 active:scale-95 transition-transform tabular-nums disabled:opacity-50"
+        >
+          {toPersianDigits(d)}
+        </button>
+      ))}
+      <button
+        type="button"
+        onClick={onBackspace}
+        disabled={disabled || !value}
+        aria-label="پاک کردن یک رقم"
+        className="min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center active:scale-95 transition-transform disabled:opacity-40"
+      >
+        <Delete className="w-5 h-5" />
+      </button>
+      <button
+        key="0"
+        type="button"
+        onClick={() => onDigit('0')}
+        disabled={disabled}
+        className="min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 font-bold text-base text-slate-800 dark:text-slate-100 active:scale-95 transition-transform tabular-nums disabled:opacity-50"
+      >
+        {toPersianDigits(0)}
+      </button>
+      <button
+        type="button"
+        onClick={onSubmit}
+        disabled={disabled || !value.trim()}
+        className="min-h-[44px] rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-45 text-white font-bold text-xs sm:text-sm active:scale-95 transition-transform"
+      >
+        {submitLabel}
+      </button>
+    </div>
+  );
+}
+
+/** Readonly visual answer box (div, never input/textarea) so mobile keyboard stays closed. */
+function AnswerDisplayBox({
+  value,
+  status,
+}: {
+  value: string;
+  status?: 'idle' | 'correct' | 'wrong';
+}) {
+  const borderCls =
+    status === 'correct'
+      ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200'
+      : status === 'wrong'
+      ? 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200'
+      : 'border-blue-500 dark:border-blue-500 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100';
+
+  return (
+    <div
+      role="textbox"
+      aria-readonly="true"
+      aria-label="جواب ضرب انتخاب‌شده"
+      dir="ltr"
+      className={`min-w-[92px] sm:min-w-[104px] min-h-[50px] px-3 py-1.5 rounded-2xl border-2 flex items-center justify-center text-2xl sm:text-3xl font-extrabold tabular-nums select-none transition-colors ${borderCls}`}
+    >
+      {value ? (
+        <span>{toPersianDigits(value)}</span>
+      ) : (
+        <span className="text-slate-400 dark:text-slate-500">؟</span>
+      )}
+    </div>
+  );
 }
 
 export function MultiplicationTableModal({ open, onClose }: MultiplicationTableModalProps) {
   const [stats, setStats] = useState<MultiplicationStats>(() => loadStats());
   const [tab, setTab] = useState<'explore' | 'practice' | 'rewards'>('explore');
   const [maxRange, setMaxRange] = useState<10 | 12>(10);
+
+  // Interactive Table (Tab 1) state
+  const [exploreMode, setExploreMode] = useState<'quiz' | 'study'>('quiz');
   const [selRow, setSelRow] = useState(7);
   const [selCol, setSelCol] = useState(8);
+  const [tableAnswer, setTableAnswer] = useState('');
+  const [tableSessionResults, setTableSessionResults] = useState<
+    Record<string, 'correct' | 'wrong'>
+  >({});
+  const [tableFeedback, setTableFeedback] = useState<FeedbackMessage | null>(null);
 
-  // Practice controls
+  // Adaptive Practice (Tab 2) state
   const [scope, setScope] = useState<'smart' | 'mistakes' | 'single'>('smart');
   const [singleTable, setSingleTable] = useState<number>(7);
   const [timedMode, setTimedMode] = useState(false);
@@ -260,23 +369,17 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
     isRetryMistake: false,
     priorWrongCount: 0,
   });
-  const [answerInput, setAnswerInput] = useState('');
-  const [lastFeedback, setLastFeedback] = useState<{
-    ok: boolean;
-    title: string;
-    detail: string;
-    bonusText?: string;
-  } | null>(null);
+  const [practiceAnswer, setPracticeAnswer] = useState('');
+  const [practiceFeedback, setPracticeFeedback] = useState<FeedbackMessage | null>(null);
+
   const [newBadgeBanner, setNewBadgeBanner] = useState<BadgeDef | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
-
-  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
     } catch {
-      // Ignore storage quota issues
+      // Ignore storage quota errors
     }
   }, [stats]);
 
@@ -309,114 +412,241 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
     return total;
   }, [stats.facts, maxRange]);
 
-  const pickNextQuestion = (
-    currentStats: MultiplicationStats,
-    currentQueue: RetryQueueItem[],
-    nextScope = scope,
-    nextSingle = singleTable,
-    avoidKey?: string
-  ): { nextQ: PracticeQuestion; updatedQueue: RetryQueueItem[] } => {
-    // Decrement gap on queued mistake items and surface any ready item
-    const decremented = currentQueue.map((item) => ({ ...item, gap: item.gap - 1 }));
-    const readyIdx = decremented.findIndex(
-      (item) => item.gap <= 0 && factKey(item.a, item.b) !== avoidKey
-    );
+  const recordAttempt = useCallback(
+    (
+      a: number,
+      b: number,
+      userAns: number,
+      timedContext?: { active: boolean; currentScore: number }
+    ): {
+      isCorrect: boolean;
+      expected: number;
+      nextStats: MultiplicationStats;
+      bonusMsg?: string;
+    } => {
+      const expected = a * b;
+      const isCorrect = userAns === expected;
+      const k = factKey(a, b);
+      const now = Date.now();
+      let bonusMsg: string | undefined;
 
-    if (readyIdx !== -1) {
-      const picked = decremented[readyIdx];
-      const rest = decremented.filter((_, i) => i !== readyIdx);
-      const rec = currentStats.facts[factKey(picked.a, picked.b)];
-      return {
-        nextQ: {
-          a: picked.a,
-          b: picked.b,
-          isRetryMistake: true,
-          priorWrongCount: rec?.wrong || 1,
-        },
-        updatedQueue: rest,
+      const oldRec: FactRecord = stats.facts[k] || {
+        attempts: 0,
+        correct: 0,
+        wrong: 0,
+        consecutiveRight: 0,
+        fixedCount: 0,
       };
-    }
 
-    // Build weighted candidate pool according to active scope
-    const pool: Array<{ a: number; b: number; weight: number; priorWrong: number }> = [];
+      const nextConsecutive = isCorrect ? oldRec.consecutiveRight + 1 : 0;
+      const justFixedMistake =
+        isCorrect && oldRec.wrong > 0 && oldRec.consecutiveRight === 1 && nextConsecutive >= 2;
 
-    if (nextScope === 'mistakes') {
-      for (let r = 1; r <= maxRange; r++) {
-        for (let c = 1; c <= maxRange; c++) {
-          const rec = currentStats.facts[factKey(r, c)];
-          if (isFactWeak(rec)) {
+      const updatedRec: FactRecord = {
+        attempts: oldRec.attempts + 1,
+        correct: oldRec.correct + (isCorrect ? 1 : 0),
+        wrong: oldRec.wrong + (isCorrect ? 0 : 1),
+        consecutiveRight: nextConsecutive,
+        fixedCount: oldRec.fixedCount + (justFixedMistake ? 1 : 0),
+        lastPracticed: now,
+        lastWrongAt: isCorrect ? oldRec.lastWrongAt : now,
+      };
+
+      const nextCombo = isCorrect ? stats.currentCombo + 1 : 0;
+      const nextBestCombo = Math.max(stats.bestCombo, nextCombo);
+
+      let earnedStars = 0;
+      if (isCorrect) {
+        earnedStars += 5;
+        if (nextCombo >= 5) earnedStars += 4;
+        else if (nextCombo >= 3) earnedStars += 2;
+        if (justFixedMistake) {
+          earnedStars += 15;
+          bonusMsg = 'جایزه رفع اشتباه! (+۱۵ ستاره ویژه)';
+        }
+      }
+
+      const nextStats: MultiplicationStats = {
+        facts: { ...stats.facts, [k]: updatedRec },
+        stars: stats.stars + earnedStars,
+        totalCorrect: stats.totalCorrect + (isCorrect ? 1 : 0),
+        totalWrong: stats.totalWrong + (isCorrect ? 0 : 1),
+        currentCombo: nextCombo,
+        bestCombo: nextBestCombo,
+        timedBestScore: timedContext?.active
+          ? Math.max(stats.timedBestScore, timedContext.currentScore + (isCorrect ? 1 : 0))
+          : stats.timedBestScore,
+        unlockedBadges: [...stats.unlockedBadges],
+      };
+
+      const newlyUnlocked: BadgeDef[] = [];
+      for (const badge of BADGE_DEFS) {
+        if (!nextStats.unlockedBadges.includes(badge.id) && badge.check(nextStats)) {
+          newlyUnlocked.push(badge);
+          nextStats.unlockedBadges.push(badge.id);
+          nextStats.stars += badge.starReward;
+        }
+      }
+      if (newlyUnlocked.length > 0) {
+        setNewBadgeBanner(newlyUnlocked[0]);
+      }
+
+      setStats(nextStats);
+      return { isCorrect, expected, nextStats, bonusMsg };
+    },
+    [stats]
+  );
+
+  const pickNextPracticeQuestion = useCallback(
+    (
+      currentStats: MultiplicationStats,
+      currentQueue: RetryQueueItem[],
+      nextScope = scope,
+      nextSingle = singleTable,
+      avoidKey?: string
+    ): { nextQ: PracticeQuestion; updatedQueue: RetryQueueItem[] } => {
+      const decremented = currentQueue.map((item) => ({ ...item, gap: item.gap - 1 }));
+      const readyIdx = decremented.findIndex(
+        (item) => item.gap <= 0 && factKey(item.a, item.b) !== avoidKey
+      );
+
+      if (readyIdx !== -1) {
+        const picked = decremented[readyIdx];
+        const rest = decremented.filter((_, i) => i !== readyIdx);
+        const rec = currentStats.facts[factKey(picked.a, picked.b)];
+        return {
+          nextQ: {
+            a: picked.a,
+            b: picked.b,
+            isRetryMistake: true,
+            priorWrongCount: rec?.wrong || 1,
+          },
+          updatedQueue: rest,
+        };
+      }
+
+      const pool: Array<{ a: number; b: number; weight: number; priorWrong: number }> = [];
+
+      if (nextScope === 'mistakes') {
+        for (let r = 1; r <= maxRange; r++) {
+          for (let c = 1; c <= maxRange; c++) {
+            const rec = currentStats.facts[factKey(r, c)];
+            if (isFactWeak(rec)) {
+              pool.push({
+                a: r,
+                b: c,
+                weight: 10 + rec.wrong * 5,
+                priorWrong: rec.wrong,
+              });
+            }
+          }
+        }
+      }
+
+      if (pool.length === 0) {
+        const minA = nextScope === 'single' ? nextSingle : 2;
+        const maxA = nextScope === 'single' ? nextSingle : maxRange;
+        for (let a = minA; a <= maxA; a++) {
+          for (let b = 2; b <= maxRange; b++) {
+            const rec = currentStats.facts[factKey(a, b)];
+            let weight = 4;
+            if (rec) {
+              if (isFactWeak(rec)) {
+                weight = Math.min(45, 16 + rec.wrong * 6);
+              } else if (isFactMastered(rec)) {
+                weight = rec.wrong > 0 ? 2 : 1;
+              } else {
+                weight = 5;
+              }
+            }
             pool.push({
-              a: r,
-              b: c,
-              weight: 10 + rec.wrong * 5,
-              priorWrong: rec.wrong,
+              a,
+              b,
+              weight,
+              priorWrong: rec?.wrong || 0,
             });
           }
         }
       }
-    }
 
-    if (pool.length === 0) {
-      const minA = nextScope === 'single' ? nextSingle : 2;
-      const maxA = nextScope === 'single' ? nextSingle : maxRange;
-      for (let a = minA; a <= maxA; a++) {
-        for (let b = 2; b <= maxRange; b++) {
-          const rec = currentStats.facts[factKey(a, b)];
-          let weight = 4; // unseen
-          if (rec) {
-            if (isFactWeak(rec)) {
-              weight = Math.min(45, 16 + rec.wrong * 6);
-            } else if (isFactMastered(rec)) {
-              weight = rec.wrong > 0 ? 2 : 1;
-            } else {
-              weight = 5;
-            }
-          }
-          pool.push({
-            a,
-            b,
-            weight,
-            priorWrong: rec?.wrong || 0,
-          });
+      const filteredPool =
+        pool.length > 1 && avoidKey
+          ? pool.filter((item) => factKey(item.a, item.b) !== avoidKey)
+          : pool;
+
+      const totalWeight = filteredPool.reduce((acc, item) => acc + item.weight, 0);
+      let r = Math.random() * totalWeight;
+      let chosen = filteredPool[0];
+      for (const item of filteredPool) {
+        r -= item.weight;
+        if (r <= 0) {
+          chosen = item;
+          break;
         }
       }
-    }
 
-    const filteredPool =
-      pool.length > 1 && avoidKey
-        ? pool.filter((item) => factKey(item.a, item.b) !== avoidKey)
-        : pool;
+      return {
+        nextQ: {
+          a: chosen.a,
+          b: chosen.b,
+          isRetryMistake: isFactWeak(currentStats.facts[factKey(chosen.a, chosen.b)]),
+          priorWrongCount: chosen.priorWrong,
+        },
+        updatedQueue: decremented,
+      };
+    },
+    [maxRange, scope, singleTable]
+  );
 
-    const totalWeight = filteredPool.reduce((acc, item) => acc + item.weight, 0);
-    let r = Math.random() * totalWeight;
-    let chosen = filteredPool[0];
-    for (const item of filteredPool) {
-      r -= item.weight;
-      if (r <= 0) {
-        chosen = item;
-        break;
+  const pickNextTableCell = useCallback(
+    (
+      nextStats: MultiplicationStats,
+      nextSession: Record<string, 'correct' | 'wrong'>,
+      avoidRow: number,
+      avoidCol: number
+    ): { row: number; col: number } => {
+      const weakCandidates: Array<{ row: number; col: number }> = [];
+      const unsolvedCandidates: Array<{ row: number; col: number }> = [];
+      const fallbackCandidates: Array<{ row: number; col: number }> = [];
+
+      for (let r = 2; r <= maxRange; r++) {
+        for (let c = 2; c <= maxRange; c++) {
+          if (r === avoidRow && c === avoidCol) continue;
+          const k = factKey(r, c);
+          const rec = nextStats.facts[k];
+          if (isFactWeak(rec) || nextSession[k] === 'wrong') {
+            weakCandidates.push({ row: r, col: c });
+          } else if (!isFactMastered(rec) && nextSession[k] !== 'correct') {
+            unsolvedCandidates.push({ row: r, col: c });
+          } else {
+            fallbackCandidates.push({ row: r, col: c });
+          }
+        }
       }
-    }
 
-    return {
-      nextQ: {
-        a: chosen.a,
-        b: chosen.b,
-        isRetryMistake: isFactWeak(currentStats.facts[factKey(chosen.a, chosen.b)]),
-        priorWrongCount: chosen.priorWrong,
-      },
-      updatedQueue: decremented,
-    };
-  };
+      const source =
+        weakCandidates.length > 0
+          ? weakCandidates
+          : unsolvedCandidates.length > 0
+          ? unsolvedCandidates
+          : fallbackCandidates;
 
-  // Pick initial smart question when modal opens or practice tab activates
+      if (source.length === 0) return { row: avoidRow, col: avoidCol };
+      return source[Math.floor(Math.random() * source.length)];
+    },
+    [maxRange]
+  );
+
+  // Initialize question on modal open
   useEffect(() => {
     if (!open) return;
-    const { nextQ, updatedQueue } = pickNextQuestion(stats, retryQueue, scope, singleTable);
+    const { nextQ, updatedQueue } = pickNextPracticeQuestion(stats, retryQueue, scope, singleTable);
     setQuestion(nextQ);
     setRetryQueue(updatedQueue);
-    setAnswerInput('');
-    setLastFeedback(null);
+    setPracticeAnswer('');
+    setPracticeFeedback(null);
+    setTableAnswer('');
+    setTableFeedback(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
@@ -442,10 +672,7 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
         return {
           ...draft,
           stars: draft.stars + bonusStars,
-          unlockedBadges: [
-            ...draft.unlockedBadges,
-            ...newlyUnlocked.map((b) => b.id),
-          ],
+          unlockedBadges: [...draft.unlockedBadges, ...newlyUnlocked.map((b) => b.id)],
         };
       });
       return;
@@ -455,6 +682,180 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
     }, 1000);
     return () => window.clearInterval(timer);
   }, [open, timedMode, timedRunning, timeLeft, timedSessionScore]);
+
+  const handleSubmitTableCell = useCallback(() => {
+    const clean = normalizeMathLiveInput(tableAnswer).trim();
+    if (!clean || !/^\d+$/.test(clean)) return;
+
+    const userAns = Number(clean);
+    const { isCorrect, expected, nextStats, bonusMsg } = recordAttempt(selRow, selCol, userAns);
+    const k = factKey(selRow, selCol);
+
+    const updatedSession: Record<string, 'correct' | 'wrong'> = {
+      ...tableSessionResults,
+      [k]: isCorrect ? 'correct' : 'wrong',
+    };
+    setTableSessionResults(updatedSession);
+
+    if (isCorrect) {
+      setTableFeedback({
+        ok: true,
+        title: `آفرین! ${selRow} × ${selCol} = ${expected}`,
+        detail: bonusMsg
+          ? 'پاسخ اشتباه قبلی اصلاح شد و خانه سبز شد (+۱۵ ستاره).'
+          : 'درست بود! خانه در جدول ثبت شد (+۵ ستاره).',
+        bonusText: bonusMsg,
+        expectedProduct: expected,
+      });
+      // Advance cleanly to next cell in need of practice
+      const next = pickNextTableCell(nextStats, updatedSession, selRow, selCol);
+      setSelRow(next.row);
+      setSelCol(next.col);
+      setTableAnswer('');
+    } else {
+      // Queue for spaced repetition in smart practice as well
+      setRetryQueue((prev) => [
+        ...prev.filter((item) => factKey(item.a, item.b) !== k),
+        { a: selRow, b: selCol, gap: 1 },
+        { a: selRow, b: selCol, gap: 4 },
+      ]);
+      setTableFeedback({
+        ok: false,
+        title: `نادرست! پاسخ درست ${selRow} × ${selCol} = ${expected} است`,
+        detail: `${buildTrickExplanation(selRow, selCol)} (این خانه برای تکرار بیشتر قرمز شد)`,
+        expectedProduct: expected,
+      });
+      setTableAnswer('');
+    }
+  }, [pickNextTableCell, recordAttempt, selCol, selRow, tableAnswer, tableSessionResults]);
+
+  const handleSubmitPractice = useCallback(() => {
+    const clean = normalizeMathLiveInput(practiceAnswer).trim();
+    if (!clean || !/^\d+$/.test(clean)) return;
+    if (timedMode && timedRunning && timeLeft <= 0) return;
+
+    const userAns = Number(clean);
+    const { isCorrect, expected, nextStats, bonusMsg } = recordAttempt(
+      question.a,
+      question.b,
+      userAns,
+      {
+        active: timedMode && timedRunning,
+        currentScore: timedSessionScore,
+      }
+    );
+    const k = factKey(question.a, question.b);
+    let nextQueue = [...retryQueue];
+
+    if (isCorrect) {
+      if (timedMode && timedRunning) {
+        setTimedSessionScore((s) => s + 1);
+      }
+      setPracticeFeedback({
+        ok: true,
+        title: `آفرین! ${question.a} × ${question.b} = ${expected}`,
+        detail: bonusMsg
+          ? 'این ضرب اشتباه قبلی کاملاً تثبیت شد!'
+          : `زنجیره فعلی: ${toPersianDigits(nextStats.currentCombo)} پاسخ درست پیاپی`,
+        bonusText: bonusMsg,
+      });
+    } else {
+      const filteredExisting = nextQueue.filter((item) => factKey(item.a, item.b) !== k);
+      nextQueue = [
+        ...filteredExisting,
+        { a: question.a, b: question.b, gap: 1 },
+        { a: question.a, b: question.b, gap: 4 },
+      ];
+      setPracticeFeedback({
+        ok: false,
+        title: `دقت کن! پاسخ درست ${question.a} × ${question.b} = ${expected} است`,
+        detail: `${buildTrickExplanation(question.a, question.b)} (بیشتر تکرار می‌شود)`,
+      });
+    }
+
+    const { nextQ, updatedQueue } = pickNextPracticeQuestion(
+      nextStats,
+      nextQueue,
+      scope,
+      singleTable,
+      k
+    );
+    setQuestion(nextQ);
+    setRetryQueue(updatedQueue);
+    setPracticeAnswer('');
+  }, [
+    pickNextPracticeQuestion,
+    practiceAnswer,
+    question.a,
+    question.b,
+    recordAttempt,
+    retryQueue,
+    scope,
+    singleTable,
+    timeLeft,
+    timedMode,
+    timedRunning,
+    timedSessionScore,
+  ]);
+
+  // Physical desktop keyboard support WITHOUT focusing any <input> (mobile soft keyboard never triggers!)
+  useEffect(() => {
+    if (!open) return;
+    const isQuizEntryActive =
+      (tab === 'explore' && exploreMode === 'quiz') ||
+      (tab === 'practice' && !(timedMode && !timedRunning && timeLeft === 0));
+    if (!isQuizEntryActive) return;
+
+    const handleWindowKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      const normalized = normalizeMathLiveInput(e.key);
+      if (/^[0-9]$/.test(normalized)) {
+        e.preventDefault();
+        if (tab === 'explore') {
+          setTableAnswer((prev) => (prev.length >= 3 ? prev : `${prev}${normalized}`));
+        } else {
+          setPracticeAnswer((prev) => (prev.length >= 3 ? prev : `${prev}${normalized}`));
+        }
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        if (tab === 'explore') {
+          setTableAnswer((prev) => prev.slice(0, -1));
+        } else {
+          setPracticeAnswer((prev) => prev.slice(0, -1));
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (tab === 'explore') {
+          handleSubmitTableCell();
+        } else {
+          handleSubmitPractice();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleWindowKeyDown);
+    return () => window.removeEventListener('keydown', handleWindowKeyDown);
+  }, [
+    exploreMode,
+    handleSubmitPractice,
+    handleSubmitTableCell,
+    open,
+    tab,
+    timeLeft,
+    timedMode,
+    timedRunning,
+  ]);
 
   if (!open) return null;
 
@@ -467,143 +868,27 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
       setTimeLeft(60);
       setTimedSessionScore(0);
     }
-    const { nextQ, updatedQueue } = pickNextQuestion(stats, [], nextScope, rowNum);
+    const { nextQ, updatedQueue } = pickNextPracticeQuestion(stats, [], nextScope, rowNum);
     setQuestion(nextQ);
     setRetryQueue(updatedQueue);
-    setAnswerInput('');
-    setLastFeedback(null);
+    setPracticeAnswer('');
+    setPracticeFeedback(null);
   };
 
-  const handleSubmitAnswer = () => {
-    const clean = normalizeMathLiveInput(answerInput).trim();
-    if (!clean || !/^\d+$/.test(clean)) return;
-    if (timedMode && timedRunning && timeLeft <= 0) return;
-
-    const userAns = Number(clean);
-    const expected = question.a * question.b;
-    const isCorrect = userAns === expected;
-    const k = factKey(question.a, question.b);
-    const now = Date.now();
-
-    let nextStatsSnapshot: MultiplicationStats = stats;
-    let nextQueue = [...retryQueue];
-    let bonusMsg: string | undefined;
-
-    setStats((prev) => {
-      const oldRec: FactRecord = prev.facts[k] || {
-        attempts: 0,
-        correct: 0,
-        wrong: 0,
-        consecutiveRight: 0,
-        fixedCount: 0,
-      };
-
-      const nextConsecutive = isCorrect ? oldRec.consecutiveRight + 1 : 0;
-      const justFixedMistake =
-        isCorrect && oldRec.wrong > 0 && oldRec.consecutiveRight === 1 && nextConsecutive >= 2;
-
-      const updatedRec: FactRecord = {
-        attempts: oldRec.attempts + 1,
-        correct: oldRec.correct + (isCorrect ? 1 : 0),
-        wrong: oldRec.wrong + (isCorrect ? 0 : 1),
-        consecutiveRight: nextConsecutive,
-        fixedCount: oldRec.fixedCount + (justFixedMistake ? 1 : 0),
-        lastPracticed: now,
-        lastWrongAt: isCorrect ? oldRec.lastWrongAt : now,
-      };
-
-      const nextCombo = isCorrect ? prev.currentCombo + 1 : 0;
-      const nextBestCombo = Math.max(prev.bestCombo, nextCombo);
-
-      let earnedStars = 0;
-      if (isCorrect) {
-        earnedStars += 5;
-        if (nextCombo >= 5) earnedStars += 4;
-        else if (nextCombo >= 3) earnedStars += 2;
-        if (justFixedMistake) {
-          earnedStars += 15;
-          bonusMsg = 'جایزه رفع اشتباه! (+۱۵ ستاره ویژه)';
-        }
-      }
-
-      const draft: MultiplicationStats = {
-        facts: { ...prev.facts, [k]: updatedRec },
-        stars: prev.stars + earnedStars,
-        totalCorrect: prev.totalCorrect + (isCorrect ? 1 : 0),
-        totalWrong: prev.totalWrong + (isCorrect ? 0 : 1),
-        currentCombo: nextCombo,
-        bestCombo: nextBestCombo,
-        timedBestScore:
-          timedMode && timedRunning
-            ? Math.max(prev.timedBestScore, timedSessionScore + (isCorrect ? 1 : 0))
-            : prev.timedBestScore,
-        unlockedBadges: [...prev.unlockedBadges],
-      };
-
-      const newlyUnlocked: BadgeDef[] = [];
-      for (const badge of BADGE_DEFS) {
-        if (!draft.unlockedBadges.includes(badge.id) && badge.check(draft)) {
-          newlyUnlocked.push(badge);
-          draft.unlockedBadges.push(badge.id);
-          draft.stars += badge.starReward;
-        }
-      }
-      if (newlyUnlocked.length > 0) {
-        setNewBadgeBanner(newlyUnlocked[0]);
-      }
-
-      nextStatsSnapshot = draft;
-      return draft;
-    });
-
-    if (isCorrect) {
-      if (timedMode && timedRunning) {
-        setTimedSessionScore((s) => s + 1);
-      }
-      setLastFeedback({
-        ok: true,
-        title: `آفرین! ${question.a} × ${question.b} = ${expected}`,
-        detail: bonusMsg
-          ? 'این ضرب اشتباه قبلی کاملاً تثبیت شد!'
-          : `زنجیره فعلی: ${toPersianDigits(stats.currentCombo + 1)} پاسخ درست پیاپی`,
-        bonusText: bonusMsg,
-      });
-    } else {
-      // Inject immediate spaced repetitions into retryQueue so the missed fact returns more often!
-      const filteredExisting = nextQueue.filter((item) => factKey(item.a, item.b) !== k);
-      nextQueue = [
-        ...filteredExisting,
-        { a: question.a, b: question.b, gap: 1 },
-        { a: question.a, b: question.b, gap: 4 },
-      ];
-      setLastFeedback({
-        ok: false,
-        title: `دقت کن! پاسخ درست ${question.a} × ${question.b} = ${expected} است`,
-        detail: `${buildTrickExplanation(question.a, question.b)} (در صف تکرار هوشمند قرار گرفت)`,
-      });
+  const handleSelectTableCell = (r: number, c: number) => {
+    setSelRow(r);
+    setSelCol(c);
+    setTableAnswer('');
+    if (exploreMode === 'quiz') {
+      setTableFeedback(null);
     }
-
-    // Advance cleanly to next adaptive question
-    const { nextQ, updatedQueue } = pickNextQuestion(
-      nextStatsSnapshot,
-      nextQueue,
-      scope,
-      singleTable,
-      k
-    );
-    setQuestion(nextQ);
-    setRetryQueue(updatedQueue);
-    setAnswerInput('');
-    inputRef.current?.focus();
-  };
-
-  const handleKeypadDigit = (d: string) => {
-    if (answerInput.length >= 3) return;
-    setAnswerInput((prev) => `${prev}${d}`);
   };
 
   const totalCells = maxRange * maxRange;
   const masteryPct = Math.round((masteredCount / totalCells) * 100);
+  const selectedRec = stats.facts[factKey(selRow, selCol)];
+  const selectedIsWeak = isFactWeak(selectedRec);
+  const selectedIsMastered = isFactMastered(selectedRec);
 
   return (
     <div
@@ -629,16 +914,16 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
                 جدول ضرب تعاملی (همه پایه‌ها)
               </h2>
               <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 tabular-nums truncate">
-                یادگیری دیداری، تکرار هوشمند اشتباهات و کسب ستاره و نشان افتخار
+                آزمون مستقیم روی جدول با بازخورد فوری، تکرار هوشمند اشتباهات و جوایز
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <div className="px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs font-bold inline-flex items-center gap-1 tabular-nums">
-              <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+          <div className="flex items-center gap-2.5 shrink-0">
+            <span className="text-xs sm:text-sm font-bold text-amber-700 dark:text-amber-300 inline-flex items-center gap-1 tabular-nums">
+              <Star className="w-4 h-4 fill-amber-500 text-amber-500" />
               <span>{toPersianDigits(stats.stars)}</span>
-            </div>
+            </span>
             <button
               type="button"
               onClick={onClose}
@@ -650,13 +935,13 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
           </div>
         </div>
 
-        {/* Top Navigation Tabs */}
-        <div className="px-3 sm:px-6 pt-3 pb-2 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900">
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+        {/* Top Navigation Tabs + Range Toggle */}
+        <div className="px-3 sm:px-6 py-2.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:pb-0">
             <button
               type="button"
               onClick={() => setTab('explore')}
-              className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors ${
+              className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
                 tab === 'explore'
                   ? 'bg-blue-600 text-white'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -669,7 +954,7 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
             <button
               type="button"
               onClick={() => setTab('practice')}
-              className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors ${
+              className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
                 tab === 'practice'
                   ? 'bg-blue-600 text-white'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -678,8 +963,8 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
               <Zap className="w-4 h-4" />
               <span>تمرین هوشمند</span>
               {weakFactsList.length > 0 && (
-                <span className="px-1.5 py-0.5 rounded-md bg-rose-600 text-white text-[10px] tabular-nums">
-                  {toPersianDigits(weakFactsList.length)}
+                <span className="text-[11px] font-extrabold text-rose-500 dark:text-rose-300 tabular-nums">
+                  ({toPersianDigits(weakFactsList.length)})
                 </span>
               )}
             </button>
@@ -687,7 +972,7 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
             <button
               type="button"
               onClick={() => setTab('rewards')}
-              className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors ${
+              className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
                 tab === 'rewards'
                   ? 'bg-blue-600 text-white'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -698,7 +983,7 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
             </button>
           </div>
 
-          <div className="inline-flex items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-0.5 text-xs font-bold">
+          <div className="inline-flex items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-0.5 text-xs font-bold shrink-0">
             <button
               type="button"
               onClick={() => {
@@ -707,7 +992,7 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
                 if (selCol > 10) setSelCol(10);
                 if (singleTable > 10) setSingleTable(10);
               }}
-              className={`min-h-[34px] px-2.5 rounded-lg transition-colors ${
+              className={`min-h-[34px] px-2.5 rounded-lg whitespace-nowrap transition-colors ${
                 maxRange === 10
                   ? 'bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-300 shadow-sm'
                   : 'text-slate-600 dark:text-slate-400'
@@ -718,7 +1003,7 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
             <button
               type="button"
               onClick={() => setMaxRange(12)}
-              className={`min-h-[34px] px-2.5 rounded-lg transition-colors ${
+              className={`min-h-[34px] px-2.5 rounded-lg whitespace-nowrap transition-colors ${
                 maxRange === 12
                   ? 'bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-300 shadow-sm'
                   : 'text-slate-600 dark:text-slate-400'
@@ -753,29 +1038,66 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
           </div>
         )}
 
-        {/* Modal Scrollable Content */}
-        <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 space-y-5">
+        {/* Modal Content */}
+        <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 space-y-4">
           {tab === 'explore' && (
             <div className="space-y-3.5">
-              {/* Simple 1-line User Guide */}
-              <div className="px-3.5 py-2 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-800/60 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700 dark:text-slate-200">
-                <span className="font-semibold">
-                  راهنما: روی هر خانه از جدول ضرب بزنید تا محل تلاقی ردیف و ستون، شکل نقطه‌ای و ترفند سریع آن را ببینید.
-                </span>
-                <span className="tabular-nums font-bold text-blue-700 dark:text-blue-300 shrink-0">
-                  تسلط کل: {toPersianDigits(masteryPct)}٪ ({toPersianDigits(masteredCount)} از{' '}
-                  {toPersianDigits(totalCells)})
-                </span>
+              {/* Simple Mode Switcher + Progress Summary */}
+              <div className="flex flex-wrap items-center justify-between gap-2.5">
+                <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setExploreMode('quiz');
+                      setTableFeedback(null);
+                      setTableAnswer('');
+                    }}
+                    className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors ${
+                      exploreMode === 'quiz'
+                        ? 'bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-300 shadow-xs'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
+                    }`}
+                  >
+                    <HelpCircle className="w-4 h-4 shrink-0" />
+                    <span>آزمون روی جدول (بازخورد فوری)</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setExploreMode('study');
+                      setTableFeedback(null);
+                    }}
+                    className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors ${
+                      exploreMode === 'study'
+                        ? 'bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-300 shadow-xs'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
+                    }`}
+                  >
+                    <Eye className="w-4 h-4 shrink-0" />
+                    <span>مشاهده همه جواب‌ها</span>
+                  </button>
+                </div>
+
+                <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 tabular-nums">
+                  <span>تسلط کل:</span>
+                  <strong className="text-blue-700 dark:text-blue-300">
+                    {toPersianDigits(masteryPct)}٪
+                  </strong>
+                  <span aria-hidden="true">·</span>
+                  <span>
+                    {toPersianDigits(masteredCount)} از {toPersianDigits(totalCells)} خانه
+                  </span>
+                </div>
               </div>
 
-              {/* Side-by-side Table (visible immediately) + Selected Cell Inspector */}
+              {/* Table + Direct Feedback / Answer Deck Side-by-Side */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-                {/* Full Interactive Table */}
+                {/* Interactive Multiplication Grid */}
                 <div className="lg:col-span-7 space-y-2.5">
                   <div className="overflow-x-auto pb-1">
                     <table
                       dir="ltr"
-                      className="w-full border-collapse text-center tabular-nums select-none min-w-[420px]"
+                      className="w-full border-collapse text-center tabular-nums select-none min-w-[400px]"
                     >
                       <thead>
                         <tr>
@@ -796,7 +1118,7 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
                             >
                               <button
                                 type="button"
-                                onClick={() => setSelCol(col)}
+                                onClick={() => handleSelectTableCell(selRow, col)}
                                 className="w-full h-full flex items-center justify-center"
                               >
                                 {toPersianDigits(col)}
@@ -817,33 +1139,43 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
                             >
                               <button
                                 type="button"
-                                onClick={() => setSelRow(row)}
+                                onClick={() => handleSelectTableCell(row, selCol)}
                                 className="w-full h-full flex items-center justify-center"
                               >
                                 {toPersianDigits(row)}
                               </button>
                             </th>
                             {Array.from({ length: maxRange }, (_, j) => j + 1).map((col) => {
+                              const k = factKey(row, col);
                               const isSelected = row === selRow && col === selCol;
                               const isCross = row === selRow || col === selCol;
-                              const rec = stats.facts[factKey(row, col)];
-                              const weak = isFactWeak(rec);
-                              const mastered = isFactMastered(rec);
+                              const rec = stats.facts[k];
+                              const sessionStatus = tableSessionResults[k];
+                              const weak = isFactWeak(rec) || sessionStatus === 'wrong';
+                              const mastered =
+                                (isFactMastered(rec) || sessionStatus === 'correct') && !weak;
+
+                              const showValueInQuiz =
+                                exploreMode === 'study' ||
+                                row === 1 ||
+                                col === 1 ||
+                                mastered;
 
                               let cls =
-                                'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800';
+                                'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800';
                               if (isSelected) {
                                 cls = 'bg-blue-600 text-white font-bold ring-2 ring-blue-300 z-10';
                               } else if (weak) {
                                 cls = isCross
                                   ? 'bg-rose-200/80 dark:bg-rose-900/70 text-rose-900 dark:text-rose-100 font-bold'
                                   : 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 font-bold';
+                              } else if (mastered) {
+                                cls = isCross
+                                  ? 'bg-emerald-100 dark:bg-emerald-900/60 text-emerald-900 dark:text-emerald-100 font-bold'
+                                  : 'bg-emerald-50/90 dark:bg-emerald-950/35 text-emerald-800 dark:text-emerald-300 font-bold';
                               } else if (isCross) {
                                 cls =
                                   'bg-blue-50 dark:bg-blue-950/40 text-blue-900 dark:text-blue-200 font-bold';
-                              } else if (mastered) {
-                                cls =
-                                  'bg-emerald-50/80 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300 font-semibold';
                               }
 
                               return (
@@ -853,14 +1185,21 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
                                 >
                                   <button
                                     type="button"
-                                    onClick={() => {
-                                      setSelRow(row);
-                                      setSelCol(col);
-                                    }}
-                                    title={`${row} × ${col} = ${row * col}`}
+                                    onClick={() => handleSelectTableCell(row, col)}
+                                    title={
+                                      exploreMode === 'study' || mastered
+                                        ? `${row} × ${col} = ${row * col}`
+                                        : `${row} × ${col} = ؟`
+                                    }
                                     className={`w-full h-8 sm:h-9 text-xs sm:text-sm flex items-center justify-center transition-colors ${cls}`}
                                   >
-                                    {toPersianDigits(row * col)}
+                                    {showValueInQuiz
+                                      ? toPersianDigits(row * col)
+                                      : isSelected
+                                      ? '؟'
+                                      : weak
+                                      ? '×'
+                                      : '؟'}
                                   </button>
                                 </td>
                               );
@@ -871,102 +1210,156 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
                     </table>
                   </div>
 
-                  {/* Compact Legend */}
-                  <div className="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-600 dark:text-slate-400">
-                    <span className="inline-flex items-center gap-1">
+                  {/* Clean Legend (Zero Pill Overload) */}
+                  <div className="flex flex-wrap items-center gap-4 text-[11px] font-semibold text-slate-600 dark:text-slate-400">
+                    <span className="inline-flex items-center gap-1.5">
                       <span className="w-3 h-3 rounded bg-blue-600 inline-block" />
-                      خانه انتخاب‌شده ({toPersianDigits(selRow)}×{toPersianDigits(selCol)})
+                      خانه فعال ({toPersianDigits(selRow)}×{toPersianDigits(selCol)})
                     </span>
-                    <span className="inline-flex items-center gap-1">
+                    <span className="inline-flex items-center gap-1.5">
                       <span className="w-3 h-3 rounded bg-emerald-500 inline-block" />
-                      بلدم (تسلط کامل)
+                      پاسخ درست (تسلط)
                     </span>
-                    <span className="inline-flex items-center gap-1">
+                    <span className="inline-flex items-center gap-1.5">
                       <span className="w-3 h-3 rounded bg-rose-500 inline-block" />
-                      پاسخ اشتباه (تکرار بیشتر)
+                      نیازمند تکرار
                     </span>
                   </div>
                 </div>
 
-                {/* Selected Cell Inspector Card */}
-                <div className="lg:col-span-5 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/90 dark:bg-slate-800/50 space-y-3.5">
-                  <div className="space-y-1">
-                    <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 tabular-nums">
-                      تلاقی ردیف {toPersianDigits(selRow)} و ستون {toPersianDigits(selCol)}:
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-3.5 py-1.5 rounded-xl bg-blue-600 text-white text-lg sm:text-xl font-extrabold">
-                        <LtrMultiplyEq a={selRow} b={selCol} product={selRow * selCol} />
-                      </span>
-                      {selRow !== selCol && (
-                        <span className="px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5">
-                          <span>جابه‌جایی:</span>
-                          <LtrMultiplyEq a={selCol} b={selRow} product={selRow * selCol} />
-                        </span>
+                {/* Interactive Right Deck: Direct Quiz Feedback OR Clean Study Inspector */}
+                <div className="lg:col-span-5 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/90 dark:bg-slate-800/50 space-y-4">
+                  {exploreMode === 'quiz' ? (
+                    <>
+                      <div className="space-y-1 text-center">
+                        <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
+                          روی هر خانه از جدول بزنید و جوابش را وارد کنید
+                        </div>
+                        <div
+                          dir="ltr"
+                          className="pt-1 flex items-center justify-center gap-2.5 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100 tabular-nums"
+                        >
+                          <span>{toPersianDigits(selRow)}</span>
+                          <span className="text-blue-600 dark:text-blue-400">×</span>
+                          <span>{toPersianDigits(selCol)}</span>
+                          <span className="text-slate-400">=</span>
+                          <AnswerDisplayBox value={tableAnswer} />
+                        </div>
+                      </div>
+
+                      <BuiltInNumericKeypad
+                        value={tableAnswer}
+                        onDigit={(d) =>
+                          setTableAnswer((prev) => (prev.length >= 3 ? prev : `${prev}${d}`))
+                        }
+                        onBackspace={() => setTableAnswer((prev) => prev.slice(0, -1))}
+                        onSubmit={handleSubmitTableCell}
+                        submitLabel="بررسی"
+                      />
+
+                      {tableFeedback && (
+                        <div
+                          className={`p-3 rounded-xl border space-y-1.5 ${
+                            tableFeedback.ok
+                              ? 'bg-emerald-50 dark:bg-emerald-950/45 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-100'
+                              : 'bg-rose-50 dark:bg-rose-950/45 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-100'
+                          }`}
+                        >
+                          <div className="flex items-center gap-2 font-bold text-xs sm:text-sm">
+                            {tableFeedback.ok ? (
+                              <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                            ) : (
+                              <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
+                            )}
+                            <span>
+                              <BidiText text={tableFeedback.title} />
+                            </span>
+                          </div>
+                          <p className="text-xs opacity-90 leading-relaxed">
+                            <BidiText text={tableFeedback.detail} />
+                          </p>
+                          {!tableFeedback.ok && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const next = pickNextTableCell(
+                                  stats,
+                                  tableSessionResults,
+                                  selRow,
+                                  selCol
+                                );
+                                handleSelectTableCell(next.row, next.col);
+                              }}
+                              className="min-h-[36px] px-3 py-1 rounded-lg bg-white dark:bg-slate-900 border border-rose-300 dark:border-rose-700 text-xs font-bold text-rose-800 dark:text-rose-200 hover:bg-rose-100 dark:hover:bg-rose-950/60"
+                            >
+                              سؤال بعدی روی جدول
+                            </button>
+                          )}
+                        </div>
                       )}
-                    </div>
-                  </div>
+                    </>
+                  ) : (
+                    <>
+                      <div className="space-y-2">
+                        <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
+                          تلاقی ردیف {toPersianDigits(selRow)} و ستون {toPersianDigits(selCol)}
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="px-3.5 py-2 rounded-xl bg-blue-600 text-white text-xl font-extrabold">
+                            <LtrMultiplyEq a={selRow} b={selCol} product={selRow * selCol} />
+                          </span>
+                          {selRow !== selCol && (
+                            <span className="px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5">
+                              <span>جابه‌جایی:</span>
+                              <LtrMultiplyEq a={selCol} b={selRow} product={selRow * selCol} />
+                            </span>
+                          )}
+                        </div>
+                      </div>
 
-                  {/* Two-color Dot Array matching the split strategy */}
-                  <div className="flex flex-col items-center justify-center p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-                    <div
-                      dir="ltr"
-                      className="grid gap-1"
-                      style={{ gridTemplateColumns: `repeat(${selCol}, minmax(0, 1fr))` }}
-                      aria-label={`شکل ${selRow} ردیف در ${selCol} ستون`}
-                    >
-                      {Array.from({ length: selRow * selCol }).map((_, idx) => {
-                        const colIdx = idx % selCol;
-                        const isSplitPart = selCol > 5 && colIdx >= 5;
-                        return (
-                          <span
-                            key={idx}
-                            className={`w-2.5 h-2.5 rounded-full ${
-                              isSplitPart
-                                ? 'bg-teal-500 dark:bg-teal-400'
-                                : 'bg-blue-500 dark:bg-blue-400'
-                            }`}
-                          />
-                        );
-                      })}
-                    </div>
-                    <span className="mt-2 text-[11px] font-bold text-slate-600 dark:text-slate-300 tabular-nums text-center">
-                      {selCol > 5
-                        ? `${toPersianDigits(selRow)} ردیف × (${toPersianDigits(5)} ستون آبی + ${toPersianDigits(selCol - 5)} ستون سبز) = ${toPersianDigits(selRow * selCol)} دایره`
-                        : `${toPersianDigits(selRow)} ردیف × ${toPersianDigits(selCol)} ستون = ${toPersianDigits(selRow * selCol)} دایره`}
-                    </span>
-                  </div>
+                      <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-2">
+                        <div className="text-xs font-bold text-blue-700 dark:text-blue-300">
+                          نکته محاسبه سریع
+                        </div>
+                        <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                          <BidiText text={buildTrickExplanation(selRow, selCol)} />
+                        </p>
+                      </div>
 
-                  <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed font-medium">
-                    <BidiText text={buildTrickExplanation(selRow, selCol)} />
-                  </p>
+                      <div className="text-xs font-semibold text-slate-600 dark:text-slate-300 tabular-nums">
+                        {selectedIsWeak ? (
+                          <span className="text-rose-600 dark:text-rose-400 inline-flex items-center gap-1.5">
+                            <XCircle className="w-4 h-4 shrink-0" />
+                            <span>
+                              نیاز به تکرار ({toPersianDigits(selectedRec?.wrong || 1)} خطای ثبت‌شده)
+                            </span>
+                          </span>
+                        ) : selectedIsMastered ? (
+                          <span className="text-emerald-700 dark:text-emerald-300 inline-flex items-center gap-1.5">
+                            <CheckCircle2 className="w-4 h-4 shrink-0" />
+                            <span>تسلط کامل بر این ضرب</span>
+                          </span>
+                        ) : (
+                          <span>هنوز روی این خانه آزمونی ثبت نشده است.</span>
+                        )}
+                      </div>
 
-                  <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                    <button
-                      type="button"
-                      onClick={() => startPracticeWith('single', selRow)}
-                      className="flex-1 min-h-[40px] px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5"
-                    >
-                      <Zap className="w-3.5 h-3.5" />
-                      <span>تمرین جدول {toPersianDigits(selRow)}</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => startPracticeWith(weakFactsList.length > 0 ? 'mistakes' : 'smart')}
-                      className={`flex-1 min-h-[40px] px-3 py-1.5 rounded-xl text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 tabular-nums ${
-                        weakFactsList.length > 0
-                          ? 'bg-rose-600 hover:bg-rose-700'
-                          : 'bg-teal-600 hover:bg-teal-700'
-                      }`}
-                    >
-                      <Flame className="w-3.5 h-3.5" />
-                      <span>
-                        {weakFactsList.length > 0
-                          ? `تمرین اشتباهات (${toPersianDigits(weakFactsList.length)})`
-                          : 'تمرین هوشمند'}
-                      </span>
-                    </button>
-                  </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setExploreMode('quiz');
+                          setTableAnswer('');
+                          setTableFeedback(null);
+                        }}
+                        className="w-full min-h-[42px] px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2"
+                      >
+                        <HelpCircle className="w-4 h-4 shrink-0" />
+                        <span>
+                          آزمون همین خانه ({toPersianDigits(selRow)}×{toPersianDigits(selCol)})
+                        </span>
+                      </button>
+                    </>
+                  )}
                 </div>
               </div>
             </div>
@@ -986,7 +1379,7 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
                         : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
                     }`}
                   >
-                    مرور هوشمند (اولویت با اشتباهات)
+                    مرور هوشمند (تکرار بیشتر اشتباهات)
                   </button>
 
                   <button
@@ -1002,24 +1395,22 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
                     فقط اشتباهات ({toPersianDigits(weakFactsList.length)})
                   </button>
 
-                  <div className="inline-flex items-center gap-1.5">
-                    <select
-                      aria-label="انتخاب جدول یک عدد خاص"
-                      value={scope === 'single' ? singleTable : ''}
-                      onChange={(e) => {
-                        const val = Number(e.target.value);
-                        if (val >= 2) startPracticeWith('single', val);
-                      }}
-                      className="min-h-[38px] px-2.5 py-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200"
-                    >
-                      <option value="">انتخاب جدول خاص...</option>
-                      {Array.from({ length: maxRange - 1 }, (_, i) => i + 2).map((n) => (
-                        <option key={n} value={n}>
-                          جدول {toPersianDigits(n)}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+                  <select
+                    aria-label="انتخاب جدول یک عدد خاص"
+                    value={scope === 'single' ? singleTable : ''}
+                    onChange={(e) => {
+                      const val = Number(e.target.value);
+                      if (val >= 2) startPracticeWith('single', val);
+                    }}
+                    className="min-h-[38px] px-2.5 py-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200"
+                  >
+                    <option value="">انتخاب یک جدول...</option>
+                    {Array.from({ length: maxRange - 1 }, (_, i) => i + 2).map((n) => (
+                      <option key={n} value={n}>
+                        جدول {toPersianDigits(n)}
+                      </option>
+                    ))}
+                  </select>
 
                   <button
                     type="button"
@@ -1071,13 +1462,13 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
                 </div>
               </div>
 
-              {/* Main Practice Card */}
+              {/* Main Practice Card (100% Phone Keyboard Free) */}
               <div className="p-5 sm:p-6 rounded-3xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm space-y-5">
                 {question.isRetryMistake && (
                   <div className="px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-xs font-bold text-rose-800 dark:text-rose-200 flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5">
                       <Flame className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
-                      تکرار هوشمند برای تثبیت پاسخ اشتباه قبلی (جایزه ویژه هنگام تثبیت!)
+                      تکرار هوشمند برای تثبیت اشتباه قبلی (پاداش ویژه هنگام تثبیت)
                     </span>
                     <span className="tabular-nums shrink-0">
                       {toPersianDigits(question.priorWrongCount)} خطای قبلی
@@ -1092,8 +1483,9 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
                       پایان چالش ۶۰ ثانیه‌ای!
                     </h3>
                     <p className="text-sm text-slate-600 dark:text-slate-300 tabular-nums">
-                      تعداد پاسخ درست در این دور: <strong>{toPersianDigits(timedSessionScore)}</strong>{' '}
-                      (رکورد کل: <strong>{toPersianDigits(stats.timedBestScore)}</strong>)
+                      تعداد پاسخ درست در این دور:{' '}
+                      <strong>{toPersianDigits(timedSessionScore)}</strong> (رکورد کل:{' '}
+                      <strong>{toPersianDigits(stats.timedBestScore)}</strong>)
                     </p>
                     <button
                       type="button"
@@ -1114,89 +1506,45 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
                         <span className="text-blue-600 dark:text-blue-400">×</span>
                         <span>{toPersianDigits(question.b)}</span>
                         <span className="text-slate-400">=</span>
-                        <input
-                          ref={inputRef}
-                          type="text"
-                          inputMode="numeric"
-                          dir="ltr"
-                          value={answerInput}
-                          onChange={(e) =>
-                            setAnswerInput(
-                              normalizeMathLiveInput(e.target.value).replace(/\D/g, '').slice(0, 3)
-                            )
-                          }
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter') handleSubmitAnswer();
-                          }}
-                          aria-label="پاسخ ضرب"
-                          placeholder="؟"
-                          className="w-24 sm:w-28 min-h-[54px] px-3 py-2 text-center rounded-2xl border-2 border-blue-400 dark:border-blue-600 bg-slate-50 dark:bg-slate-800 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 tabular-nums"
-                        />
+                        <AnswerDisplayBox value={practiceAnswer} />
                       </div>
 
-                      {/* Tactile Numeric Keypad */}
-                      <div dir="ltr" className="w-full max-w-xs grid grid-cols-3 gap-2">
-                        {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((d) => (
-                          <button
-                            key={d}
-                            type="button"
-                            onClick={() => handleKeypadDigit(d)}
-                            className="min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 font-bold text-base text-slate-800 dark:text-slate-100 active:scale-95 transition-transform tabular-nums"
-                          >
-                            {toPersianDigits(d)}
-                          </button>
-                        ))}
-                        <button
-                          type="button"
-                          onClick={() => setAnswerInput((v) => v.slice(0, -1))}
-                          aria-label="پاک کردن یک رقم"
-                          className="min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center"
-                        >
-                          <Delete className="w-5 h-5" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleKeypadDigit('0')}
-                          className="min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 font-bold text-base text-slate-800 dark:text-slate-100 tabular-nums"
-                        >
-                          {toPersianDigits(0)}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={handleSubmitAnswer}
-                          disabled={!answerInput.trim()}
-                          className="min-h-[44px] rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-bold text-xs sm:text-sm"
-                        >
-                          ثبت
-                        </button>
-                      </div>
+                      <BuiltInNumericKeypad
+                        value={practiceAnswer}
+                        onDigit={(d) =>
+                          setPracticeAnswer((prev) => (prev.length >= 3 ? prev : `${prev}${d}`))
+                        }
+                        onBackspace={() => setPracticeAnswer((prev) => prev.slice(0, -1))}
+                        onSubmit={handleSubmitPractice}
+                        submitLabel="ثبت"
+                      />
                     </div>
 
-                    {lastFeedback && (
+                    {practiceFeedback && (
                       <div
                         className={`p-3.5 rounded-2xl border space-y-1 ${
-                          lastFeedback.ok
+                          practiceFeedback.ok
                             ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-100'
                             : 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-100'
                         }`}
                       >
                         <div className="flex items-center gap-2 font-bold text-xs sm:text-sm">
-                          {lastFeedback.ok ? (
+                          {practiceFeedback.ok ? (
                             <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                           ) : (
                             <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
                           )}
                           <span>
-                            <BidiText text={lastFeedback.title} />
+                            <BidiText text={practiceFeedback.title} />
                           </span>
                         </div>
                         <p className="text-xs opacity-90 leading-relaxed">
-                          <BidiText text={lastFeedback.detail} />
+                          <BidiText text={practiceFeedback.detail} />
                         </p>
-                        {lastFeedback.bonusText && (
+                        {practiceFeedback.bonusText && (
                           <div className="inline-flex items-center gap-1 pt-0.5 text-xs font-bold text-amber-700 dark:text-amber-300">
                             <Sparkles className="w-3.5 h-3.5" />
-                            <span>{lastFeedback.bonusText}</span>
+                            <span>{practiceFeedback.bonusText}</span>
                           </div>
                         )}
                       </div>
@@ -1267,15 +1615,29 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
                 ) : (
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     {weakFactsList.slice(0, 12).map(({ a, b, rec }) => (
-                      <div
+                      <button
                         key={factKey(a, b)}
-                        className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-800 flex items-center justify-between text-xs font-bold tabular-nums"
+                        type="button"
+                        onClick={() => {
+                          setSelRow(a);
+                          setSelCol(b);
+                          setExploreMode('quiz');
+                          setTableAnswer('');
+                          setTableFeedback(null);
+                          setTab('explore');
+                        }}
+                        className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-800 hover:border-rose-400 flex items-center justify-between text-xs font-bold tabular-nums transition-colors"
                       >
-                        <LtrMultiplyEq a={a} b={b} product={a * b} className="text-slate-900 dark:text-slate-100" />
+                        <LtrMultiplyEq
+                          a={a}
+                          b={b}
+                          product={a * b}
+                          className="text-slate-900 dark:text-slate-100"
+                        />
                         <span className="text-rose-600 dark:text-rose-400">
                           {toPersianDigits(rec.wrong)} خطا
                         </span>
-                      </div>
+                      </button>
                     ))}
                   </div>
                 )}
@@ -1297,7 +1659,8 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
                             جدول {toPersianDigits(row)}
                           </span>
                           <span className="text-slate-500 dark:text-slate-400">
-                            {toPersianDigits(rowMastered)} از {toPersianDigits(maxRange)} ({toPersianDigits(pct)}٪)
+                            {toPersianDigits(rowMastered)} از {toPersianDigits(maxRange)} (
+                            {toPersianDigits(pct)}٪)
                           </span>
                         </div>
                         <div className="h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
@@ -1316,7 +1679,10 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
               <div className="space-y-3">
                 <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
                   <Trophy className="w-4 h-4 text-amber-500" />
-                  <span>نشان‌ها و جوایز افتخار ({toPersianDigits(stats.unlockedBadges.length)} از {toPersianDigits(BADGE_DEFS.length)})</span>
+                  <span>
+                    نشان‌ها و جوایز افتخار ({toPersianDigits(stats.unlockedBadges.length)} از{' '}
+                    {toPersianDigits(BADGE_DEFS.length)})
+                  </span>
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {BADGE_DEFS.map((b) => {
@@ -1379,8 +1745,10 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
                       onClick={() => {
                         setStats(DEFAULT_STATS);
                         setRetryQueue([]);
+                        setTableSessionResults({});
                         setConfirmReset(false);
-                        setLastFeedback(null);
+                        setPracticeFeedback(null);
+                        setTableFeedback(null);
                       }}
                       className="min-h-[34px] px-3 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold"
                     >

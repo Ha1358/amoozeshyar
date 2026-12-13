@@ -48,9 +48,12 @@ import {
   saveAudioTracksToDB,
 } from './utils/audioStorage';
 import {
+  BUILTIN_COURSE_CATALOG,
   attachCourseProfileTags,
   autoLoadCoursesForProfile,
+  compareCatalogVersions,
   courseMatchesProfile,
+  fetchCoursesFromUrl,
   hasAudioSupport,
   isExtracurricularCourse,
   isMathCourse,
@@ -392,6 +395,53 @@ export default function App() {
           setRemoteUpdateStatus(res);
         }
       });
+    }
+
+    // Silently refresh any already-installed built-in course when the bundled catalog version is newer
+    const isFileProto = typeof window !== 'undefined' && window.location.protocol === 'file:';
+    if (!isFileProto && courses.length > 0) {
+      const baseUrl = import.meta.env.BASE_URL || '/';
+      const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+      const staleBuiltins = courses
+        .map((installed) => {
+          const entry = BUILTIN_COURSE_CATALOG.find((b) => b.id === installed.id);
+          if (!entry || !entry.localPath || !entry.version) return null;
+          if (compareCatalogVersions(entry.version, installed.version) > 0) {
+            return { installed, entry };
+          }
+          return null;
+        })
+        .filter((item): item is NonNullable<typeof item> => item !== null);
+
+      if (staleBuiltins.length > 0) {
+        void (async () => {
+          const refreshedList: CustomSubjectPackage[] = [];
+          for (const { installed, entry } of staleBuiltins) {
+            const localUrl = `${normalizedBase}${entry.localPath!.replace(/^\/+/, '')}`;
+            try {
+              const res = await fetchCoursesFromUrl(localUrl, 8000);
+              if (res.courses.length > 0) {
+                refreshedList.push(
+                  attachCourseProfileTags(
+                    {
+                      ...res.courses[0],
+                      id: installed.id,
+                      sourceUrl: installed.sourceUrl || entry.url,
+                    },
+                    undefined,
+                    entry
+                  )
+                );
+              }
+            } catch {
+              // Ignore local refresh error
+            }
+          }
+          if (refreshedList.length > 0) {
+            setCourses((prev) => mergeCoursesPreservingMetadata(prev, refreshedList).nextCourses);
+          }
+        })();
+      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

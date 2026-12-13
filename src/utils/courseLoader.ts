@@ -284,8 +284,8 @@ export const BUILTIN_COURSE_CATALOG: CatalogCourseEntry[] = [
   {
     id: 'math_grade8_complete',
     title: 'ریاضی پایه هشتم (کامل)',
-    subtitle: '۹ فصل کامل همراه با درسنامه رنگی، آزمایشگاه تعاملی، فرمول‌ها، تمرین و آزمون',
-    version: '2.3.6',
+    subtitle: '۹ فصل کامل همراه با درسنامه رنگی، کمیک آموزشی، آزمایشگاه تعاملی، فرمول‌ها، تمرین و آزمون',
+    version: '2.3.7',
     category: 'math',
     isExtracurricular: false,
     educationLevels: ['middle'],
@@ -582,7 +582,7 @@ export function matchCatalogEntriesForProfile(
   });
 }
 
-function compareCatalogVersions(a?: string, b?: string): number {
+export function compareCatalogVersions(a?: string, b?: string): number {
   const pa = (a || '').replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
   const pb = (b || '').replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
   const len = Math.max(pa.length, pb.length);

@@ -136,11 +136,26 @@ export interface CustomLessonSection {
   note?: string;
 }
 
+export interface CustomComicPage {
+  image: string;
+  title?: string;
+  caption?: string;
+  takeaway?: string;
+}
+
+export interface CustomLessonComic {
+  title?: string;
+  subtitle?: string;
+  episodeLabel?: string;
+  pages: CustomComicPage[];
+}
+
 export interface CustomLessonItem {
   id: string;
   title: string;
   summary: string;
   prerequisite?: string;
+  comic?: CustomLessonComic;
   sections: CustomLessonSection[];
   vocab?: VocabItem[];
   dialogue?: {

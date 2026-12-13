@@ -15,8 +15,8 @@ const versionJson = fs.existsSync(versionJsonPath)
   ? JSON.parse(fs.readFileSync(versionJsonPath, 'utf8'))
   : {};
 
-const appVersion = String(pkgJson.version || versionJson.version || '2.3.17');
-const appVersionCode = Number(versionJson.versionCode || 40);
+const appVersion = String(pkgJson.version || versionJson.version || '2.3.18');
+const appVersionCode = Number(versionJson.versionCode || 41);
 
 function findFileRecursive(dir, targetNames) {
   if (!fs.existsSync(dir)) return null;

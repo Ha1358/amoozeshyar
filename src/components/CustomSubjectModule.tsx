@@ -36,6 +36,7 @@ import {
   ChevronDown,
   ChevronUp,
   ArrowUpLeft,
+  BookImage,
 } from 'lucide-react';
 import {
   Chapter1Labs,
@@ -99,6 +100,14 @@ import {
   type PrintableQuestionItem,
 } from './PrintableWorksheetModal';
 import { formatProfileSummary, isProfileComplete } from './ProfileModal';
+import { LessonComicViewer } from './LessonComicViewer';
+import {
+  clearLessonComicFromDB,
+  loadLessonComicFromDB,
+  saveLessonComicToDB,
+  type LoadedCustomComic,
+} from '../utils/comicStorage';
+import type { CustomComicPage } from '../types/courses';
 
 export const validateCustomSubjectPackage = validateCoursePackage;
 
@@ -1042,8 +1051,9 @@ export function CustomSubjectModule({
 }) {
   const [chapterIdx, setChapterIdx] = useState(0);
   const [lessonIdx, setLessonIdx] = useState(0);
-  const [tab, setTab] = useState<'lesson' | 'practice' | 'quiz'>('lesson');
+  const [tab, setTab] = useState<'lesson' | 'comic' | 'practice' | 'quiz'>('lesson');
   const [printMode, setPrintMode] = useState<'practice' | 'quiz' | null>(null);
+  const [customComic, setCustomComic] = useState<LoadedCustomComic | null>(null);
 
   // Per-lesson question series round (0 = primary set, 1..N = variants)
   const [variantRoundByLesson, setVariantRoundByLesson] = useState<Record<string, number>>({});
@@ -1165,6 +1175,29 @@ export function CustomSubjectModule({
   const ch = pkg.chapters[chapterIdx] ?? pkg.chapters[0];
   const lesson = ch.lessons[lessonIdx] ?? ch.lessons[0];
   const dir = pkg.dir || 'rtl';
+
+  useEffect(() => {
+    let active = true;
+    let allocatedUrls: string[] = [];
+
+    loadLessonComicFromDB(pkg.id, lesson.id).then((loaded) => {
+      if (!active) {
+        loaded?.objectUrls.forEach((u) => URL.revokeObjectURL(u));
+        return;
+      }
+      allocatedUrls = loaded?.objectUrls || [];
+      setCustomComic(loaded);
+    });
+
+    return () => {
+      active = false;
+      allocatedUrls.forEach((u) => URL.revokeObjectURL(u));
+    };
+  }, [pkg.id, lesson.id]);
+
+  const builtinComicPages = lesson.comic?.pages || [];
+  const customComicPages: CustomComicPage[] = customComic?.pages || [];
+  const totalComicPagesCount = builtinComicPages.length + customComicPages.length;
   const showAudio = hasAudioSupport(pkg);
   const isMathCourse = pkg.category === 'math' || pkg.id.includes('math');
 
@@ -1703,10 +1736,18 @@ export function CustomSubjectModule({
         ))}
       </div>
 
-      {/* 3 Mode Tabs */}
-      <div className="grid grid-cols-3 gap-1.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-1.5 rounded-2xl">
+      {/* 4 Mode Tabs */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-1.5 rounded-2xl">
         {[
           { id: 'lesson' as const, label: 'درسنامه درس', Icon: BookOpen },
+          {
+            id: 'comic' as const,
+            label:
+              totalComicPagesCount > 0
+                ? `کمیک درس (${toPersianDigits(totalComicPagesCount)})`
+                : 'کمیک درس',
+            Icon: BookImage,
+          },
           {
             id: 'practice' as const,
             label: `تمرین درس (${toPersianDigits(lesson.exercises.length)})`,
@@ -1722,7 +1763,7 @@ export function CustomSubjectModule({
             key={id}
             type="button"
             onClick={() => setTab(id)}
-            className={`min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold ${
+            className={`min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap ${
               tab === id
                 ? 'bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-300 shadow-sm'
                 : 'text-slate-600 dark:text-slate-400'
@@ -1848,6 +1889,26 @@ export function CustomSubjectModule({
                               <ArrowUpLeft className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
                             </button>
                           ))}
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setFloatingNotesOpen(false);
+                              setTab('comic');
+                              window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }}
+                            className="w-full min-h-[38px] px-3 py-1.5 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/70 dark:bg-indigo-950/35 hover:bg-indigo-100/80 text-right flex items-center justify-between gap-2 text-xs font-bold text-indigo-900 dark:text-indigo-200 transition-colors"
+                          >
+                            <span className="flex items-center gap-2">
+                              <BookImage className="w-3.5 h-3.5 shrink-0" />
+                              <span>
+                                {totalComicPagesCount > 0
+                                  ? `کمیک آموزشی درس (${toPersianDigits(totalComicPagesCount)} صفحه)`
+                                  : 'بخش کمیک درس'}
+                              </span>
+                            </span>
+                            <ArrowUpLeft className="w-3.5 h-3.5 shrink-0" />
+                          </button>
 
                           {lesson.exercises.length > 0 && (
                             <button
@@ -2044,6 +2105,21 @@ export function CustomSubjectModule({
                       </button>
                     );
                   })}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTab('comic');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="min-h-[36px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition-colors"
+                  >
+                    <BookImage className="w-4 h-4 shrink-0" />
+                    <span>
+                      {totalComicPagesCount > 0
+                        ? `کمیک درس (${toPersianDigits(totalComicPagesCount)} صفحه)`
+                        : 'کمیک درس'}
+                    </span>
+                  </button>
                   {chapterLabElement && (
                     <button
                       type="button"
@@ -2358,6 +2434,39 @@ export function CustomSubjectModule({
               </button>
             </div>
           </div>
+        )}
+
+        {tab === 'comic' && (
+          <LessonComicViewer
+            courseTitle={pkg.title}
+            chapterShort={ch.short}
+            lessonTitle={lesson.title}
+            isMathCourse={isMathCourse}
+            builtinComic={lesson.comic}
+            customPages={customComicPages}
+            customTitle={customComic?.title}
+            hasExercises={lesson.exercises.length > 0}
+            onUploadImages={async (files) => {
+              if (!files || files.length === 0) return;
+              await saveLessonComicToDB(pkg.id, lesson.id, Array.from(files));
+              customComic?.objectUrls.forEach((u) => URL.revokeObjectURL(u));
+              const refreshed = await loadLessonComicFromDB(pkg.id, lesson.id);
+              setCustomComic(refreshed);
+            }}
+            onClearCustomImages={async () => {
+              await clearLessonComicFromDB(pkg.id, lesson.id);
+              customComic?.objectUrls.forEach((u) => URL.revokeObjectURL(u));
+              setCustomComic(null);
+            }}
+            onGoToLesson={() => {
+              setTab('lesson');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onGoToPractice={() => {
+              setTab('practice');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
         )}
 
         {tab === 'practice' && (

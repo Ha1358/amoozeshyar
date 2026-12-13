@@ -16,8 +16,8 @@ const versionJson = fs.existsSync(versionJsonPath)
       versionCode?: number;
     })
   : {};
-const APP_VERSION = pkgJson.version || versionJson.version || '2.3.17';
-const APK_VERSION_CODE = Number(versionJson.versionCode || 40);
+const APP_VERSION = pkgJson.version || versionJson.version || '2.3.18';
+const APK_VERSION_CODE = Number(versionJson.versionCode || 41);
 const rawBase = process.env.GITHUB_PAGES_BASE || '/';
 const PAGES_BASE = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 
@@ -164,7 +164,7 @@ export default defineConfig(() => {
                 ],
               },
               workbox: {
-                globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+                globPatterns: ['**/*.{js,css,html,ico,png,jpg,webp,svg,woff2}'],
                 globIgnores: [
                   '**/assets/aistudio/**',
                   '**/riazi8-offline.html',

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   BookOpen,
-  FileText,
   Calculator,
   BarChart3,
   Type,
@@ -13,7 +12,6 @@ import {
   X,
   Smartphone,
   PlusCircle,
-  Headphones,
   RefreshCw,
   User,
   Home,
@@ -251,7 +249,6 @@ export default function App() {
     ? visibleCourses.find((c) => c.id === activeCourseId) ?? null
     : null;
   const showCalculator = isMathCourse(activeCourse);
-  const showAudioTools = hasAudioSupport(activeCourse);
 
   const showToastMsg = (ok: boolean, msg: string) => {
     setToast({ ok, msg });
@@ -835,189 +832,127 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
-      {/* Compact Header (Safe-Area + Guaranteed Visible Logo & Update Button on Mobile APK) */}
-      <header className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 pt-[env(safe-area-inset-top)] sticky top-0 z-40">
-        <div className="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2">
+      {/* Unified Slim Header (Single Bar on Desktop & Mobile — Secondary Tools Inside Menu Popover) */}
+      <header className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 pt-[env(safe-area-inset-top)] sticky top-0 z-40">
+        <div className="max-w-6xl mx-auto px-3 sm:px-4 py-2 flex items-center justify-between gap-2 relative">
           <button
             type="button"
             onClick={() => {
               setActiveCourseId(null);
               setMobileMenuOpen(false);
             }}
-            className="flex items-center gap-2 shrink-0 text-right"
+            className="flex items-center gap-2 shrink-0 text-right min-h-[40px]"
           >
             <img
               src={appLogoUrl}
               alt="آموزش یار"
-              className="w-9 h-9 rounded-xl shrink-0 shadow-sm object-cover"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl shrink-0 shadow-sm object-cover"
             />
-            <span className="text-base sm:text-lg font-bold text-blue-900 dark:text-blue-200 whitespace-nowrap shrink-0">
+            <span className="text-base sm:text-lg font-extrabold text-blue-900 dark:text-blue-200 whitespace-nowrap shrink-0">
               آموزش یار
             </span>
           </button>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-4 xl:gap-5 text-xs xl:text-sm font-semibold text-slate-600 dark:text-slate-300">
-            <button
-              type="button"
-              onClick={() => setActiveCourseId(null)}
-              className={`inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${
-                !activeCourse
-                  ? 'text-blue-700 dark:text-blue-300 font-bold'
-                  : 'hover:text-blue-700 dark:hover:text-blue-300'
-              }`}
-            >
-              <Home className="w-4 h-4" />
-              صفحه اصلی
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveModal('multiplication')}
-              className="inline-flex items-center gap-1.5 text-teal-700 dark:text-teal-300 hover:underline transition-colors whitespace-nowrap shrink-0 font-bold"
-            >
-              <Grid3X3 className="w-4 h-4" />
-              جدول ضرب
-            </button>
-            {showCalculator && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => setActiveModal('formulas')}
-                  className="inline-flex items-center gap-1.5 hover:text-blue-700 dark:hover:text-blue-300 transition-colors whitespace-nowrap shrink-0"
-                >
-                  <FileText className="w-4 h-4" />
-                  فرمول‌ها
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveModal('scratchpad')}
-                  className="inline-flex items-center gap-1.5 hover:text-blue-700 dark:hover:text-blue-300 transition-colors whitespace-nowrap shrink-0"
-                >
-                  <Calculator className="w-4 h-4" />
-                  ماشین‌حساب
-                </button>
-              </>
-            )}
-            {showAudioTools && (
-              <button
-                type="button"
-                onClick={() => setActiveModal('audio')}
-                className="inline-flex items-center gap-1.5 text-teal-700 dark:text-teal-400 hover:underline whitespace-nowrap shrink-0 font-bold"
-              >
-                <Headphones className="w-4 h-4" />
-                صوت‌های درس
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={() => setActiveModal('profile')}
-              className="inline-flex items-center gap-1.5 hover:text-blue-700 dark:hover:text-blue-300 transition-colors whitespace-nowrap shrink-0"
-            >
-              <User className="w-4 h-4 shrink-0" />
-              <span className="max-w-[110px] truncate">
-                {userProfile.fullName.trim() || 'پروفایل'}
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveModal('dashboard')}
-              className="inline-flex items-center gap-1.5 hover:text-blue-700 dark:hover:text-blue-300 transition-colors whitespace-nowrap shrink-0"
-            >
-              <BarChart3 className="w-4 h-4" />
-              کارنامه
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveModal('onlineUpdate')}
-              className={`inline-flex items-center gap-1.5 hover:underline whitespace-nowrap shrink-0 font-bold ${
-                hasUpdateAvailable
-                  ? 'text-emerald-700 dark:text-emerald-300'
-                  : 'text-indigo-700 dark:text-indigo-300'
-              }`}
-            >
-              <RefreshCw className="w-4 h-4" />
-              <span>{hasUpdateAvailable ? 'نسخه جدید!' : 'بروزرسانی'}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveModal('about')}
-              className="inline-flex items-center gap-1.5 hover:text-blue-700 dark:hover:text-blue-300 transition-colors whitespace-nowrap shrink-0"
-            >
-              <Info className="w-4 h-4" />
-              درباره
-            </button>
-            {!hideInstallActions && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => setActiveModal('pwa')}
-                  className="inline-flex items-center gap-1.5 text-blue-700 dark:text-blue-300 hover:underline whitespace-nowrap shrink-0 font-bold"
-                >
-                  <Smartphone className="w-4 h-4" />
-                  نصب موبایل / APK
-                </button>
-                <button
-                  type="button"
-                  onClick={handleDirectOfflineDownload}
-                  disabled={downloadingOffline}
-                  className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 hover:underline transition-colors whitespace-nowrap shrink-0 font-bold"
-                >
-                  <Download className="w-4 h-4" />
-                  {downloadingOffline ? 'در حال آماده‌سازی...' : 'HTML آفلاین'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveModal('font')}
-                  className="inline-flex items-center gap-1.5 hover:text-blue-700 dark:hover:text-blue-300 transition-colors whitespace-nowrap shrink-0"
-                >
-                  <Type className="w-4 h-4" />
-                  فونت
-                </button>
-              </>
-            )}
-            <button
-              type="button"
-              onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-              className="inline-flex items-center gap-1.5 hover:text-blue-700 dark:hover:text-blue-300 transition-colors whitespace-nowrap shrink-0"
-            >
-              {theme === 'dark' ? (
-                <>
-                  <Sun className="w-4 h-4" /> روز
-                </>
-              ) : (
-                <>
-                  <Moon className="w-4 h-4" /> شب
-                </>
-              )}
-            </button>
+          {/* Clean Desktop Navigation: Only Core Destinations + Single Tools Menu */}
+          <nav className="hidden lg:flex items-center gap-2 text-xs xl:text-sm font-bold text-slate-600 dark:text-slate-300">
             <button
               type="button"
               onClick={() => {
+                setActiveCourseId(null);
+                setMobileMenuOpen(false);
+              }}
+              className={`min-h-[38px] px-3 py-1.5 rounded-xl inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${
+                !activeCourse
+                  ? 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300'
+                  : 'hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-blue-700 dark:hover:text-blue-300'
+              }`}
+            >
+              <Home className="w-4 h-4 shrink-0" />
+              <span>صفحه اصلی</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setActiveModal('multiplication');
+              }}
+              className="min-h-[38px] px-3 py-1.5 rounded-xl inline-flex items-center gap-1.5 text-teal-700 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950/40 transition-colors whitespace-nowrap shrink-0"
+            >
+              <Grid3X3 className="w-4 h-4 shrink-0" />
+              <span>جدول ضرب</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
                 setAddSubjectMode('local');
                 setActiveModal('addSubject');
               }}
-              className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors whitespace-nowrap shrink-0"
+              className="min-h-[38px] px-3 py-1.5 rounded-xl inline-flex items-center gap-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-blue-700 dark:hover:text-blue-300 transition-colors whitespace-nowrap shrink-0"
             >
               <PlusCircle className="w-4 h-4 shrink-0" />
               <span>مدیریت دروس</span>
             </button>
-          </nav>
 
-          {/* Compact Mobile Header Actions (Fits cleanly on 360px APK screens without hiding logo/update) */}
-          <div className="flex lg:hidden items-center gap-1.5 shrink-0">
             <button
               type="button"
-              onClick={() => setActiveModal('onlineUpdate')}
-              aria-label="بروزرسانی برنامه"
-              className={`min-h-[40px] px-2.5 py-1.5 rounded-xl border inline-flex items-center gap-1 text-xs font-bold whitespace-nowrap shrink-0 ${
-                hasUpdateAvailable
-                  ? 'border-emerald-500 bg-emerald-600 text-white'
-                  : 'border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300'
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setActiveModal('profile');
+              }}
+              className="min-h-[38px] px-3 py-1.5 rounded-xl inline-flex items-center gap-1.5 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 hover:border-blue-400 transition-colors whitespace-nowrap shrink-0"
+            >
+              <User className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+              <span className="max-w-[110px] truncate">
+                {userProfile.fullName.trim() || 'پروفایل'}
+              </span>
+            </button>
+
+            {hasUpdateAvailable && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setActiveModal('onlineUpdate');
+                }}
+                className="min-h-[38px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+              >
+                <RefreshCw className="w-4 h-4 shrink-0" />
+                <span>نسخه جدید!</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-label="منوی ابزارها و تنظیمات"
+              aria-expanded={mobileMenuOpen}
+              className={`min-h-[38px] px-3 py-1.5 rounded-xl border inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${
+                mobileMenuOpen
+                  ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300'
+                  : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-blue-400'
               }`}
             >
-              <RefreshCw className="w-3.5 h-3.5 shrink-0" />
-              <span>{hasUpdateAvailable ? 'نسخه جدید' : 'بروزرسانی'}</span>
+              {mobileMenuOpen ? <X className="w-4 h-4 shrink-0" /> : <Menu className="w-4 h-4 shrink-0" />}
+              <span>منو</span>
             </button>
+          </nav>
+
+          {/* Compact Mobile Header Actions */}
+          <div className="flex lg:hidden items-center gap-1.5 shrink-0">
+            {hasUpdateAvailable && (
+              <button
+                type="button"
+                onClick={() => setActiveModal('onlineUpdate')}
+                aria-label="نسخه جدید آماده است"
+                className="min-h-[40px] px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white inline-flex items-center gap-1 text-xs font-bold whitespace-nowrap shrink-0"
+              >
+                <RefreshCw className="w-3.5 h-3.5 shrink-0" />
+                <span>نسخه جدید</span>
+              </button>
+            )}
 
             {activeCourse ? (
               <button
@@ -1061,287 +996,163 @@ export default function App() {
           </div>
         </div>
 
-        {/* Loaded Courses Switcher Strip + Math Calculator / Formulas Shortcuts (Zero overlap!) */}
-        {visibleCourses.length > 0 && activeCourse && (
-          <div className="bg-slate-50 dark:bg-slate-950/60 border-t border-slate-200 dark:border-slate-800">
-            <div className="max-w-6xl mx-auto px-3 sm:px-4 py-2 flex items-center gap-2 overflow-x-auto">
-              <button
-                type="button"
-                onClick={() => setActiveCourseId(null)}
-                className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-blue-400"
-              >
-                <Home className="w-4 h-4 shrink-0 text-blue-600 dark:text-blue-400" />
-                <span>صفحه اصلی</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveModal('multiplication')}
-                className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 border border-teal-200 dark:border-teal-700 bg-teal-50 dark:bg-teal-950/40 text-teal-800 dark:text-teal-200 hover:bg-teal-100"
-              >
-                <Grid3X3 className="w-4 h-4 shrink-0" />
-                <span>جدول ضرب</span>
-              </button>
-
-              {showCalculator && (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => setActiveModal('scratchpad')}
-                    className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 bg-blue-600 hover:bg-blue-700 text-white"
-                  >
-                    <Calculator className="w-4 h-4 shrink-0" />
-                    <span>ماشین‌حساب</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveModal('formulas')}
-                    className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 border border-indigo-200 dark:border-indigo-700 bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300"
-                  >
-                    <FileText className="w-4 h-4 shrink-0" />
-                    <span>فرمول‌ها</span>
-                  </button>
-                </>
-              )}
-
-              {visibleCourses.map((cs) => (
-                <button
-                  key={cs.id}
-                  type="button"
-                  onClick={() => handleSelectCourse(cs.id)}
-                  className={`min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 border transition-colors ${
-                    activeCourse?.id === cs.id
-                      ? 'bg-blue-700 border-blue-700 text-white shadow-sm'
-                      : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-blue-400'
-                  }`}
-                >
-                  {isMathCourse(cs) ? (
-                    <Calculator className="w-4 h-4 shrink-0" />
-                  ) : (
-                    <BookOpen className="w-4 h-4 shrink-0" />
-                  )}
-                  <span>{cs.title}</span>
-                </button>
-              ))}
-
-              <button
-                type="button"
-                onClick={() => {
-                  setAddSubjectMode('local');
-                  setActiveModal('addSubject');
-                }}
-                className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 border border-dashed border-blue-400 dark:border-blue-600 text-blue-700 dark:text-blue-300 bg-blue-50/70 dark:bg-blue-950/30 hover:bg-blue-100"
-              >
-                <PlusCircle className="w-4 h-4 shrink-0" />
-                <span>مدیریت دروس</span>
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* Collapsible Mobile Drawer Menu */}
+        {/* Unified Tools & Secondary Menu Popover (Desktop Dropdown + Mobile Grid Drawer) */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-slate-200 dark:border-slate-800 px-3 py-3 bg-slate-50 dark:bg-slate-900 grid grid-cols-2 gap-2 text-xs font-bold">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setActiveModal('onlineUpdate');
-              }}
-              className="col-span-2 min-h-[46px] flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white"
-            >
-              <span className="flex items-center gap-2">
-                <RefreshCw className="w-4 h-4 shrink-0" />
-                <span>بروزرسانی برنامه و پشتیبان</span>
-              </span>
-              <span className="text-[11px] opacity-90" dir="ltr">
-                v{APP_VERSION}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setActiveCourseId(null);
-              }}
-              className="min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100"
-            >
-              <Home className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
-              صفحه اصلی
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setAddSubjectMode('local');
-                setActiveModal('addSubject');
-              }}
-              className="min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-blue-700 dark:text-blue-300"
-            >
-              <PlusCircle className="w-4 h-4 shrink-0" />
-              صفحه دروس
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setActiveModal('profile');
-              }}
-              className="col-span-2 min-h-[48px] flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-blue-200 dark:border-blue-800 text-slate-900 dark:text-slate-100"
-            >
-              <span className="flex items-center gap-2 min-w-0">
-                <User className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
-                <span className="truncate">
-                  {userProfile.fullName.trim() || 'پروفایل کاربری (تکمیل اطلاعات)'}
-                </span>
-              </span>
-              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 shrink-0 truncate max-w-[160px]">
-                {profileCompleted ? formatProfileSummary(userProfile) : 'ثبت مشخصات'}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setActiveModal('dashboard');
-              }}
-              className="min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100"
-            >
-              <BarChart3 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
-              کارنامه و سوابق
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setActiveModal('multiplication');
-              }}
-              className="col-span-2 min-h-[44px] flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-200"
-            >
-              <span className="flex items-center gap-2">
-                <Grid3X3 className="w-4 h-4 shrink-0" />
-                <span>جدول ضرب تعاملی و جوایز</span>
-              </span>
-              <span className="text-[11px] font-bold">همه پایه‌ها</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
-                setMobileMenuOpen(false);
-              }}
-              className="min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100"
-            >
-              {theme === 'dark' ? (
-                <>
-                  <Sun className="w-4 h-4 text-amber-500 shrink-0" />
-                  <span>حالت روز</span>
-                </>
-              ) : (
-                <>
-                  <Moon className="w-4 h-4 text-indigo-500 shrink-0" />
-                  <span>حالت شب</span>
-                </>
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setActiveModal('about');
-              }}
-              className="min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100"
-            >
-              <Info className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
-              درباره و مشخصات
-            </button>
-
-            {showAudioTools && (
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setActiveModal('audio');
-                }}
-                className="min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-teal-700 dark:text-teal-300"
-              >
-                <Headphones className="w-4 h-4 shrink-0" />
-                مدیریت صوت‌ها
-              </button>
-            )}
-            {showCalculator && (
-              <>
+          <div className="border-t border-slate-200 dark:border-slate-800 lg:border-t-0">
+            <div className="max-w-6xl mx-auto px-3 sm:px-4 lg:flex lg:justify-end">
+              <div className="py-3 lg:mt-1 lg:mb-2 lg:w-80 lg:rounded-2xl lg:border lg:border-slate-200 lg:dark:border-slate-700 lg:shadow-xl bg-slate-50 lg:bg-white dark:bg-slate-900 lg:p-3 grid grid-cols-2 lg:grid-cols-1 gap-2 text-xs font-bold">
                 <button
                   type="button"
                   onClick={() => {
                     setMobileMenuOpen(false);
-                    setActiveModal('formulas');
+                    setActiveModal('dashboard');
                   }}
-                  className="min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100"
+                  className="min-h-[42px] flex items-center gap-2 px-3 py-2 rounded-xl bg-white lg:bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:border-blue-400"
                 >
-                  <FileText className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0" />
-                  فرمول‌های ریاضی
+                  <BarChart3 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                  <span>کارنامه و سوابق</span>
                 </button>
+
                 <button
                   type="button"
                   onClick={() => {
                     setMobileMenuOpen(false);
-                    setActiveModal('scratchpad');
+                    setActiveModal('onlineUpdate');
                   }}
-                  className="min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100"
+                  className="min-h-[42px] flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-indigo-800 dark:text-indigo-200"
                 >
-                  <Calculator className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
-                  ماشین‌حساب
+                  <span className="flex items-center gap-2">
+                    <RefreshCw className="w-4 h-4 shrink-0" />
+                    <span>{hasUpdateAvailable ? 'دریافت نسخه جدید' : 'بروزرسانی و پشتیبان'}</span>
+                  </span>
+                  <span className="text-[11px] opacity-80" dir="ltr">
+                    v{APP_VERSION}
+                  </span>
                 </button>
-              </>
-            )}
-            {!hideInstallActions && (
-              <>
+
                 <button
                   type="button"
                   onClick={() => {
                     setMobileMenuOpen(false);
-                    setActiveModal('pwa');
+                    setActiveModal('profile');
                   }}
-                  className="min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-blue-700 dark:text-blue-300"
+                  className="col-span-2 lg:hidden min-h-[44px] flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-blue-200 dark:border-blue-800 text-slate-900 dark:text-slate-100"
                 >
-                  <Smartphone className="w-4 h-4 shrink-0" />
-                  نصب موبایل / APK
+                  <span className="flex items-center gap-2 min-w-0">
+                    <User className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                    <span className="truncate">
+                      {userProfile.fullName.trim() || 'پروفایل کاربری (تکمیل اطلاعات)'}
+                    </span>
+                  </span>
+                  <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 shrink-0 truncate max-w-[150px]">
+                    {profileCompleted ? formatProfileSummary(userProfile) : 'ثبت مشخصات'}
+                  </span>
                 </button>
-                <button
-                  type="button"
-                  onClick={handleDirectOfflineDownload}
-                  disabled={downloadingOffline}
-                  className="min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-emerald-700 dark:text-emerald-400"
-                >
-                  <Download className="w-4 h-4 shrink-0" />
-                  {downloadingOffline ? 'در حال دریافت...' : 'HTML آفلاین'}
-                </button>
+
                 <button
                   type="button"
                   onClick={() => {
                     setMobileMenuOpen(false);
-                    setActiveModal('font');
+                    setActiveModal('multiplication');
                   }}
-                  className="min-h-[44px] flex items-center gap-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100"
+                  className="col-span-2 lg:hidden min-h-[42px] flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-200"
                 >
-                  <Type className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                  راهنما و فونت وزیر
+                  <span className="flex items-center gap-2">
+                    <Grid3X3 className="w-4 h-4 shrink-0" />
+                    <span>جدول ضرب تعاملی و جوایز</span>
+                  </span>
+                  <span className="text-[11px] font-bold">همه پایه‌ها</span>
                 </button>
-              </>
-            )}
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setAddSubjectMode('local');
+                    setActiveModal('addSubject');
+                  }}
+                  className="lg:hidden min-h-[42px] flex items-center gap-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-blue-700 dark:text-blue-300"
+                >
+                  <PlusCircle className="w-4 h-4 shrink-0" />
+                  <span>مدیریت دروس</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
+                    setMobileMenuOpen(false);
+                  }}
+                  className="min-h-[42px] flex items-center gap-2 px-3 py-2 rounded-xl bg-white lg:bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:border-blue-400"
+                >
+                  {theme === 'dark' ? (
+                    <>
+                      <Sun className="w-4 h-4 text-amber-500 shrink-0" />
+                      <span>حالت روز</span>
+                    </>
+                  ) : (
+                    <>
+                      <Moon className="w-4 h-4 text-indigo-500 shrink-0" />
+                      <span>حالت شب</span>
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setActiveModal('about');
+                  }}
+                  className="min-h-[42px] flex items-center gap-2 px-3 py-2 rounded-xl bg-white lg:bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:border-blue-400"
+                >
+                  <Info className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                  <span>درباره و مشخصات برنامه</span>
+                </button>
+
+                {!hideInstallActions && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        setActiveModal('pwa');
+                      }}
+                      className="min-h-[42px] flex items-center gap-2 px-3 py-2 rounded-xl bg-white lg:bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-blue-700 dark:text-blue-300"
+                    >
+                      <Smartphone className="w-4 h-4 shrink-0" />
+                      <span>نصب موبایل / APK</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleDirectOfflineDownload}
+                      disabled={downloadingOffline}
+                      className="min-h-[42px] flex items-center gap-2 px-3 py-2 rounded-xl bg-white lg:bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-emerald-700 dark:text-emerald-400"
+                    >
+                      <Download className="w-4 h-4 shrink-0" />
+                      <span>{downloadingOffline ? 'در حال دریافت...' : 'HTML آفلاین'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        setActiveModal('font');
+                      }}
+                      className="min-h-[42px] flex items-center gap-2 px-3 py-2 rounded-xl bg-white lg:bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100"
+                    >
+                      <Type className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                      <span>راهنما و فونت وزیر</span>
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
           </div>
         )}
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-4 py-5 sm:py-8 pb-24">
+      <main className="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-4 py-4 sm:py-6 pb-20">
         <OfflineBanner isOffline={isOffline} />
 
         {toast && (
@@ -1357,77 +1168,39 @@ export default function App() {
         )}
 
         {activeCourse ? (
-          <div className="space-y-4">
-            {/* Compact Student Profile Identity Strip */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 flex items-center justify-center shrink-0">
-                  <User className="w-4 h-4" />
-                </div>
-                <div className="min-w-0 text-xs sm:text-sm">
-                  {isProfileComplete(userProfile) ? (
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 tabular-nums">
-                      <span className="font-bold text-slate-900 dark:text-slate-100">
-                        {userProfile.fullName}
-                      </span>
-                      <span className="text-slate-400" aria-hidden="true">·</span>
-                      <span className="text-slate-600 dark:text-slate-300">
-                        {formatProfileSummary(userProfile)}
-                      </span>
-                      <span className="hidden sm:inline text-slate-400" aria-hidden="true">·</span>
-                      <span dir="ltr" className="hidden sm:inline text-slate-500 dark:text-slate-400">
-                        {toPersianDigits(userProfile.mobile)}
-                      </span>
-                    </div>
-                  ) : (
-                    <span className="text-slate-600 dark:text-slate-300 font-medium">
-                      پروفایل کاربری ثبت نشده است (نام و نام خانوادگی، موبایل، مقطع و پایه تحصیلی)
-                    </span>
-                  )}
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveModal('profile')}
-                className="min-h-[38px] px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-bold text-blue-700 dark:text-blue-300 whitespace-nowrap shrink-0"
-              >
-                {isProfileComplete(userProfile) ? 'ویرایش پروفایل' : 'تکمیل پروفایل'}
-              </button>
-            </div>
-
-            <CustomSubjectModule
-              pkg={activeCourse}
-              progress={progressMap[activeCourse.id] ?? defaultCourseProgress}
-              audioMap={audioMap}
-              studentName={userProfile.fullName.trim() || undefined}
-              studentGradeLabel={
-                hasEduProfile ? formatProfileSummary(userProfile) : undefined
-              }
-              onOpenAudioSetup={() => setActiveModal('audio')}
-              onOpenCalculator={() => setActiveModal('scratchpad')}
-              onOpenFormulas={() => setActiveModal('formulas')}
-              onOpenCoursesPage={() => {
-                setAddSubjectMode('local');
-                setActiveModal('addSubject');
-              }}
-              stepBackRef={courseStepBackRef}
-              onUpdateProgress={(updater) =>
-                setProgressMap((prev) => ({
-                  ...prev,
-                  [activeCourse.id]: updater(prev[activeCourse.id] ?? defaultCourseProgress),
-                }))
-              }
-              onApplyCourseUpdate={(updatedPkg, audioCandidates) =>
-                handleLoadedCourses([updatedPkg], audioCandidates, {
-                  targetCourseId: activeCourse.id,
-                })
-              }
-              onDeleteSubject={() => {
-                const removedId = activeCourse.id;
-                setCourses((prev) => prev.filter((c) => c.id !== removedId));
-              }}
-            />
-          </div>
+          <CustomSubjectModule
+            pkg={activeCourse}
+            progress={progressMap[activeCourse.id] ?? defaultCourseProgress}
+            audioMap={audioMap}
+            studentName={userProfile.fullName.trim() || undefined}
+            studentGradeLabel={
+              hasEduProfile ? formatProfileSummary(userProfile) : undefined
+            }
+            onBackHome={() => setActiveCourseId(null)}
+            onOpenAudioSetup={() => setActiveModal('audio')}
+            onOpenCalculator={() => setActiveModal('scratchpad')}
+            onOpenFormulas={() => setActiveModal('formulas')}
+            onOpenCoursesPage={() => {
+              setAddSubjectMode('local');
+              setActiveModal('addSubject');
+            }}
+            stepBackRef={courseStepBackRef}
+            onUpdateProgress={(updater) =>
+              setProgressMap((prev) => ({
+                ...prev,
+                [activeCourse.id]: updater(prev[activeCourse.id] ?? defaultCourseProgress),
+              }))
+            }
+            onApplyCourseUpdate={(updatedPkg, audioCandidates) =>
+              handleLoadedCourses([updatedPkg], audioCandidates, {
+                targetCourseId: activeCourse.id,
+              })
+            }
+            onDeleteSubject={() => {
+              const removedId = activeCourse.id;
+              setCourses((prev) => prev.filter((c) => c.id !== removedId));
+            }}
+          />
         ) : (
           /* Home Page & Course Selection */
           <div className="max-w-4xl mx-auto space-y-5">
@@ -1472,83 +1245,51 @@ export default function App() {
                 )}
               </div>
             )}
-            {/* Hero & Student Profile Card */}
-            <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 space-y-5 shadow-sm">
-              <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-right">
-                <img
-                  src={appLogoUrl}
-                  alt="لوگوی آموزش یار"
-                  className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl shadow-md object-cover shrink-0"
-                />
-                <div className="space-y-1.5 flex-1">
-                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 dark:text-blue-300">
-                    <Home className="w-3.5 h-3.5" />
-                    <span>صفحه اصلی و انتخاب دروس</span>
-                  </div>
-                  <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
-                    به آموزش یار خوش آمدید
-                  </h1>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                    دروس بر اساس مقطع و پایه تحصیلی پروفایل شما نمایش داده می‌شوند. از کارت‌های زیر درس مورد نظر خود را باز کنید.
-                  </p>
-                </div>
-              </div>
-
-              {/* User Profile Summary Bar */}
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
+            {/* Clean Compact Profile + Multiplication Shortcut Bar */}
+            <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 sm:p-5 space-y-3 shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-10 h-10 rounded-xl bg-blue-700 text-white flex items-center justify-center shrink-0">
                     <GraduationCap className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <div className="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 truncate">
-                      {userProfile.fullName.trim() || 'پروفایل کاربری'}
-                    </div>
-                    <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-                      {hasEduProfile ? (
-                        <>
-                          <span>{formatProfileSummary(userProfile)}</span>
-                          {userProfile.mobile.trim() && (
-                            <>
-                              <span className="mx-1.5" aria-hidden="true">·</span>
-                              <span dir="ltr">{toPersianDigits(userProfile.mobile)}</span>
-                            </>
-                          )}
-                        </>
-                      ) : (
-                        <span>نام، شماره موبایل، مقطع و پایه تحصیلی خود را ثبت کنید</span>
-                      )}
+                    <h1 className="font-extrabold text-sm sm:text-base text-slate-900 dark:text-slate-100 truncate">
+                      {userProfile.fullName.trim() || 'آموزش یار — انتخاب درس'}
+                    </h1>
+                    <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 tabular-nums truncate">
+                      {hasEduProfile
+                        ? formatProfileSummary(userProfile)
+                        : 'مقطع و پایه تحصیلی خود را در پروفایل مشخص کنید'}
                     </div>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setActiveModal('profile')}
-                  className="min-h-[40px] px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shrink-0 transition-colors"
+                  className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shrink-0 transition-colors"
                 >
-                  {hasEduProfile ? 'ویرایش پروفایل / تغییر پایه' : 'تکمیل پروفایل'}
+                  {hasEduProfile ? 'تغییر پایه / پروفایل' : 'تکمیل پروفایل'}
                 </button>
               </div>
 
-              {/* Universal Quick Tool Banner: Interactive Multiplication Table (All Grades) */}
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-teal-50/75 dark:bg-teal-950/35 border border-teal-200 dark:border-teal-800 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0">
-                    <Grid3X3 className="w-5 h-5" />
+              <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0">
+                    <Grid3X3 className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
                     <div className="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100">
-                      جدول ضرب تعاملی و تمرین هوشمند (ویژه همه پایه‌ها)
+                      جدول ضرب تعاملی و تمرین هوشمند
                     </div>
-                    <p className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300">
-                      تکرار هدفمند پاسخ‌های اشتباه، جدول دیداری، چالش ۶۰ ثانیه، ستاره و نشان افتخار
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                      مناسب همه پایه‌ها · تکرار هدفمند اشتباهات
                     </p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setActiveModal('multiplication')}
-                  className="min-h-[40px] px-4 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shrink-0 transition-colors"
+                  className="min-h-[38px] px-3.5 py-1.5 rounded-xl border border-teal-200 dark:border-teal-800 bg-teal-50 dark:bg-teal-950/40 text-teal-800 dark:text-teal-200 hover:bg-teal-100 text-xs font-bold shrink-0 transition-colors"
                 >
                   باز کردن جدول ضرب
                 </button>

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  Volume2,
   Pause,
   Play,
   FileText,
@@ -33,10 +32,12 @@ export function AudioTrackCard({
   track,
   audioMap,
   onOpenAudioSetup,
+  compact = false,
 }: {
   track: AudioTrackRef;
   audioMap: LoadedAudioMap;
   onOpenAudioSetup: () => void;
+  compact?: boolean;
 }) {
   const localFile = findMediaForTrack(audioMap, track);
   const playableUrl = localFile?.url || track.url;
@@ -120,17 +121,25 @@ export function AudioTrackCard({
       : 'bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-200';
 
   return (
-    <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+    <div
+      className={`${
+        compact ? 'p-2.5 space-y-1.5' : 'p-3 space-y-2'
+      } rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700`}
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <span
             dir="ltr"
-            className={`px-2 py-0.5 rounded-lg text-xs font-bold shrink-0 inline-flex items-center gap-1 ${badgeCls}`}
+            className={`px-2 py-0.5 rounded-lg text-[11px] font-bold shrink-0 inline-flex items-center gap-1 ${badgeCls}`}
           >
             {isVideo && <Film className="w-3 h-3" />}
             <span>{track.label}</span>
           </span>
-          <span className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 truncate">
+          <span
+            className={`${
+              compact ? 'text-xs' : 'text-xs sm:text-sm'
+            } font-bold text-slate-800 dark:text-slate-100 truncate`}
+          >
             {track.title}
           </span>
         </div>
@@ -166,26 +175,14 @@ export function AudioTrackCard({
               )}
             </>
           ) : (
-            <>
-              {track.script && (
-                <button
-                  type="button"
-                  onClick={() => speakEnglishText(track.script!, 0.92)}
-                  className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold"
-                >
-                  <Volume2 className="w-3.5 h-3.5" />
-                  <span>پخش گوینده</span>
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={onOpenAudioSetup}
-                className="min-h-[38px] inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 text-xs font-bold"
-              >
-                <FolderOpen className="w-3.5 h-3.5" />
-                <span>{isVideo ? 'اتصال MP4' : 'اتصال MP3'}</span>
-              </button>
-            </>
+            <button
+              type="button"
+              onClick={onOpenAudioSetup}
+              className="min-h-[38px] inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 text-xs font-bold"
+            >
+              <FolderOpen className="w-3.5 h-3.5" />
+              <span>{isVideo ? 'اتصال فایل ویدیو (MP4)' : 'اتصال فایل صوتی (MP3)'}</span>
+            </button>
           )}
 
           {track.script && (
@@ -201,7 +198,7 @@ export function AudioTrackCard({
         </div>
       </div>
 
-      {!playableUrl && track.fileName && (
+      {!playableUrl && track.fileName && !compact && (
         <div
           dir="ltr"
           className="text-[11px] text-slate-500 dark:text-slate-400 truncate flex items-center gap-1"
@@ -277,17 +274,16 @@ export function AudioTrackCard({
           {mediaError && (
             <div className="p-2 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-[11px] sm:text-xs text-amber-800 dark:text-amber-200 flex flex-wrap items-center justify-between gap-2">
               <span>
-                پخش آنلاین این فایل در حال حاضر ممکن نشد (ممکن است فایل هنوز روی گیت‌هاب آپلود نشده باشد یا اینترنت متصل نباشد).
+                پخش آنلاین این فایل در حال حاضر ممکن نشد (عدم اتصال یا در دسترس نبودن فایل).
               </span>
-              {track.script && (
-                <button
-                  type="button"
-                  onClick={() => speakEnglishText(track.script!, 0.92)}
-                  className="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold text-[11px]"
-                >
-                  پخش گوینده آفلاین
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={onOpenAudioSetup}
+                className="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-[11px] inline-flex items-center gap-1"
+              >
+                <FolderOpen className="w-3 h-3" />
+                <span>انتخاب فایل محلی</span>
+              </button>
             </div>
           )}
           <div

@@ -227,6 +227,10 @@ function renderMathNode(expr: string, keyPrefix: string): ReactNode {
   return trimmed;
 }
 
+const HAS_PERSIAN_RE = /[\u0600-\u06FF]/;
+const LATIN_RUN_RE =
+  /(?:\/[a-zA-Zɛɪæɑɔʊʌəɜʃʒθðŋˈˌː.\s]+\/|(?:[a-zA-Z0-9]+(?:['’][a-zA-Z]+)*)(?:(?:[ \t]*[-–—/:=+&->]+[ \t]*|[ \t]+|,[ \t]+|[.?!;][ \t]+)(?:[a-zA-Z0-9’']+|\([a-zA-Z0-9\s'’+/.,-]+\)|\/[a-zA-Zɛɪæɑɔʊʌəɜʃʒθðŋˈˌː.\s]+\/))*(?:[?!.])?)/g;
+
 export function BidiText({
   text,
   highlightMath = false,
@@ -235,6 +239,53 @@ export function BidiText({
   highlightMath?: boolean;
 }) {
   const normalizedText = text.replace(LEGACY_MIXED_VA_RE, '$1 $2');
+
+  // For non-math texts (e.g. English lessons), keep whole contiguous English runs (including ', ’, IPA, spaces, punctuation) in a single LTR isolate
+  if (!highlightMath) {
+    if (!HAS_PERSIAN_RE.test(normalizedText) && /[a-zA-Z]/.test(normalizedText)) {
+      return (
+        <span dir="ltr" className="inline-block [direction:ltr] [unicode-bidi:isolate] text-left">
+          {normalizedText}
+        </span>
+      );
+    }
+
+    const parts: ReactNode[] = [];
+    let lastIndex = 0;
+    let match: RegExpExecArray | null;
+    LATIN_RUN_RE.lastIndex = 0;
+
+    while ((match = LATIN_RUN_RE.exec(normalizedText)) !== null) {
+      const token = match[0];
+      const start = match.index;
+      if (!/[a-zA-Zɛɪæɑɔʊʌəɜʃʒθðŋ]/.test(token)) continue;
+
+      // Avoid breaking URLs
+      const prevContext = normalizedText.slice(Math.max(0, start - 8), start);
+      if (/https?:\/\/$|mailto:$/.test(prevContext)) continue;
+
+      if (start > lastIndex) {
+        parts.push(normalizedText.slice(lastIndex, start));
+      }
+      parts.push(
+        <span
+          key={start}
+          dir="ltr"
+          className="inline-block [direction:ltr] [unicode-bidi:isolate] font-semibold text-left align-baseline"
+        >
+          {token}
+        </span>
+      );
+      lastIndex = start + token.length;
+    }
+
+    if (lastIndex < normalizedText.length) {
+      parts.push(normalizedText.slice(lastIndex));
+    }
+
+    return <>{parts}</>;
+  }
+
   const parts: ReactNode[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
@@ -259,11 +310,7 @@ export function BidiText({
       <span
         key={start}
         dir="ltr"
-        className={
-          highlightMath
-            ? 'inline-block [direction:ltr] [unicode-bidi:isolate] font-bold px-1.5 py-0.5 mx-0.5 rounded-md bg-indigo-50/95 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-200 border border-indigo-200/80 dark:border-indigo-800/70 tabular-nums align-middle'
-            : 'inline-block [direction:ltr] [unicode-bidi:isolate] font-semibold px-0.5 tabular-nums align-middle'
-        }
+        className="inline-block [direction:ltr] [unicode-bidi:isolate] font-bold px-1.5 py-0.5 mx-0.5 rounded-md bg-indigo-50/95 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-200 border border-indigo-200/80 dark:border-indigo-800/70 tabular-nums align-middle"
       >
         {renderMathNode(token, `m-${start}`)}
       </span>

@@ -7,7 +7,6 @@ import {
   ClipboardCheck,
   CheckCircle2,
   XCircle,
-  BookCheck,
   Trash2,
   FileJson,
   X,
@@ -15,27 +14,19 @@ import {
   RefreshCw,
   FolderOpen,
   Headphones,
-  Volume2,
   Lightbulb,
   Globe,
   Shuffle,
   AlertTriangle,
   ListChecks,
   ArrowLeft,
-  Sparkles,
-  FlaskConical,
-  Eye,
-  EyeOff,
-  Sigma,
-  Type,
+  ArrowRight,
+  MoreVertical,
   Printer,
   Calculator,
   FileText,
   ClipboardList,
   History,
-  ChevronDown,
-  ChevronUp,
-  ArrowUpLeft,
   BookImage,
 } from 'lucide-react';
 import {
@@ -94,13 +85,14 @@ import {
 import { detectPlatformEnv, saveTextFileForUser } from '../utils/androidSupport';
 import { BidiText } from './MathPrimitives';
 import { FractionAnswerInput } from './FractionAnswerInput';
-import { AudioTrackCard, speakEnglishText } from './AudioTrackPlayer';
+import { LessonBookReader } from './LessonBookReader';
 import {
   PrintableWorksheetModal,
   type PrintableQuestionItem,
 } from './PrintableWorksheetModal';
 import { formatProfileSummary, isProfileComplete } from './ProfileModal';
 import { LessonComicViewer } from './LessonComicViewer';
+import { buildLessonBookPages } from '../utils/bookPaginator';
 import {
   clearLessonComicFromDB,
   loadLessonComicFromDB,
@@ -1023,6 +1015,7 @@ export function CustomSubjectModule({
   audioMap,
   studentName,
   studentGradeLabel,
+  onBackHome,
   onOpenAudioSetup,
   onOpenCalculator,
   onOpenFormulas,
@@ -1037,6 +1030,7 @@ export function CustomSubjectModule({
   audioMap: LoadedAudioMap;
   studentName?: string;
   studentGradeLabel?: string;
+  onBackHome?: () => void;
   onOpenAudioSetup: () => void;
   onOpenCalculator?: () => void;
   onOpenFormulas?: () => void;
@@ -1054,6 +1048,7 @@ export function CustomSubjectModule({
   const [tab, setTab] = useState<'lesson' | 'comic' | 'practice' | 'quiz'>('lesson');
   const [printMode, setPrintMode] = useState<'practice' | 'quiz' | null>(null);
   const [customComic, setCustomComic] = useState<LoadedCustomComic | null>(null);
+  const [courseMenuOpen, setCourseMenuOpen] = useState(false);
 
   // Per-lesson question series round (0 = primary set, 1..N = variants)
   const [variantRoundByLesson, setVariantRoundByLesson] = useState<Record<string, number>>({});
@@ -1074,65 +1069,20 @@ export function CustomSubjectModule({
   const [reviewSheetId, setReviewSheetId] = useState<string | null>(null);
   const [sheetFilter, setSheetFilter] = useState<'all' | 'wrong' | 'correct' | 'unanswered'>('all');
 
-  // Streamlined 1-click update note (NO local/URL path picker inside lesson view)
+  // Streamlined 1-click update note & compact course actions popover
   const [updating, setUpdating] = useState(false);
   const [updateNote, setUpdateNote] = useState<{ ok: boolean; text: string } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
 
-  // Lesson comfortable reading size & interactive example step toggle
-  const [lessonFontScale, setLessonFontScale] = useState<'md' | 'lg' | 'xl'>(() => {
-    try {
-      const saved = localStorage.getItem('amoozeshyar_lesson_font_v1');
-      if (saved === 'md' || saved === 'lg' || saved === 'xl') return saved;
-    } catch {
-      // Ignore storage error
-    }
-    return 'md';
-  });
-  const [hiddenExampleSteps, setHiddenExampleSteps] = useState<Record<string, boolean>>({});
-  const [floatingNotesOpen, setFloatingNotesOpen] = useState(false);
-  const [stickyHeaderOffset, setStickyHeaderOffset] = useState(112);
-
   useEffect(() => {
-    try {
-      localStorage.setItem('amoozeshyar_lesson_font_v1', lessonFontScale);
-    } catch {
-      // Ignore
-    }
-  }, [lessonFontScale]);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const measureHeader = () => {
-      const hdr = document.querySelector('header');
-      if (hdr) {
-        setStickyHeaderOffset(Math.round(hdr.getBoundingClientRect().height));
-      }
-    };
-    measureHeader();
-    const hdrEl = document.querySelector('header');
-    let observer: ResizeObserver | null = null;
-    if (hdrEl && typeof ResizeObserver !== 'undefined') {
-      observer = new ResizeObserver(measureHeader);
-      observer.observe(hdrEl);
-    }
-    window.addEventListener('resize', measureHeader);
-    return () => {
-      observer?.disconnect();
-      window.removeEventListener('resize', measureHeader);
-    };
-  }, [pkg.id]);
-
-  useEffect(() => {
-    setHiddenExampleSteps({});
-    setFloatingNotesOpen(false);
+    setCourseMenuOpen(false);
   }, [pkg.id, chapterIdx, lessonIdx, tab]);
 
   useEffect(() => {
     setChapterIdx(0);
     setLessonIdx(0);
     setTab('lesson');
-    setFloatingNotesOpen(false);
+    setCourseMenuOpen(false);
     setVariantRoundByLesson({});
     setInputs({});
     setWrongAttempts({});
@@ -1152,8 +1102,8 @@ export function CustomSubjectModule({
   // Step-by-step Back Navigation Support inside active course
   if (stepBackRef) {
     stepBackRef.current = () => {
-      if (floatingNotesOpen) {
-        setFloatingNotesOpen(false);
+      if (courseMenuOpen) {
+        setCourseMenuOpen(false);
         return true;
       }
       if (printMode !== null) {
@@ -1201,48 +1151,6 @@ export function CustomSubjectModule({
   const showAudio = hasAudioSupport(pkg);
   const isMathCourse = pkg.category === 'math' || pkg.id.includes('math');
 
-  const lessonBodySizeClass =
-    lessonFontScale === 'xl'
-      ? 'text-[19px] sm:text-[21px] leading-[2.1]'
-      : lessonFontScale === 'lg'
-      ? 'text-[17.5px] sm:text-[19px] leading-[2.05]'
-      : 'text-[15.5px] sm:text-[17px] leading-[2.0]';
-
-  const sectionThemes = [
-    {
-      card: 'border-blue-200/90 dark:border-blue-800/70 bg-white dark:bg-slate-900',
-      header: 'bg-blue-50/90 dark:bg-blue-950/45 border-b border-blue-200/80 dark:border-blue-800/60',
-      badge: 'bg-blue-600 text-white',
-      heading: 'text-blue-950 dark:text-blue-100',
-      bullet: 'bg-blue-600 dark:bg-blue-400',
-      chip: 'hover:border-blue-400 hover:text-blue-700 dark:hover:text-blue-300',
-    },
-    {
-      card: 'border-teal-200/90 dark:border-teal-800/70 bg-white dark:bg-slate-900',
-      header: 'bg-teal-50/90 dark:bg-teal-950/45 border-b border-teal-200/80 dark:border-teal-800/60',
-      badge: 'bg-teal-600 text-white',
-      heading: 'text-teal-950 dark:text-teal-100',
-      bullet: 'bg-teal-600 dark:bg-teal-400',
-      chip: 'hover:border-teal-400 hover:text-teal-700 dark:hover:text-teal-300',
-    },
-    {
-      card: 'border-indigo-200/90 dark:border-indigo-800/70 bg-white dark:bg-slate-900',
-      header: 'bg-indigo-50/90 dark:bg-indigo-950/45 border-b border-indigo-200/80 dark:border-indigo-800/60',
-      badge: 'bg-indigo-600 text-white',
-      heading: 'text-indigo-950 dark:text-indigo-100',
-      bullet: 'bg-indigo-600 dark:bg-indigo-400',
-      chip: 'hover:border-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300',
-    },
-    {
-      card: 'border-sky-200/90 dark:border-sky-800/70 bg-white dark:bg-slate-900',
-      header: 'bg-sky-50/90 dark:bg-sky-950/45 border-b border-sky-200/80 dark:border-sky-800/60',
-      badge: 'bg-sky-600 text-white',
-      heading: 'text-sky-950 dark:text-sky-100',
-      bullet: 'bg-sky-600 dark:bg-sky-400',
-      chip: 'hover:border-sky-400 hover:text-sky-700 dark:hover:text-sky-300',
-    },
-  ];
-
   const renderChapterInteractiveLab = () => {
     if (!isMathCourse) return null;
     if (pkg.id !== 'math_grade8_complete' && pkg.chapters.length !== 9) return null;
@@ -1270,102 +1178,13 @@ export function CustomSubjectModule({
     }
   };
   const chapterLabElement = renderChapterInteractiveLab();
-  const chapterFormulaGroup = pkg.formulas?.[chapterIdx];
-
-  const lessonAnchorMarginTop = stickyHeaderOffset + 66;
-
-  const scrollToLessonAnchor = (anchorId: string) => {
-    setFloatingNotesOpen(false);
-    window.setTimeout(() => {
-      document.getElementById(anchorId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 30);
-  };
-
-  const lessonGoldenNotes: Array<{
-    targetId: string;
-    sourceLabel: string;
-    text: string;
-    isFormula?: boolean;
-  }> = [];
-
-  lesson.sections.forEach((sec, idx) => {
-    if (sec.note && sec.note.trim()) {
-      lessonGoldenNotes.push({
-        targetId: `lesson-sec-${idx}`,
-        sourceLabel: sec.heading.replace(/^[۰-۹0-9]+[\.:\-\s]+/, ''),
-        text: sec.note.trim(),
-      });
-    }
+  const isEnglishCourse = pkg.category === 'english';
+  const chapterFormulaGroup = isEnglishCourse ? undefined : pkg.formulas?.[chapterIdx];
+  const lessonBookPages = buildLessonBookPages({
+    lesson,
+    chapterFormulaGroup,
+    hasVisualLab: Boolean(chapterLabElement),
   });
-
-  if (lessonGoldenNotes.length === 0) {
-    lesson.sections.forEach((sec, idx) => {
-      const firstKeyPoint = sec.bullets?.[0]?.trim();
-      if (firstKeyPoint) {
-        lessonGoldenNotes.push({
-          targetId: `lesson-sec-${idx}`,
-          sourceLabel: sec.heading.replace(/^[۰-۹0-9]+[\.:\-\s]+/, ''),
-          text: firstKeyPoint,
-        });
-      }
-    });
-    if (lessonGoldenNotes.length === 0 && lesson.summary?.trim()) {
-      lessonGoldenNotes.push({
-        targetId: 'lesson-hero-top',
-        sourceLabel: 'خلاصه درس',
-        text: lesson.summary.trim(),
-      });
-    }
-  }
-
-  const lessonTocLinks: Array<{
-    id: string;
-    badge: string;
-    title: string;
-  }> = [];
-
-  if (lesson.prerequisite) {
-    lessonTocLinks.push({
-      id: 'lesson-prereq',
-      badge: '۰۰',
-      title: 'پیش‌نیاز از صفر',
-    });
-  }
-  lesson.sections.forEach((sec, idx) => {
-    lessonTocLinks.push({
-      id: `lesson-sec-${idx}`,
-      badge: toPersianDigits(idx + 1).padStart(2, '۰'),
-      title: sec.heading.replace(/^[۰-۹0-9]+[\.:\-\s]+/, ''),
-    });
-  });
-  if (chapterFormulaGroup && chapterFormulaGroup.items.length > 0) {
-    lessonTocLinks.push({
-      id: 'lesson-formulas',
-      badge: 'فرمول',
-      title: `فرمول‌ها و قوانین (${chapterFormulaGroup.title})`,
-    });
-  }
-  if (chapterLabElement) {
-    lessonTocLinks.push({
-      id: 'lesson-visual-lab',
-      badge: 'آزمایش',
-      title: 'آزمایشگاه بصری و تعاملی فصل',
-    });
-  }
-  if (lesson.vocab && lesson.vocab.length > 0) {
-    lessonTocLinks.push({
-      id: 'lesson-vocab',
-      badge: 'واژگان',
-      title: 'واژگان کلیدی درس',
-    });
-  }
-  if (lesson.audioTracks && lesson.audioTracks.length > 0) {
-    lessonTocLinks.push({
-      id: 'lesson-audio',
-      badge: 'صوت',
-      title: 'فایل‌های صوتی و تصویری درس',
-    });
-  }
 
   const currentRound = variantRoundByLesson[lesson.id] ?? 0;
   const maxVariantsCount = lesson.exercises.reduce(
@@ -1575,110 +1394,131 @@ export function CustomSubjectModule({
   };
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h1 className="text-xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100">
-            {pkg.title}
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
-            {pkg.subtitle}
-          </p>
-          <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-            <span>{toPersianDigits(pkg.chapters.length)} فصل</span>
-            {pkg.version && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span>نسخه {toPersianDigits(pkg.version)}</span>
-              </>
-            )}
+    <div className="space-y-3.5">
+      {/* Slim Decluttered Course Header */}
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-3.5 sm:px-5 py-3 flex items-center justify-between gap-2 relative">
+        <div className="flex items-center gap-2.5 min-w-0">
+          {onBackHome && (
+            <button
+              type="button"
+              onClick={onBackHome}
+              aria-label="بازگشت به لیست دروس"
+              className="min-h-[40px] px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-blue-400 text-slate-700 dark:text-slate-200 text-xs font-bold inline-flex items-center gap-1 shrink-0 whitespace-nowrap"
+            >
+              <ArrowRight className="w-4 h-4 shrink-0" />
+              <span className="hidden xs:inline">دروس</span>
+            </button>
+          )}
+          <div className="min-w-0">
+            <h1 className="text-base sm:text-xl font-extrabold text-slate-900 dark:text-slate-100 truncate">
+              {pkg.title}
+            </h1>
+            <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate tabular-nums">
+              {pkg.subtitle} · {toPersianDigits(pkg.chapters.length)} فصل
+            </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          {isMathCourse && onOpenCalculator && (
-            <button
-              type="button"
-              onClick={onOpenCalculator}
-              className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs"
-            >
-              <Calculator className="w-4 h-4" />
-              <span>ماشین‌حساب</span>
-            </button>
-          )}
-          {isMathCourse && onOpenFormulas && (
-            <button
-              type="button"
-              onClick={onOpenFormulas}
-              className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-indigo-200 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-200 text-xs font-bold"
-            >
-              <FileText className="w-4 h-4" />
-              <span>فرمول‌ها</span>
-            </button>
-          )}
-          {showAudio && (
-            <button
-              type="button"
-              onClick={onOpenAudioSetup}
-              className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold"
-            >
-              <Headphones className="w-4 h-4" />
-              <span>
-                صوت و تصویر درس ({toPersianDigits(audioMap.sbCount + audioMap.wbCount + (audioMap.videoCount || 0))})
-              </span>
-            </button>
-          )}
-          {pkg.sourceUrl ? (
-            <button
-              type="button"
-              disabled={updating}
-              onClick={handleOneClickSyncFromSource}
-              className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-200 text-xs font-bold"
-            >
-              <RefreshCw className={`w-4 h-4 ${updating ? 'animate-spin' : ''}`} />
-              <span>{updating ? 'در حال همگام‌سازی...' : 'بروزرسانی درس'}</span>
-            </button>
-          ) : (
-            onOpenCoursesPage && (
-              <button
-                type="button"
-                onClick={onOpenCoursesPage}
-                className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-200 text-xs font-bold"
-              >
-                <FolderOpen className="w-4 h-4" />
-                <span>مدیریت درس</span>
-              </button>
-            )
-          )}
-
-          {!confirmDelete ? (
-            <button
-              type="button"
-              onClick={() => setConfirmDelete(true)}
-              className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-red-300 dark:border-red-800 text-red-700 dark:text-red-400 text-xs font-bold"
-            >
-              <Trash2 className="w-4 h-4" />
-              <span>حذف درس</span>
-            </button>
-          ) : (
-            <div className="inline-flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={onDeleteSubject}
-                className="min-h-[40px] px-3 py-1.5 rounded-xl bg-red-600 text-white text-xs font-bold"
-              >
-                تأیید حذف
-              </button>
-              <button
-                type="button"
-                onClick={() => setConfirmDelete(false)}
-                className="min-h-[40px] px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold"
-              >
-                لغو
-              </button>
-            </div>
-          )}
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => setCourseMenuOpen((v) => !v)}
+            aria-label="تنظیمات و عملیات درس"
+            aria-expanded={courseMenuOpen}
+            className="min-w-[40px] min-h-[40px] px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-blue-400 text-slate-700 dark:text-slate-200 inline-flex items-center justify-center gap-1 text-xs font-bold"
+          >
+            <MoreVertical className="w-4 h-4 shrink-0" />
+            <span className="hidden sm:inline">ابزار درس</span>
+          </button>
         </div>
+
+        {/* Compact Course Settings Popover */}
+        {courseMenuOpen && (
+          <div className="absolute left-3 top-full mt-1.5 z-30 w-64 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xl p-2 space-y-1">
+            {showAudio && (
+              <button
+                type="button"
+                onClick={() => {
+                  setCourseMenuOpen(false);
+                  onOpenAudioSetup();
+                }}
+                className="w-full min-h-[40px] px-3 py-2 rounded-xl hover:bg-teal-50 dark:hover:bg-teal-950/40 text-teal-800 dark:text-teal-200 text-xs font-bold flex items-center gap-2 text-right"
+              >
+                <Headphones className="w-4 h-4 shrink-0" />
+                <span>
+                  مدیریت صوت و تصویر ({toPersianDigits(audioMap.sbCount + audioMap.wbCount + (audioMap.videoCount || 0))})
+                </span>
+              </button>
+            )}
+
+            {pkg.sourceUrl ? (
+              <button
+                type="button"
+                disabled={updating}
+                onClick={() => {
+                  setCourseMenuOpen(false);
+                  void handleOneClickSyncFromSource();
+                }}
+                className="w-full min-h-[40px] px-3 py-2 rounded-xl hover:bg-blue-50 dark:hover:bg-blue-950/40 text-blue-700 dark:text-blue-200 text-xs font-bold flex items-center gap-2 text-right"
+              >
+                <RefreshCw className={`w-4 h-4 shrink-0 ${updating ? 'animate-spin' : ''}`} />
+                <span>{updating ? 'در حال همگام‌سازی...' : 'بروزرسانی محتوای درس'}</span>
+              </button>
+            ) : (
+              onOpenCoursesPage && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCourseMenuOpen(false);
+                    onOpenCoursesPage();
+                  }}
+                  className="w-full min-h-[40px] px-3 py-2 rounded-xl hover:bg-blue-50 dark:hover:bg-blue-950/40 text-blue-700 dark:text-blue-200 text-xs font-bold flex items-center gap-2 text-right"
+                >
+                  <FolderOpen className="w-4 h-4 shrink-0" />
+                  <span>مدیریت بسته درس</span>
+                </button>
+              )
+            )}
+
+            <div className="pt-1 mt-1 border-t border-slate-200 dark:border-slate-800">
+              {!confirmDelete ? (
+                <button
+                  type="button"
+                  onClick={() => setConfirmDelete(true)}
+                  className="w-full min-h-[40px] px-3 py-2 rounded-xl hover:bg-red-50 dark:hover:bg-red-950/40 text-red-700 dark:text-red-400 text-xs font-bold flex items-center gap-2 text-right"
+                >
+                  <Trash2 className="w-4 h-4 shrink-0" />
+                  <span>حذف این درس</span>
+                </button>
+              ) : (
+                <div className="p-2 rounded-xl bg-red-50 dark:bg-red-950/40 space-y-2">
+                  <div className="text-[11px] font-bold text-red-800 dark:text-red-200">
+                    از حذف این درس مطمئن هستید؟
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCourseMenuOpen(false);
+                        onDeleteSubject();
+                      }}
+                      className="flex-1 min-h-[34px] px-2.5 py-1 rounded-lg bg-red-600 text-white text-xs font-bold"
+                    >
+                      تأیید حذف
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDelete(false)}
+                      className="flex-1 min-h-[34px] px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold"
+                    >
+                      لغو
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
       </div>
 
       {updateNote && (
@@ -1693,53 +1533,50 @@ export function CustomSubjectModule({
         </div>
       )}
 
-      {/* Chapter Switcher */}
-      <div className="flex flex-wrap gap-2">
-        {pkg.chapters.map((c, idx) => (
-          <button
-            key={c.id}
-            type="button"
-            onClick={() => {
-              setChapterIdx(idx);
-              setLessonIdx(0);
-              setQuizAnswers({});
-              setQuizSubmitted(false);
-              setReviewSheetId(null);
-            }}
-            className={`min-h-[44px] px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold ${
-              idx === chapterIdx
-                ? 'bg-blue-700 border-blue-700 text-white'
-                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'
-            }`}
-          >
-            {c.short}: {c.title}
-          </button>
-        ))}
+      {/* Compact Chapter Selector + Lesson Strip */}
+      <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+        <select
+          aria-label="انتخاب فصل"
+          value={chapterIdx}
+          onChange={(e) => {
+            setChapterIdx(Number(e.target.value));
+            setLessonIdx(0);
+            setQuizAnswers({});
+            setQuizSubmitted(false);
+            setReviewSheetId(null);
+          }}
+          className="min-h-[44px] sm:w-72 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs sm:text-sm font-bold shrink-0"
+        >
+          {pkg.chapters.map((c, idx) => (
+            <option key={c.id} value={idx}>
+              {c.short}: {c.title}
+            </option>
+          ))}
+        </select>
+
+        <div className="flex items-center gap-1.5 overflow-x-auto py-0.5">
+          {ch.lessons.map((l, idx) => (
+            <button
+              key={l.id}
+              type="button"
+              onClick={() => setLessonIdx(idx)}
+              className={`min-h-[42px] px-3.5 py-1.5 rounded-xl border text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
+                idx === lessonIdx
+                  ? 'bg-teal-700 border-teal-700 text-white shadow-xs'
+                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-teal-400'
+              }`}
+            >
+              <span>{l.title}</span>
+              {progress.lessonsStudied[l.id] && <CheckCircle2 className="w-3.5 h-3.5 opacity-90" />}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {/* Lesson Switcher */}
-      <div className="flex flex-wrap gap-2">
-        {ch.lessons.map((l, idx) => (
-          <button
-            key={l.id}
-            type="button"
-            onClick={() => setLessonIdx(idx)}
-            className={`min-h-[40px] px-3.5 py-1.5 rounded-xl border text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 ${
-              idx === lessonIdx
-                ? 'bg-teal-700 border-teal-700 text-white'
-                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'
-            }`}
-          >
-            <span>{l.title}</span>
-            {progress.lessonsStudied[l.id] && <CheckCircle2 className="w-3.5 h-3.5 opacity-90" />}
-          </button>
-        ))}
-      </div>
-
-      {/* 4 Mode Tabs */}
+      {/* 4 Section-Scoped Mode Tabs */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-1.5 rounded-2xl">
         {[
-          { id: 'lesson' as const, label: 'درسنامه درس', Icon: BookOpen },
+          { id: 'lesson' as const, label: 'کتاب درس', Icon: BookOpen },
           {
             id: 'comic' as const,
             label:
@@ -1775,667 +1612,47 @@ export function CustomSubjectModule({
         ))}
       </div>
 
-      <section
-        dir={dir}
-        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-7 space-y-5"
-      >
-        {tab === 'lesson' && (
-          <div className="space-y-6">
-            {floatingNotesOpen && (
-              <div
-                onClick={() => setFloatingNotesOpen(false)}
-                className="fixed inset-0 z-20 bg-slate-950/30 backdrop-blur-[1px]"
-                aria-hidden="true"
-              />
-            )}
+      {tab === 'lesson' && (
+        <div dir={dir}>
+          <LessonBookReader
+            lessonId={lesson.id}
+            lessonTitle={lesson.title}
+            chapterShort={ch.short}
+            isMathCourse={isMathCourse}
+            isEnglishCourse={isEnglishCourse}
+            isStudied={isStudied}
+            pages={lessonBookPages}
+            audioMap={audioMap}
+            chapterLabElement={chapterLabElement}
+            comicPagesCount={totalComicPagesCount}
+            hasExercises={lesson.exercises.length > 0}
+            onToggleStudied={() =>
+              onUpdateProgress((p) => ({
+                ...p,
+                lessonsStudied: {
+                  ...p.lessonsStudied,
+                  [lesson.id]: !p.lessonsStudied[lesson.id],
+                },
+              }))
+            }
+            onOpenAudioSetup={onOpenAudioSetup}
+            onOpenComic={() => {
+              setTab('comic');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onOpenPractice={() => {
+              setTab('practice');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        </div>
+      )}
 
-            {/* Sticky Floating Top Bar: Golden Notes & Clickable Lesson Contents in One View */}
-            <div
-              className="sticky z-30"
-              style={{ top: `${stickyHeaderOffset + 6}px` }}
-            >
-              <div className="relative">
-                <div className="rounded-2xl border border-amber-300/90 dark:border-amber-700/80 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-md px-2.5 sm:px-3.5 py-1.5 flex items-center justify-between gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setFloatingNotesOpen((v) => !v)}
-                    aria-expanded={floatingNotesOpen}
-                    className="flex-1 min-w-0 min-h-[38px] flex items-center justify-between gap-2 text-right px-1.5 py-1 rounded-xl hover:bg-amber-50/70 dark:hover:bg-amber-950/30 transition-colors"
-                  >
-                    <span className="flex items-center gap-2 min-w-0">
-                      <Lightbulb className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
-                      <span className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-slate-100 truncate">
-                        نکات طلایی و فهرست مطالب درس
-                      </span>
-                      <span className="hidden sm:inline text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums shrink-0">
-                        · {toPersianDigits(lessonGoldenNotes.length)} نکته ·{' '}
-                        {toPersianDigits(lessonTocLinks.length)} بخش
-                      </span>
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-800 dark:text-amber-200 shrink-0">
-                      <span>{floatingNotesOpen ? 'بستن' : 'مشاهده'}</span>
-                      {floatingNotesOpen ? (
-                        <ChevronUp className="w-4 h-4" />
-                      ) : (
-                        <ChevronDown className="w-4 h-4" />
-                      )}
-                    </span>
-                  </button>
-
-                  {lesson.exercises.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setFloatingNotesOpen(false);
-                        setTab('practice');
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }}
-                      className="min-h-[36px] px-2.5 py-1 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-[11px] sm:text-xs font-bold inline-flex items-center gap-1 shrink-0 whitespace-nowrap"
-                    >
-                      <PenLine className="w-3.5 h-3.5 shrink-0" />
-                      <span>تمرین ({toPersianDigits(lesson.exercises.length)})</span>
-                    </button>
-                  )}
-                </div>
-
-                {/* Expanded Single-Page Floating Panel */}
-                {floatingNotesOpen && (
-                  <div
-                    role="region"
-                    aria-label="صفحه شناور نکات مهم و طلایی و فهرست مطالب درس"
-                    className="absolute left-0 right-0 top-full mt-2 z-30 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden flex flex-col max-h-[72vh]"
-                  >
-                    <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-amber-50/70 dark:bg-amber-950/35 flex items-center justify-between gap-2 shrink-0">
-                      <div className="min-w-0">
-                        <div className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-slate-100 truncate">
-                          {lesson.title}
-                        </div>
-                        <div className="text-[11px] text-slate-600 dark:text-slate-400 truncate">
-                          {ch.short}: {ch.title}
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setFloatingNotesOpen(false)}
-                        aria-label="بستن صفحه نکات طلایی"
-                        className="min-w-[36px] min-h-[36px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0"
-                      >
-                        <X className="w-4 h-4" />
-                      </button>
-                    </div>
-
-                    <div className="overflow-y-auto p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-4">
-                      {/* Column 1: Direct Links to Lesson Sections & Topics */}
-                      <div className="md:col-span-5 space-y-3">
-                        <div className="text-xs sm:text-sm font-extrabold text-blue-900 dark:text-blue-200 flex items-center gap-1.5">
-                          <ListChecks className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
-                          <span>فهرست مطالب همین درس (لینک مستقیم)</span>
-                        </div>
-
-                        <div className="space-y-1.5">
-                          {lessonTocLinks.map((item) => (
-                            <button
-                              key={item.id}
-                              type="button"
-                              onClick={() => scrollToLessonAnchor(item.id)}
-                              className="w-full min-h-[38px] px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-800/60 hover:border-blue-400 hover:bg-blue-50/70 dark:hover:bg-blue-950/40 text-right flex items-center justify-between gap-2 text-xs font-bold text-slate-800 dark:text-slate-100 transition-colors"
-                            >
-                              <span className="flex items-center gap-2 min-w-0">
-                                <span className="min-w-[28px] px-1.5 py-0.5 rounded-md bg-blue-600 text-white text-[10px] text-center tabular-nums shrink-0">
-                                  {item.badge}
-                                </span>
-                                <span className="truncate">{item.title}</span>
-                              </span>
-                              <ArrowUpLeft className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
-                            </button>
-                          ))}
-
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setFloatingNotesOpen(false);
-                              setTab('comic');
-                              window.scrollTo({ top: 0, behavior: 'smooth' });
-                            }}
-                            className="w-full min-h-[38px] px-3 py-1.5 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/70 dark:bg-indigo-950/35 hover:bg-indigo-100/80 text-right flex items-center justify-between gap-2 text-xs font-bold text-indigo-900 dark:text-indigo-200 transition-colors"
-                          >
-                            <span className="flex items-center gap-2">
-                              <BookImage className="w-3.5 h-3.5 shrink-0" />
-                              <span>
-                                {totalComicPagesCount > 0
-                                  ? `کمیک آموزشی درس (${toPersianDigits(totalComicPagesCount)} صفحه)`
-                                  : 'بخش کمیک درس'}
-                              </span>
-                            </span>
-                            <ArrowUpLeft className="w-3.5 h-3.5 shrink-0" />
-                          </button>
-
-                          {lesson.exercises.length > 0 && (
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setFloatingNotesOpen(false);
-                                setTab('practice');
-                                window.scrollTo({ top: 0, behavior: 'smooth' });
-                              }}
-                              className="w-full min-h-[38px] px-3 py-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/35 hover:bg-emerald-100/80 text-right flex items-center justify-between gap-2 text-xs font-bold text-emerald-900 dark:text-emerald-200 transition-colors"
-                            >
-                              <span className="flex items-center gap-2">
-                                <PenLine className="w-3.5 h-3.5 shrink-0" />
-                                <span>
-                                  تمرین‌های این درس ({toPersianDigits(lesson.exercises.length)} سؤال)
-                                </span>
-                              </span>
-                              <ArrowUpLeft className="w-3.5 h-3.5 shrink-0" />
-                            </button>
-                          )}
-                        </div>
-
-                        {ch.lessons.length > 1 && (
-                          <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1.5">
-                            <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
-                              درس‌های {ch.short}:
-                            </div>
-                            <div className="flex flex-wrap gap-1.5">
-                              {ch.lessons.map((lItem, lIdx) => (
-                                <button
-                                  key={lItem.id}
-                                  type="button"
-                                  onClick={() => {
-                                    setLessonIdx(lIdx);
-                                    setFloatingNotesOpen(false);
-                                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                                  }}
-                                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors ${
-                                    lIdx === lessonIdx
-                                      ? 'bg-teal-600 border-teal-600 text-white'
-                                      : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-teal-400'
-                                  }`}
-                                >
-                                  {lItem.title}
-                                </button>
-                              ))}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Column 2: All Important & Golden Notes of This Lesson */}
-                      <div className="md:col-span-7 space-y-3">
-                        <div className="text-xs sm:text-sm font-extrabold text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
-                          <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
-                          <span>نکات مهم و طلایی این درس (خلاصه مرور سریع)</span>
-                        </div>
-
-                        <div className="space-y-2.5">
-                          {lessonGoldenNotes.map((noteItem, ni) => (
-                            <div
-                              key={ni}
-                              className="p-3 rounded-xl border border-amber-200 dark:border-amber-800/80 bg-amber-50/75 dark:bg-amber-950/30 space-y-1.5"
-                            >
-                              <div className="flex items-center justify-between gap-2">
-                                <span className="text-[11px] font-bold text-amber-800 dark:text-amber-300 tabular-nums">
-                                  نکته {toPersianDigits(ni + 1)} · {noteItem.sourceLabel}
-                                </span>
-                                <button
-                                  type="button"
-                                  onClick={() => scrollToLessonAnchor(noteItem.targetId)}
-                                  className="text-[11px] font-bold text-blue-700 dark:text-blue-300 hover:underline inline-flex items-center gap-0.5 shrink-0"
-                                >
-                                  <span>رفتن به بخش</span>
-                                  <ArrowUpLeft className="w-3 h-3" />
-                                </button>
-                              </div>
-                              <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-100 leading-relaxed">
-                                <BidiText text={noteItem.text} highlightMath={isMathCourse} />
-                              </p>
-                            </div>
-                          ))}
-                        </div>
-
-                        {chapterFormulaGroup && chapterFormulaGroup.items.length > 0 && (
-                          <div className="p-3 rounded-xl border border-indigo-200 dark:border-indigo-800/80 bg-indigo-50/60 dark:bg-indigo-950/25 space-y-2">
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="text-xs font-extrabold text-indigo-900 dark:text-indigo-200 flex items-center gap-1.5">
-                                <Sigma className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                                <span>فرمول‌های کلیدی فصل</span>
-                              </span>
-                              <button
-                                type="button"
-                                onClick={() => scrollToLessonAnchor('lesson-formulas')}
-                                className="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 hover:underline inline-flex items-center gap-0.5"
-                              >
-                                <span>مشاهده کامل</span>
-                                <ArrowUpLeft className="w-3 h-3" />
-                              </button>
-                            </div>
-                            <ul className="space-y-1 text-xs text-slate-800 dark:text-slate-100">
-                              {chapterFormulaGroup.items.slice(0, 4).map((fItem, fi) => (
-                                <li key={fi} className="leading-relaxed">
-                                  • <BidiText text={fItem} highlightMath />
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Vibrant Lesson Hero Header */}
-            <div
-              id="lesson-hero-top"
-              style={{ scrollMarginTop: `${lessonAnchorMarginTop}px` }}
-              className={`rounded-2xl border p-5 sm:p-6 space-y-4 ${
-                isMathCourse
-                  ? 'bg-gradient-to-l from-blue-50 via-sky-50/80 to-teal-50/90 dark:from-blue-950/55 dark:via-slate-900 dark:to-teal-950/45 border-blue-200/90 dark:border-blue-800/70'
-                  : 'bg-slate-50/80 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700'
-              }`}
-            >
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold text-blue-800 dark:text-blue-300">
-                  <span>{ch.short}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{toPersianDigits(lesson.sections.length)} بخش آموزشی</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{toPersianDigits(lesson.exercises.length)} تمرین هدفمند</span>
-                </div>
-
-                {/* Reading Font Size Switcher */}
-                <div className="inline-flex items-center gap-1 bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 p-1 rounded-xl">
-                  <span className="px-2 text-xs font-bold text-slate-500 dark:text-slate-400 inline-flex items-center gap-1">
-                    <Type className="w-3.5 h-3.5" />
-                    <span className="hidden sm:inline">اندازه قلم:</span>
-                  </span>
-                  {(
-                    [
-                      { id: 'md', label: 'راحت' },
-                      { id: 'lg', label: 'بزرگ' },
-                      { id: 'xl', label: 'خیلی بزرگ' },
-                    ] as const
-                  ).map((opt) => (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => setLessonFontScale(opt.id)}
-                      className={`min-h-[32px] px-2.5 py-1 rounded-lg text-xs font-bold transition-colors whitespace-nowrap ${
-                        lessonFontScale === opt.id
-                          ? 'bg-blue-600 text-white shadow-sm'
-                          : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <h2 className="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-slate-900 dark:text-slate-50 leading-snug text-balance">
-                  {lesson.title}
-                </h2>
-                <p className={`${lessonBodySizeClass} text-slate-700 dark:text-slate-200 max-w-4xl`}>
-                  <BidiText text={lesson.summary} highlightMath={isMathCourse} />
-                </p>
-              </div>
-
-              {/* Quick Section Navigation Strip (In-page smooth scroll without changing URL hash) */}
-              {lesson.sections.length > 0 && (
-                <div className="flex flex-wrap items-center gap-2 pt-1">
-                  {lesson.sections.map((sec, idx) => {
-                    const theme = sectionThemes[idx % sectionThemes.length];
-                    return (
-                      <button
-                        key={idx}
-                        type="button"
-                        onClick={() => scrollToLessonAnchor(`lesson-sec-${idx}`)}
-                        className={`min-h-[36px] inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-700 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 transition-colors text-right ${theme.chip}`}
-                      >
-                        <span
-                          className={`w-5 h-5 rounded-md inline-flex items-center justify-center text-[11px] font-extrabold shrink-0 ${theme.badge}`}
-                        >
-                          {toPersianDigits(idx + 1)}
-                        </span>
-                        <span className="truncate max-w-[210px] sm:max-w-[260px]">
-                          {sec.heading.replace(/^[۰-۹0-9]+[\.:\-\s]+/, '')}
-                        </span>
-                      </button>
-                    );
-                  })}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setTab('comic');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    className="min-h-[36px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition-colors"
-                  >
-                    <BookImage className="w-4 h-4 shrink-0" />
-                    <span>
-                      {totalComicPagesCount > 0
-                        ? `کمیک درس (${toPersianDigits(totalComicPagesCount)} صفحه)`
-                        : 'کمیک درس'}
-                    </span>
-                  </button>
-                  {chapterLabElement && (
-                    <button
-                      type="button"
-                      onClick={() => scrollToLessonAnchor('lesson-visual-lab')}
-                      className="min-h-[36px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold transition-colors"
-                    >
-                      <FlaskConical className="w-4 h-4 shrink-0" />
-                      <span>آزمایشگاه بصری و تعاملی فصل</span>
-                    </button>
-                  )}
-                </div>
-              )}
-            </div>
-
-            {lesson.prerequisite && (
-              <div
-                id="lesson-prereq"
-                style={{ scrollMarginTop: `${lessonAnchorMarginTop}px` }}
-                className="rounded-2xl border border-teal-200/90 dark:border-teal-800/80 bg-teal-50/75 dark:bg-teal-950/35 overflow-hidden"
-              >
-                <div className="px-4 sm:px-5 py-3 bg-teal-100/75 dark:bg-teal-900/40 border-b border-teal-200/80 dark:border-teal-800/70 flex items-center gap-2 font-extrabold text-sm sm:text-base text-teal-900 dark:text-teal-100">
-                  <Sparkles className="w-5 h-5 text-teal-600 dark:text-teal-300 shrink-0" />
-                  <span>پیش‌نیاز از صفر (اگر پایه این مبحث را فراموش کرده‌اید ابتدا اینجا را بخوانید)</span>
-                </div>
-                <div className="p-4 sm:p-5">
-                  <p className={`${lessonBodySizeClass} text-slate-800 dark:text-slate-100`}>
-                    <BidiText text={lesson.prerequisite} highlightMath={isMathCourse} />
-                  </p>
-                </div>
-              </div>
-            )}
-
-            {lesson.sections.map((sec, idx) => {
-              const theme = sectionThemes[idx % sectionThemes.length];
-              const stepKey = `${lesson.id}::${idx}`;
-              const stepsHidden = !!hiddenExampleSteps[stepKey];
-
-              return (
-                <article
-                  key={idx}
-                  id={`lesson-sec-${idx}`}
-                  style={{ scrollMarginTop: `${lessonAnchorMarginTop}px` }}
-                  className={`rounded-2xl border overflow-hidden shadow-xs ${theme.card}`}
-                >
-                  <div className={`px-4 sm:px-6 py-3.5 flex items-center gap-3 ${theme.header}`}>
-                    <span
-                      className={`w-8 h-8 rounded-xl inline-flex items-center justify-center text-sm font-extrabold shrink-0 tabular-nums ${theme.badge}`}
-                    >
-                      {toPersianDigits(idx + 1).padStart(2, '۰')}
-                    </span>
-                    <h3 className={`text-base sm:text-xl font-extrabold leading-snug ${theme.heading}`}>
-                      {sec.heading}
-                    </h3>
-                  </div>
-
-                  <div className="p-4 sm:p-6 space-y-5">
-                    <p
-                      className={`${lessonBodySizeClass} whitespace-pre-line text-slate-800 dark:text-slate-100`}
-                    >
-                      <BidiText text={sec.body} highlightMath={isMathCourse} />
-                    </p>
-
-                    {sec.bullets && sec.bullets.length > 0 && (
-                      <ul className="space-y-3 bg-slate-50/85 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 rounded-xl p-4 sm:p-5">
-                        {sec.bullets.map((b, bi) => (
-                          <li key={bi} className="flex items-start gap-3">
-                            <span
-                              aria-hidden="true"
-                              className={`mt-2.5 w-2.5 h-2.5 rounded-sm rotate-45 shrink-0 ${theme.bullet}`}
-                            />
-                            <span className={`${lessonBodySizeClass} text-slate-800 dark:text-slate-100 flex-1`}>
-                              <BidiText text={b} highlightMath={isMathCourse} />
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-
-                    {sec.example && (
-                      <div className="rounded-2xl bg-emerald-50/65 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-800/80 overflow-hidden">
-                        <div className="px-4 sm:px-5 py-3 bg-emerald-100/75 dark:bg-emerald-900/40 border-b border-emerald-200/80 dark:border-emerald-800/70 flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex items-center gap-2 font-extrabold text-sm sm:text-base text-emerald-950 dark:text-emerald-100">
-                            <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                            <span>مثال حل‌شده</span>
-                          </div>
-                          {sec.solutionSteps && sec.solutionSteps.length > 0 && (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setHiddenExampleSteps((prev) => ({
-                                  ...prev,
-                                  [stepKey]: !prev[stepKey],
-                                }))
-                              }
-                              className="min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/90 dark:bg-slate-900/90 border border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-200 text-xs font-bold hover:bg-emerald-50"
-                            >
-                              {stepsHidden ? (
-                                <>
-                                  <Eye className="w-3.5 h-3.5" />
-                                  <span>نمایش مراحل حل</span>
-                                </>
-                              ) : (
-                                <>
-                                  <EyeOff className="w-3.5 h-3.5" />
-                                  <span>تمرین ذهنی (پنهان کردن حل)</span>
-                                </>
-                              )}
-                            </button>
-                          )}
-                        </div>
-
-                        <div className="p-4 sm:p-5 space-y-3.5">
-                          <div
-                            className={`${lessonBodySizeClass} font-bold text-slate-900 dark:text-slate-50`}
-                          >
-                            <BidiText text={sec.example} highlightMath={isMathCourse} />
-                          </div>
-
-                          {sec.solutionSteps && sec.solutionSteps.length > 0 && !stepsHidden && (
-                            <ol className="space-y-2.5 pt-3 border-t border-emerald-200/80 dark:border-emerald-800/70">
-                              {sec.solutionSteps.map((st, si) => (
-                                <li key={si} className="flex items-start gap-3">
-                                  <span className="mt-1 min-w-[26px] h-[26px] px-1.5 rounded-lg bg-emerald-600 text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0 tabular-nums">
-                                    {toPersianDigits(si + 1)}
-                                  </span>
-                                  <span
-                                    className={`${lessonBodySizeClass} text-slate-800 dark:text-slate-100 flex-1`}
-                                  >
-                                    <BidiText text={st} highlightMath={isMathCourse} />
-                                  </span>
-                                </li>
-                              ))}
-                            </ol>
-                          )}
-                        </div>
-                      </div>
-                    )}
-
-                    {sec.note && (
-                      <div className="rounded-2xl bg-amber-50/90 dark:bg-amber-950/35 border border-amber-300/85 dark:border-amber-800/80 overflow-hidden">
-                        <div className="px-4 sm:px-5 py-2.5 bg-amber-100/80 dark:bg-amber-900/40 border-b border-amber-200/90 dark:border-amber-800/70 flex items-center gap-2 font-extrabold text-sm sm:text-base text-amber-950 dark:text-amber-100">
-                          <AlertTriangle className="w-4 h-4 text-amber-700 dark:text-amber-300 shrink-0" />
-                          <span>نکته طلایی و اشتباه رایج در امتحان</span>
-                        </div>
-                        <div className={`p-4 sm:p-5 ${lessonBodySizeClass} text-amber-950 dark:text-amber-100`}>
-                          <BidiText text={sec.note} highlightMath={isMathCourse} />
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
-
-            {/* Key Formulas Card for Math Chapters */}
-            {chapterFormulaGroup && chapterFormulaGroup.items.length > 0 && (
-              <div
-                id="lesson-formulas"
-                style={{ scrollMarginTop: `${lessonAnchorMarginTop}px` }}
-                className="rounded-2xl border border-indigo-200 dark:border-indigo-800/80 bg-indigo-50/55 dark:bg-indigo-950/25 overflow-hidden"
-              >
-                <div className="px-4 sm:px-6 py-3.5 bg-indigo-100/80 dark:bg-indigo-900/45 border-b border-indigo-200 dark:border-indigo-800/70 flex items-center gap-2.5 font-extrabold text-base sm:text-lg text-indigo-950 dark:text-indigo-100">
-                  <Sigma className="w-5 h-5 text-indigo-600 dark:text-indigo-300 shrink-0" />
-                  <span>خلاصه فرمول‌ها و قوانین کلیدی — {chapterFormulaGroup.title}</span>
-                </div>
-                <ul className="p-4 sm:p-6 space-y-2.5">
-                  {chapterFormulaGroup.items.map((item, fi) => (
-                    <li key={fi} className="flex items-start gap-3">
-                      <span className="mt-1.5 min-w-[24px] h-[24px] rounded-md bg-indigo-600 text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0 tabular-nums">
-                        {toPersianDigits(fi + 1)}
-                      </span>
-                      <span className={`${lessonBodySizeClass} text-slate-800 dark:text-slate-100 flex-1`}>
-                        <BidiText text={item} highlightMath />
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {/* Embedded Interactive Visual Math Lab for Chapters 1-9 */}
-            {chapterLabElement && (
-              <div
-                id="lesson-visual-lab"
-                style={{ scrollMarginTop: `${lessonAnchorMarginTop}px` }}
-                className="pt-2"
-              >
-                {chapterLabElement}
-              </div>
-            )}
-
-            {lesson.vocab && lesson.vocab.length > 0 && (
-              <div
-                id="lesson-vocab"
-                style={{ scrollMarginTop: `${lessonAnchorMarginTop}px` }}
-                className="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3"
-              >
-                <div className="font-bold text-base sm:text-lg text-teal-800 dark:text-teal-300">
-                  واژگان کلیدی درس
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {lesson.vocab.map((v, vi) => (
-                    <div
-                      key={vi}
-                      className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-start justify-between gap-2.5"
-                    >
-                      <div className="min-w-0 space-y-1">
-                        <div dir="ltr" className="font-bold text-base text-left">
-                          {v.word}{' '}
-                          {v.ipa && (
-                            <span className="text-xs font-normal text-slate-500">{v.ipa}</span>
-                          )}
-                        </div>
-                        <div className="text-sm text-slate-700 dark:text-slate-300">
-                          {v.meaningFa}
-                        </div>
-                        {v.example && (
-                          <div dir="ltr" className="text-xs text-slate-500 text-left">
-                            {v.example}
-                          </div>
-                        )}
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => speakEnglishText(v.word)}
-                        aria-label={`تلفظ ${v.word}`}
-                        className="min-w-[38px] min-h-[38px] rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0"
-                      >
-                        <Volume2 className="w-4 h-4" />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {lesson.dialogue && lesson.dialogue.lines.length > 0 && (
-              <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5">
-                <div className="font-bold text-base sm:text-lg">{lesson.dialogue.title}</div>
-                <div className="space-y-2">
-                  {lesson.dialogue.lines.map((ln, li) => (
-                    <div key={li} className="text-sm sm:text-base">
-                      {ln.speaker && <strong className="ml-1">{ln.speaker}:</strong>}
-                      <span dir="ltr" className="font-semibold">
-                        {ln.en}
-                      </span>
-                      {ln.fa && (
-                        <div className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm">{ln.fa}</div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {lesson.audioTracks && lesson.audioTracks.length > 0 && (
-              <div
-                id="lesson-audio"
-                style={{ scrollMarginTop: `${lessonAnchorMarginTop}px` }}
-                className="space-y-2.5"
-              >
-                <div className="font-bold text-base sm:text-lg flex items-center gap-2">
-                  <Headphones className="w-4 h-4 text-blue-600" />
-                  <span>فایل‌های صوتی و تصویری این درس (همراه با متن کامل)</span>
-                </div>
-                <div className="space-y-2">
-                  {lesson.audioTracks.map((tr, ti) => (
-                    <AudioTrackCard
-                      key={ti}
-                      track={tr}
-                      audioMap={audioMap}
-                      onOpenAudioSetup={onOpenAudioSetup}
-                    />
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2">
-              <button
-                type="button"
-                onClick={() =>
-                  onUpdateProgress((p) => ({
-                    ...p,
-                    lessonsStudied: {
-                      ...p.lessonsStudied,
-                      [lesson.id]: !p.lessonsStudied[lesson.id],
-                    },
-                  }))
-                }
-                className={`min-h-[46px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold ${
-                  isStudied
-                    ? 'bg-emerald-600 text-white'
-                    : 'bg-blue-50 dark:bg-blue-950/40 border border-blue-300 text-blue-800 dark:text-blue-200'
-                }`}
-              >
-                <BookCheck className="w-4 h-4" />
-                <span>{isStudied ? 'مطالعه ثبت شده ✓' : 'ثبت مطالعه این درس'}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setTab('practice');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="min-h-[46px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold"
-              >
-                <PenLine className="w-4 h-4" />
-                <span>حل تمرین‌های پایان این درس ({toPersianDigits(lesson.exercises.length)} سؤال)</span>
-                <ArrowLeft className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        )}
-
+      {(tab === 'comic' || tab === 'practice' || tab === 'quiz') && (
+        <section
+          dir={dir}
+          className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-7 space-y-5"
+        >
         {tab === 'comic' && (
           <LessonComicViewer
             courseTitle={pkg.title}
@@ -2471,7 +1688,7 @@ export function CustomSubjectModule({
 
         {tab === 'practice' && (
           <div className="space-y-4">
-            {/* Practice Header, Question Regeneration & Print Button */}
+            {/* Practice Header, Scoped Math Tools, Question Regeneration & Print Button */}
             <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
               <div className="space-y-0.5">
                 <div className="font-bold text-sm sm:text-base text-slate-900 dark:text-slate-100">
@@ -2483,6 +1700,28 @@ export function CustomSubjectModule({
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
+                {isMathCourse && onOpenCalculator && (
+                  <button
+                    type="button"
+                    onClick={onOpenCalculator}
+                    className="min-h-[42px] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 hover:border-blue-400 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold"
+                  >
+                    <Calculator className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                    <span>ماشین‌حساب</span>
+                  </button>
+                )}
+
+                {isMathCourse && onOpenFormulas && (
+                  <button
+                    type="button"
+                    onClick={onOpenFormulas}
+                    className="min-h-[42px] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-200 text-xs sm:text-sm font-bold"
+                  >
+                    <FileText className="w-4 h-4 shrink-0" />
+                    <span>فرمول‌ها</span>
+                  </button>
+                )}
+
                 {lesson.exercises.length > 0 && (
                   <button
                     type="button"
@@ -3201,7 +2440,8 @@ export function CustomSubjectModule({
             )}
           </div>
         )}
-      </section>
+        </section>
+      )}
 
       <PrintableWorksheetModal
         open={printMode !== null}

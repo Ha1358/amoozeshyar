@@ -127,6 +127,23 @@ export interface CustomExerciseItem {
   variants?: CustomExerciseVariant[];
 }
 
+export interface BookSectionExcerptItem {
+  label?: string;
+  en: string;
+  fa?: string;
+}
+
+export interface BookSectionExcerpt {
+  sectionLabel?: string;
+  bookPageLabel?: string;
+  prompt?: string;
+  tableHeaders?: string[];
+  tableRows?: string[][];
+  items?: BookSectionExcerptItem[];
+  repeatPrompt?: string;
+  repeatTrackLabels?: string[];
+}
+
 export interface CustomLessonSection {
   heading: string;
   body: string;
@@ -134,6 +151,9 @@ export interface CustomLessonSection {
   example?: string;
   solutionSteps?: string[];
   note?: string;
+  pageNumber?: string | number;
+  trackLabels?: string[];
+  bookExcerpt?: BookSectionExcerpt;
 }
 
 export interface CustomComicPage {
@@ -150,6 +170,22 @@ export interface CustomLessonComic {
   pages: CustomComicPage[];
 }
 
+export interface LessonDialogueLine {
+  speaker?: string;
+  group?: string;
+  en: string;
+  fa?: string;
+}
+
+export interface LessonDialogueBlock {
+  title: string;
+  bookPageRef?: string | number;
+  trackLabels?: string[];
+  repeatTrackLabels?: string[];
+  repeatPrompt?: string;
+  lines: LessonDialogueLine[];
+}
+
 export interface CustomLessonItem {
   id: string;
   title: string;
@@ -158,10 +194,8 @@ export interface CustomLessonItem {
   comic?: CustomLessonComic;
   sections: CustomLessonSection[];
   vocab?: VocabItem[];
-  dialogue?: {
-    title: string;
-    lines: { speaker?: string; en: string; fa?: string }[];
-  };
+  dialogue?: LessonDialogueBlock;
+  dialogues?: LessonDialogueBlock[];
   audioTracks?: AudioTrackRef[];
   exercises: CustomExerciseItem[];
 }

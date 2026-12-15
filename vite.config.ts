@@ -16,8 +16,8 @@ const versionJson = fs.existsSync(versionJsonPath)
       versionCode?: number;
     })
   : {};
-const APP_VERSION = pkgJson.version || versionJson.version || '2.3.18';
-const APK_VERSION_CODE = Number(versionJson.versionCode || 41);
+const APP_VERSION = pkgJson.version || versionJson.version || '2.3.21';
+const APK_VERSION_CODE = Number(versionJson.versionCode || 44);
 const rawBase = process.env.GITHUB_PAGES_BASE || '/';
 const PAGES_BASE = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 

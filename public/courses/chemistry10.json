@@ -21,7 +21,7 @@
   "enableCalculator": true,
   "enableAudio": false,
   "dir": "rtl",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "updatedAt": "2026-12-05",
   "formulas": [
     {
@@ -63,7 +63,7 @@
     {
       "id": 1,
       "short": "فصل ۱",
-      "title": "فصل ۱: کیهان زادگاه عنصرها",
+      "title": "فصل ۱: کیهان، زادگاه الفبای هستی",
       "lessons": [
         {
           "id": "chem10_1_1",
@@ -828,7 +828,7 @@
     {
       "id": 2,
       "short": "فصل ۲",
-      "title": "فصل ۲: ردّ پای گازها در زندگی",
+      "title": "فصل ۲: ردپای گازها در زندگی",
       "lessons": [
         {
           "id": "chem10_2_1",

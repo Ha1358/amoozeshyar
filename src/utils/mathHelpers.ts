@@ -60,6 +60,17 @@ function parseSimpleFractionOrNumber(s: string): number | null {
   return null;
 }
 
+function toCompactPersianAnswerKey(norm: string): string | null {
+  if (!/[\u0621-\u064A\u067E\u0686\u0698\u06A9\u06AF\u06CC]/.test(norm)) {
+    return null;
+  }
+  // Avoid merging separate numbers like "1 2" into "12"
+  if (/\d\s+\d/.test(norm)) {
+    return null;
+  }
+  return norm.replace(/[\s\u200c-]+/g, '').replace(/آ/g, 'ا');
+}
+
 export function normalizeCourseAnswer(val: string): string {
   const digitMap: Record<string, string> = {
     '۰': '0', '۱': '1', '۲': '2', '۳': '3', '۴': '4',
@@ -70,12 +81,18 @@ export function normalizeCourseAnswer(val: string): string {
     '\uFE63': '-', '\uFF0D': '-',
     '٫': '.', '،': ',',
     '÷': '/', '⁄': '/', '∕': '/', '؍': '/',
-    'ي': 'ی', 'ك': 'ک', 'ة': 'ه', 'أ': 'ا', 'إ': 'ا',
+    'ي': 'ی', 'ى': 'ی', 'ئ': 'ی',
+    'ك': 'ک',
+    'ة': 'ه', 'ۀ': 'ه',
+    'أ': 'ا', 'إ': 'ا', 'ٱ': 'ا',
+    'ؤ': 'و',
   };
   let s = val
     .trim()
     .toLowerCase()
-    .replace(/[۰-۹٠-٩−–—\u2010-\u2012\uFE63\uFF0D٫،÷⁄∕؍يكةأإ]/g, (ch) => digitMap[ch] ?? ch)
+    .replace(/[\u064B-\u065F\u0670]/g, '')
+    .replace(/[\u200B-\u200F\uFEFF\u0640]/g, ' ')
+    .replace(/[۰-۹٠-٩−–—\u2010-\u2012\uFE63\uFF0D٫،÷⁄∕؍يئىكثةۀأإٱؤ]/g, (ch) => digitMap[ch] ?? ch)
     .replace(/[’‘`]/g, "'")
     .replace(/×/g, '*')
     .replace(/\s+/g, ' ')
@@ -87,6 +104,8 @@ export function normalizeCourseAnswer(val: string): string {
   s = s
     .replace(/\s*\/\s*/g, '/')
     .replace(/\s*,\s*/g, ',')
+    .replace(/\s*\+\s*/g, '+')
+    .replace(/\s*=\s*/g, '=')
     .replace(/\[\s+/g, '[')
     .replace(/\s+\]/g, ']')
     .replace(/\(\s+/g, '(')
@@ -114,6 +133,7 @@ export function areCourseAnswersEqual(userRaw: string, acceptedList: string[]): 
   const normUser = normalizeCourseAnswer(userRaw);
   if (!normUser) return false;
   const userNum = parseSimpleFractionOrNumber(normUser);
+  const userPersianCompact = toCompactPersianAnswerKey(normUser);
 
   for (const ans of acceptedList) {
     const normAns = normalizeCourseAnswer(ans);
@@ -121,6 +141,12 @@ export function areCourseAnswersEqual(userRaw: string, acceptedList: string[]): 
     if (userNum !== null) {
       const ansNum = parseSimpleFractionOrNumber(normAns);
       if (ansNum !== null && Math.abs(userNum - ansNum) < 1e-9) {
+        return true;
+      }
+    }
+    if (userPersianCompact !== null) {
+      const ansPersianCompact = toCompactPersianAnswerKey(normAns);
+      if (ansPersianCompact !== null && userPersianCompact === ansPersianCompact) {
         return true;
       }
     }

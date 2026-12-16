@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Award,
   CheckCircle2,
@@ -371,6 +371,10 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
   });
   const [practiceAnswer, setPracticeAnswer] = useState('');
   const [practiceFeedback, setPracticeFeedback] = useState<FeedbackMessage | null>(null);
+  const tableAnswerRef = useRef(tableAnswer);
+  tableAnswerRef.current = tableAnswer;
+  const practiceAnswerRef = useRef(practiceAnswer);
+  practiceAnswerRef.current = practiceAnswer;
 
   const [newBadgeBanner, setNewBadgeBanner] = useState<BadgeDef | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
@@ -683,120 +687,166 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
     return () => window.clearInterval(timer);
   }, [open, timedMode, timedRunning, timeLeft, timedSessionScore]);
 
-  const handleSubmitTableCell = useCallback(() => {
-    const clean = normalizeMathLiveInput(tableAnswer).trim();
-    if (!clean || !/^\d+$/.test(clean)) return;
+  const handleSubmitTableCell = useCallback(
+    (overrideDigits?: unknown) => {
+      const source = typeof overrideDigits === 'string' ? overrideDigits : tableAnswerRef.current;
+      const clean = normalizeMathLiveInput(source).trim();
+      if (!clean || !/^\d+$/.test(clean)) return;
 
-    const userAns = Number(clean);
-    const { isCorrect, expected, nextStats, bonusMsg } = recordAttempt(selRow, selCol, userAns);
-    const k = factKey(selRow, selCol);
+      const userAns = Number(clean);
+      const { isCorrect, expected, nextStats, bonusMsg } = recordAttempt(selRow, selCol, userAns);
+      const k = factKey(selRow, selCol);
 
-    const updatedSession: Record<string, 'correct' | 'wrong'> = {
-      ...tableSessionResults,
-      [k]: isCorrect ? 'correct' : 'wrong',
-    };
-    setTableSessionResults(updatedSession);
+      const updatedSession: Record<string, 'correct' | 'wrong'> = {
+        ...tableSessionResults,
+        [k]: isCorrect ? 'correct' : 'wrong',
+      };
+      setTableSessionResults(updatedSession);
 
-    if (isCorrect) {
-      setTableFeedback({
-        ok: true,
-        title: `آفرین! ${selRow} × ${selCol} = ${expected}`,
-        detail: bonusMsg
-          ? 'پاسخ اشتباه قبلی اصلاح شد و خانه سبز شد (+۱۵ ستاره).'
-          : 'درست بود! خانه در جدول ثبت شد (+۵ ستاره).',
-        bonusText: bonusMsg,
-        expectedProduct: expected,
-      });
-      // Advance cleanly to next cell in need of practice
-      const next = pickNextTableCell(nextStats, updatedSession, selRow, selCol);
-      setSelRow(next.row);
-      setSelCol(next.col);
-      setTableAnswer('');
-    } else {
-      // Queue for spaced repetition in smart practice as well
-      setRetryQueue((prev) => [
-        ...prev.filter((item) => factKey(item.a, item.b) !== k),
-        { a: selRow, b: selCol, gap: 1 },
-        { a: selRow, b: selCol, gap: 4 },
-      ]);
-      setTableFeedback({
-        ok: false,
-        title: `نادرست! پاسخ درست ${selRow} × ${selCol} = ${expected} است`,
-        detail: `${buildTrickExplanation(selRow, selCol)} (این خانه برای تکرار بیشتر قرمز شد)`,
-        expectedProduct: expected,
-      });
-      setTableAnswer('');
-    }
-  }, [pickNextTableCell, recordAttempt, selCol, selRow, tableAnswer, tableSessionResults]);
+      if (isCorrect) {
+        setTableFeedback({
+          ok: true,
+          title: `آفرین! ${selRow} × ${selCol} = ${expected}`,
+          detail: bonusMsg
+            ? 'پاسخ اشتباه قبلی اصلاح شد و خانه سبز شد (+۱۵ ستاره).'
+            : 'درست بود! خانه در جدول ثبت شد (+۵ ستاره).',
+          bonusText: bonusMsg,
+          expectedProduct: expected,
+        });
+        // Advance cleanly to next cell in need of practice
+        const next = pickNextTableCell(nextStats, updatedSession, selRow, selCol);
+        setSelRow(next.row);
+        setSelCol(next.col);
+        tableAnswerRef.current = '';
+        setTableAnswer('');
+      } else {
+        // Queue for spaced repetition in smart practice as well
+        setRetryQueue((prev) => [
+          ...prev.filter((item) => factKey(item.a, item.b) !== k),
+          { a: selRow, b: selCol, gap: 1 },
+          { a: selRow, b: selCol, gap: 4 },
+        ]);
+        setTableFeedback({
+          ok: false,
+          title: `نادرست! پاسخ درست ${selRow} × ${selCol} = ${expected} است`,
+          detail: `${buildTrickExplanation(selRow, selCol)} (این خانه برای تکرار بیشتر قرمز شد)`,
+          expectedProduct: expected,
+        });
+        tableAnswerRef.current = '';
+        setTableAnswer('');
+      }
+    },
+    [pickNextTableCell, recordAttempt, selCol, selRow, tableSessionResults]
+  );
 
-  const handleSubmitPractice = useCallback(() => {
-    const clean = normalizeMathLiveInput(practiceAnswer).trim();
-    if (!clean || !/^\d+$/.test(clean)) return;
-    if (timedMode && timedRunning && timeLeft <= 0) return;
+  const handleSubmitPractice = useCallback(
+    (overrideDigits?: unknown) => {
+      const source =
+        typeof overrideDigits === 'string' ? overrideDigits : practiceAnswerRef.current;
+      const clean = normalizeMathLiveInput(source).trim();
+      if (!clean || !/^\d+$/.test(clean)) return;
+      if (timedMode && timedRunning && timeLeft <= 0) return;
 
-    const userAns = Number(clean);
-    const { isCorrect, expected, nextStats, bonusMsg } = recordAttempt(
+      const userAns = Number(clean);
+      const { isCorrect, expected, nextStats, bonusMsg } = recordAttempt(
+        question.a,
+        question.b,
+        userAns,
+        {
+          active: timedMode && timedRunning,
+          currentScore: timedSessionScore,
+        }
+      );
+      const k = factKey(question.a, question.b);
+      let nextQueue = [...retryQueue];
+
+      if (isCorrect) {
+        if (timedMode && timedRunning) {
+          setTimedSessionScore((s) => s + 1);
+        }
+        setPracticeFeedback({
+          ok: true,
+          title: `آفرین! ${question.a} × ${question.b} = ${expected}`,
+          detail: bonusMsg
+            ? 'این ضرب اشتباه قبلی کاملاً تثبیت شد!'
+            : `زنجیره فعلی: ${toPersianDigits(nextStats.currentCombo)} پاسخ درست پیاپی`,
+          bonusText: bonusMsg,
+        });
+      } else {
+        const filteredExisting = nextQueue.filter((item) => factKey(item.a, item.b) !== k);
+        nextQueue = [
+          ...filteredExisting,
+          { a: question.a, b: question.b, gap: 1 },
+          { a: question.a, b: question.b, gap: 4 },
+        ];
+        setPracticeFeedback({
+          ok: false,
+          title: `دقت کن! پاسخ درست ${question.a} × ${question.b} = ${expected} است`,
+          detail: `${buildTrickExplanation(question.a, question.b)} (بیشتر تکرار می‌شود)`,
+        });
+      }
+
+      const { nextQ, updatedQueue } = pickNextPracticeQuestion(
+        nextStats,
+        nextQueue,
+        scope,
+        singleTable,
+        k
+      );
+      setQuestion(nextQ);
+      setRetryQueue(updatedQueue);
+      practiceAnswerRef.current = '';
+      setPracticeAnswer('');
+    },
+    [
+      pickNextPracticeQuestion,
       question.a,
       question.b,
-      userAns,
-      {
-        active: timedMode && timedRunning,
-        currentScore: timedSessionScore,
-      }
-    );
-    const k = factKey(question.a, question.b);
-    let nextQueue = [...retryQueue];
-
-    if (isCorrect) {
-      if (timedMode && timedRunning) {
-        setTimedSessionScore((s) => s + 1);
-      }
-      setPracticeFeedback({
-        ok: true,
-        title: `آفرین! ${question.a} × ${question.b} = ${expected}`,
-        detail: bonusMsg
-          ? 'این ضرب اشتباه قبلی کاملاً تثبیت شد!'
-          : `زنجیره فعلی: ${toPersianDigits(nextStats.currentCombo)} پاسخ درست پیاپی`,
-        bonusText: bonusMsg,
-      });
-    } else {
-      const filteredExisting = nextQueue.filter((item) => factKey(item.a, item.b) !== k);
-      nextQueue = [
-        ...filteredExisting,
-        { a: question.a, b: question.b, gap: 1 },
-        { a: question.a, b: question.b, gap: 4 },
-      ];
-      setPracticeFeedback({
-        ok: false,
-        title: `دقت کن! پاسخ درست ${question.a} × ${question.b} = ${expected} است`,
-        detail: `${buildTrickExplanation(question.a, question.b)} (بیشتر تکرار می‌شود)`,
-      });
-    }
-
-    const { nextQ, updatedQueue } = pickNextPracticeQuestion(
-      nextStats,
-      nextQueue,
+      recordAttempt,
+      retryQueue,
       scope,
       singleTable,
-      k
-    );
-    setQuestion(nextQ);
-    setRetryQueue(updatedQueue);
-    setPracticeAnswer('');
-  }, [
-    pickNextPracticeQuestion,
-    practiceAnswer,
-    question.a,
-    question.b,
-    recordAttempt,
-    retryQueue,
-    scope,
-    singleTable,
-    timeLeft,
-    timedMode,
-    timedRunning,
-    timedSessionScore,
-  ]);
+      timeLeft,
+      timedMode,
+      timedRunning,
+      timedSessionScore,
+    ]
+  );
+
+  const handleTableDigit = useCallback(
+    (d: string) => {
+      const prev = tableAnswerRef.current;
+      if (prev.length >= 3) return;
+      const next = `${prev}${d}`;
+      const expectedLen = String(selRow * selCol).length;
+      if (next.length >= expectedLen) {
+        tableAnswerRef.current = '';
+        handleSubmitTableCell(next);
+      } else {
+        tableAnswerRef.current = next;
+        setTableAnswer(next);
+      }
+    },
+    [handleSubmitTableCell, selCol, selRow]
+  );
+
+  const handlePracticeDigit = useCallback(
+    (d: string) => {
+      if (timedMode && timedRunning && timeLeft <= 0) return;
+      const prev = practiceAnswerRef.current;
+      if (prev.length >= 3) return;
+      const next = `${prev}${d}`;
+      const expectedLen = String(question.a * question.b).length;
+      if (next.length >= expectedLen) {
+        practiceAnswerRef.current = '';
+        handleSubmitPractice(next);
+      } else {
+        practiceAnswerRef.current = next;
+        setPracticeAnswer(next);
+      }
+    },
+    [handleSubmitPractice, question.a, question.b, timeLeft, timedMode, timedRunning]
+  );
 
   // Physical desktop keyboard support WITHOUT focusing any <input> (mobile soft keyboard never triggers!)
   useEffect(() => {
@@ -823,18 +873,22 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
       if (/^[0-9]$/.test(normalized)) {
         e.preventDefault();
         if (tab === 'explore') {
-          setTableAnswer((prev) => (prev.length >= 3 ? prev : `${prev}${normalized}`));
+          handleTableDigit(normalized);
         } else {
-          setPracticeAnswer((prev) => (prev.length >= 3 ? prev : `${prev}${normalized}`));
+          handlePracticeDigit(normalized);
         }
       } else if (e.key === 'Backspace') {
         e.preventDefault();
         if (tab === 'explore') {
-          setTableAnswer((prev) => prev.slice(0, -1));
+          const next = tableAnswerRef.current.slice(0, -1);
+          tableAnswerRef.current = next;
+          setTableAnswer(next);
         } else {
-          setPracticeAnswer((prev) => prev.slice(0, -1));
+          const next = practiceAnswerRef.current.slice(0, -1);
+          practiceAnswerRef.current = next;
+          setPracticeAnswer(next);
         }
-      } else if (e.key === 'Enter') {
+      } else if (e.key === 'Enter' || e.key === '=') {
         e.preventDefault();
         if (tab === 'explore') {
           handleSubmitTableCell();
@@ -848,8 +902,10 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
     return () => window.removeEventListener('keydown', handleWindowKeyDown);
   }, [
     exploreMode,
+    handlePracticeDigit,
     handleSubmitPractice,
     handleSubmitTableCell,
+    handleTableDigit,
     open,
     tab,
     timeLeft,
@@ -871,6 +927,7 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
     const { nextQ, updatedQueue } = pickNextPracticeQuestion(stats, [], nextScope, rowNum);
     setQuestion(nextQ);
     setRetryQueue(updatedQueue);
+    practiceAnswerRef.current = '';
     setPracticeAnswer('');
     setPracticeFeedback(null);
   };
@@ -878,6 +935,7 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
   const handleSelectTableCell = (r: number, c: number) => {
     setSelRow(r);
     setSelCol(c);
+    tableAnswerRef.current = '';
     setTableAnswer('');
     if (exploreMode === 'quiz') {
       setTableFeedback(null);
@@ -1233,7 +1291,7 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
                     <>
                       <div className="space-y-1 text-center">
                         <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
-                          روی هر خانه از جدول بزنید و جوابش را وارد کنید
+                          روی هر خانه بزنید و جواب را وارد کنید؛ تشخیص درست یا غلط خودکار است
                         </div>
                         <div
                           dir="ltr"
@@ -1249,11 +1307,13 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
 
                       <BuiltInNumericKeypad
                         value={tableAnswer}
-                        onDigit={(d) =>
-                          setTableAnswer((prev) => (prev.length >= 3 ? prev : `${prev}${d}`))
-                        }
-                        onBackspace={() => setTableAnswer((prev) => prev.slice(0, -1))}
-                        onSubmit={handleSubmitTableCell}
+                        onDigit={handleTableDigit}
+                        onBackspace={() => {
+                          const next = tableAnswerRef.current.slice(0, -1);
+                          tableAnswerRef.current = next;
+                          setTableAnswer(next);
+                        }}
+                        onSubmit={() => handleSubmitTableCell()}
                         submitLabel="بررسی"
                       />
 
@@ -1511,11 +1571,13 @@ export function MultiplicationTableModal({ open, onClose }: MultiplicationTableM
 
                       <BuiltInNumericKeypad
                         value={practiceAnswer}
-                        onDigit={(d) =>
-                          setPracticeAnswer((prev) => (prev.length >= 3 ? prev : `${prev}${d}`))
-                        }
-                        onBackspace={() => setPracticeAnswer((prev) => prev.slice(0, -1))}
-                        onSubmit={handleSubmitPractice}
+                        onDigit={handlePracticeDigit}
+                        onBackspace={() => {
+                          const next = practiceAnswerRef.current.slice(0, -1);
+                          practiceAnswerRef.current = next;
+                          setPracticeAnswer(next);
+                        }}
+                        onSubmit={() => handleSubmitPractice()}
                         submitLabel="ثبت"
                       />
                     </div>

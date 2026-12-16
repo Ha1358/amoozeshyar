@@ -103,6 +103,16 @@ import type { CustomComicPage } from '../types/courses';
 
 export const validateCustomSubjectPackage = validateCoursePackage;
 
+function formatChapterTitle(ch: CustomChapterItem): string {
+  const title = (ch.title || '').trim();
+  const short = (ch.short || '').trim();
+  if (!short) return title;
+  if (title.startsWith(short) || title.startsWith('فصل ') || title.startsWith('فایل ')) {
+    return title;
+  }
+  return `${short}: ${title}`;
+}
+
 function seededShuffle<T>(arr: T[], seedInput: number): T[] {
   const copy = [...arr];
   let seed = (seedInput * 9301 + 49297) % 233280;
@@ -1043,6 +1053,7 @@ export function CustomSubjectModule({
   ) => void;
   onDeleteSubject: () => void;
 }) {
+  const [viewMode, setViewMode] = useState<'toc' | 'study'>('toc');
   const [chapterIdx, setChapterIdx] = useState(0);
   const [lessonIdx, setLessonIdx] = useState(0);
   const [tab, setTab] = useState<'lesson' | 'comic' | 'practice' | 'quiz'>('lesson');
@@ -1076,9 +1087,10 @@ export function CustomSubjectModule({
 
   useEffect(() => {
     setCourseMenuOpen(false);
-  }, [pkg.id, chapterIdx, lessonIdx, tab]);
+  }, [pkg.id, viewMode, chapterIdx, lessonIdx, tab]);
 
   useEffect(() => {
+    setViewMode('toc');
     setChapterIdx(0);
     setLessonIdx(0);
     setTab('lesson');
@@ -1114,8 +1126,12 @@ export function CustomSubjectModule({
         setReviewSheetId(null);
         return true;
       }
-      if (tab !== 'lesson') {
-        setTab('lesson');
+      if (viewMode === 'study') {
+        if (tab !== 'lesson') {
+          setTab('lesson');
+          return true;
+        }
+        setViewMode('toc');
         return true;
       }
       return false;
@@ -1393,33 +1409,79 @@ export function CustomSubjectModule({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const totalCourseLessons = pkg.chapters.reduce((sum, c) => sum + c.lessons.length, 0);
+  const studiedCourseLessons = pkg.chapters.reduce(
+    (sum, c) => sum + c.lessons.filter((l) => Boolean(progress.lessonsStudied[l.id])).length,
+    0
+  );
+  const courseProgressPct =
+    totalCourseLessons > 0 ? Math.round((studiedCourseLessons / totalCourseLessons) * 100) : 0;
+
+  const openLessonFromToc = (cIdx: number, lIdx: number, nextTab: 'lesson' | 'quiz' = 'lesson') => {
+    setChapterIdx(cIdx);
+    setLessonIdx(lIdx);
+    setTab(nextTab);
+    setQuizAnswers({});
+    setQuizSubmitted(false);
+    setReviewSheetId(null);
+    setViewMode('study');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div className="space-y-3.5">
       {/* Slim Decluttered Course Header */}
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-3.5 sm:px-5 py-3 flex items-center justify-between gap-2 relative">
-        <div className="flex items-center gap-2.5 min-w-0">
-          {onBackHome && (
+        <div className="flex items-center gap-2 min-w-0">
+          {viewMode === 'study' ? (
             <button
               type="button"
-              onClick={onBackHome}
-              aria-label="بازگشت به لیست دروس"
-              className="min-h-[40px] px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-blue-400 text-slate-700 dark:text-slate-200 text-xs font-bold inline-flex items-center gap-1 shrink-0 whitespace-nowrap"
+              onClick={() => {
+                setViewMode('toc');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              aria-label="بازگشت به فهرست دروس کتاب"
+              className="min-h-[40px] px-2.5 sm:px-3 py-1.5 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/40 hover:border-blue-400 text-blue-800 dark:text-blue-200 text-xs font-bold inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap"
             >
               <ArrowRight className="w-4 h-4 shrink-0" />
-              <span className="hidden xs:inline">دروس</span>
+              <span>فهرست کتاب</span>
             </button>
+          ) : (
+            onBackHome && (
+              <button
+                type="button"
+                onClick={onBackHome}
+                aria-label="بازگشت به لیست کتاب‌ها"
+                className="min-h-[40px] px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-blue-400 text-slate-700 dark:text-slate-200 text-xs font-bold inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap"
+              >
+                <ArrowRight className="w-4 h-4 shrink-0" />
+                <span>کتاب‌ها</span>
+              </button>
+            )
           )}
           <div className="min-w-0">
             <h1 className="text-base sm:text-xl font-extrabold text-slate-900 dark:text-slate-100 truncate">
               {pkg.title}
             </h1>
             <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate tabular-nums">
-              {pkg.subtitle} · {toPersianDigits(pkg.chapters.length)} فصل
+              {toPersianDigits(pkg.chapters.length)} فصل · {toPersianDigits(totalCourseLessons)} درس
+              {viewMode === 'study' ? ` · ${formatChapterTitle(ch)}` : ''}
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
+          {viewMode === 'study' && onBackHome && (
+            <button
+              type="button"
+              onClick={onBackHome}
+              title="بازگشت به صفحه اصلی"
+              aria-label="بازگشت به صفحه اصلی"
+              className="min-h-[40px] px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-blue-400 text-slate-700 dark:text-slate-200 text-xs font-bold hidden sm:inline-flex items-center gap-1"
+            >
+              <span>کتاب‌ها</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={() => setCourseMenuOpen((v) => !v)}
@@ -1533,6 +1595,128 @@ export function CustomSubjectModule({
         </div>
       )}
 
+      {viewMode === 'toc' ? (
+        /* Book Table of Contents View (Shown First on Entering Any Course) */
+        <div className="space-y-4">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="space-y-0.5">
+                <h2 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                  <BookOpen className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                  <span>فهرست مطالب کتاب</span>
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                  {pkg.subtitle}
+                </p>
+              </div>
+              <div className="text-xs font-bold text-blue-700 dark:text-blue-300 tabular-nums shrink-0">
+                مطالعه‌شده: {toPersianDigits(studiedCourseLessons)} از {toPersianDigits(totalCourseLessons)} درس ({toPersianDigits(courseProgressPct)}٪)
+              </div>
+            </div>
+            <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div
+                className="h-full rounded-full bg-blue-600 transition-all duration-300"
+                style={{ width: `${courseProgressPct}%` }}
+              />
+            </div>
+          </div>
+
+          <div className="space-y-3.5">
+            {pkg.chapters.map((c, cIdx) => {
+              const chStudied = c.lessons.filter((l) => Boolean(progress.lessonsStudied[l.id])).length;
+              const chBest = progress.quizBest?.[c.id];
+              return (
+                <section
+                  key={c.id}
+                  className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden"
+                >
+                  <div className="px-4 sm:px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
+                    <div className="min-w-0 space-y-0.5">
+                      <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-slate-100">
+                        {formatChapterTitle(c)}
+                      </h3>
+                      <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 tabular-nums flex flex-wrap items-center gap-2">
+                        <span>
+                          {toPersianDigits(chStudied)} از {toPersianDigits(c.lessons.length)} درس مطالعه‌شده
+                        </span>
+                        {chBest && (
+                          <span className="text-blue-700 dark:text-blue-300 font-bold">
+                            · بهترین نمره آزمون: {toPersianDigits(chBest.grade20)} از ۲۰
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    {c.quiz.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => openLessonFromToc(cIdx, 0, 'quiz')}
+                        className="min-h-[38px] px-3 py-1.5 rounded-xl border border-blue-200 dark:border-blue-800 bg-white dark:bg-slate-900 hover:border-blue-500 text-blue-700 dark:text-blue-300 text-xs font-bold inline-flex items-center gap-1.5 shrink-0"
+                      >
+                        <ClipboardCheck className="w-3.5 h-3.5 shrink-0" />
+                        <span>آزمون فصل ({toPersianDigits(c.quiz.length)})</span>
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="divide-y divide-slate-100 dark:divide-slate-800">
+                    {c.lessons.map((l, lIdx) => {
+                      const lessonDone = Boolean(progress.lessonsStudied[l.id]);
+                      const lessonSolvedCount = Object.values(progress.exerciseSolved[l.id] || {}).filter(Boolean).length;
+                      const lessonTotalEx = l.exercises.length;
+                      const hasBuiltinComic = Boolean(l.comic?.pages?.length);
+                      return (
+                        <button
+                          key={l.id}
+                          type="button"
+                          onClick={() => openLessonFromToc(cIdx, lIdx, 'lesson')}
+                          className="w-full min-h-[54px] px-4 sm:px-5 py-3 flex items-center justify-between gap-3 text-right hover:bg-blue-50/60 dark:hover:bg-slate-800/70 transition-colors"
+                        >
+                          <div className="flex items-center gap-3 min-w-0">
+                            <span
+                              className={`w-7 h-7 rounded-lg text-xs font-extrabold flex items-center justify-center shrink-0 tabular-nums ${
+                                lessonDone
+                                  ? 'bg-emerald-600 text-white'
+                                  : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                              }`}
+                            >
+                              {lessonDone ? (
+                                <CheckCircle2 className="w-4 h-4" />
+                              ) : (
+                                toPersianDigits(lIdx + 1)
+                              )}
+                            </span>
+                            <div className="min-w-0 space-y-0.5">
+                              <div className="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 leading-snug line-clamp-2">
+                                <BidiText text={l.title} />
+                              </div>
+                              <div className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums flex flex-wrap items-center gap-2">
+                                {lessonTotalEx > 0 && (
+                                  <span>
+                                    تمرین‌ها: {toPersianDigits(lessonSolvedCount)} از {toPersianDigits(lessonTotalEx)}
+                                  </span>
+                                )}
+                                {hasBuiltinComic && (
+                                  <span className="text-indigo-600 dark:text-indigo-400 font-semibold">
+                                    · همراه با کمیک
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+
+                          <ArrowLeft className="w-4 h-4 text-slate-400 shrink-0" />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
+        </div>
+      ) : (
+        <>
       {/* Compact Chapter Selector + Lesson Strip */}
       <div className="flex flex-col sm:flex-row sm:items-center gap-2">
         <select
@@ -1549,7 +1733,7 @@ export function CustomSubjectModule({
         >
           {pkg.chapters.map((c, idx) => (
             <option key={c.id} value={idx}>
-              {c.short}: {c.title}
+              {formatChapterTitle(c)}
             </option>
           ))}
         </select>
@@ -2441,6 +2625,8 @@ export function CustomSubjectModule({
           </div>
         )}
         </section>
+      )}
+        </>
       )}
 
       <PrintableWorksheetModal

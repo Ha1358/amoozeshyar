@@ -92,6 +92,7 @@ import {
 } from './PrintableWorksheetModal';
 import { formatProfileSummary, isProfileComplete } from './ProfileModal';
 import { LessonComicViewer } from './LessonComicViewer';
+import { CustomMultiChapterQuiz } from './CustomMultiChapterQuiz';
 import { buildLessonBookPages } from '../utils/bookPaginator';
 import {
   clearLessonComicFromDB,
@@ -1053,7 +1054,14 @@ export function CustomSubjectModule({
   ) => void;
   onDeleteSubject: () => void;
 }) {
-  const [viewMode, setViewMode] = useState<'toc' | 'study'>('toc');
+  const [viewMode, setViewMode] = useState<'toc' | 'study' | 'custom_quiz'>('toc');
+  const [customQuizStage, setCustomQuizStage] = useState<'builder' | 'active'>('builder');
+  const [customQuizReviewSheetId, setCustomQuizReviewSheetId] = useState<string | null>(null);
+  const [customPrintPayload, setCustomPrintPayload] = useState<{
+    title: string;
+    chapterTitle: string;
+    questions: PrintableQuestionItem[];
+  } | null>(null);
   const [chapterIdx, setChapterIdx] = useState(0);
   const [lessonIdx, setLessonIdx] = useState(0);
   const [tab, setTab] = useState<'lesson' | 'comic' | 'practice' | 'quiz'>('lesson');
@@ -1091,6 +1099,9 @@ export function CustomSubjectModule({
 
   useEffect(() => {
     setViewMode('toc');
+    setCustomQuizStage('builder');
+    setCustomQuizReviewSheetId(null);
+    setCustomPrintPayload(null);
     setChapterIdx(0);
     setLessonIdx(0);
     setTab('lesson');
@@ -1118,8 +1129,24 @@ export function CustomSubjectModule({
         setCourseMenuOpen(false);
         return true;
       }
+      if (customPrintPayload !== null) {
+        setCustomPrintPayload(null);
+        return true;
+      }
       if (printMode !== null) {
         setPrintMode(null);
+        return true;
+      }
+      if (viewMode === 'custom_quiz') {
+        if (customQuizReviewSheetId !== null) {
+          setCustomQuizReviewSheetId(null);
+          return true;
+        }
+        if (customQuizStage === 'active') {
+          setCustomQuizStage('builder');
+          return true;
+        }
+        setViewMode('toc');
         return true;
       }
       if (reviewSheetId !== null) {
@@ -1433,11 +1460,12 @@ export function CustomSubjectModule({
       {/* Slim Decluttered Course Header */}
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-3.5 sm:px-5 py-3 flex items-center justify-between gap-2 relative">
         <div className="flex items-center gap-2 min-w-0">
-          {viewMode === 'study' ? (
+          {viewMode === 'study' || viewMode === 'custom_quiz' ? (
             <button
               type="button"
               onClick={() => {
                 setViewMode('toc');
+                setCustomQuizReviewSheetId(null);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               aria-label="بازگشت به فهرست دروس کتاب"
@@ -1619,6 +1647,26 @@ export function CustomSubjectModule({
                 style={{ width: `${courseProgressPct}%` }}
               />
             </div>
+            {pkg.chapters.length >= 2 && (
+              <div className="pt-1 flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs text-slate-600 dark:text-slate-400">
+                  می‌توانید از فصل‌های دلخواه (مثلاً فصل ۱ و ۳ و ۸) یک آزمون ترکیبی بسازید.
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCustomQuizStage('builder');
+                    setCustomQuizReviewSheetId(null);
+                    setViewMode('custom_quiz');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="min-h-[40px] px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 shadow-sm shrink-0"
+                >
+                  <ListChecks className="w-4 h-4 shrink-0" />
+                  <span>ساخت آزمون ترکیبی (انتخاب فصل‌ها)</span>
+                </button>
+              </div>
+            )}
           </div>
 
           <div className="space-y-3.5">
@@ -1715,6 +1763,22 @@ export function CustomSubjectModule({
             })}
           </div>
         </div>
+      ) : viewMode === 'custom_quiz' ? (
+        <CustomMultiChapterQuiz
+          pkg={pkg}
+          progress={progress}
+          onBackToToc={() => {
+            setCustomQuizReviewSheetId(null);
+            setViewMode('toc');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          onUpdateProgress={onUpdateProgress}
+          onPrintQuiz={(payload) => setCustomPrintPayload(payload)}
+          stage={customQuizStage}
+          onStageChange={setCustomQuizStage}
+          reviewSheetId={customQuizReviewSheetId}
+          onReviewSheetIdChange={setCustomQuizReviewSheetId}
+        />
       ) : (
         <>
       {/* Compact Chapter Selector + Lesson Strip */}
@@ -2209,6 +2273,21 @@ export function CustomSubjectModule({
                 </div>
               </div>
               <div className="flex flex-wrap items-center gap-2">
+                {pkg.chapters.length >= 2 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCustomQuizStage('builder');
+                      setCustomQuizReviewSheetId(null);
+                      setViewMode('custom_quiz');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="min-h-[42px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-indigo-300 dark:border-indigo-700 bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-xs sm:text-sm font-bold shadow-sm"
+                  >
+                    <ListChecks className="w-4 h-4 shrink-0" />
+                    <span>آزمون ترکیبی چند فصل</span>
+                  </button>
+                )}
                 {activeQuizQuestions.length > 0 && (
                   <button
                     type="button"
@@ -2630,19 +2709,26 @@ export function CustomSubjectModule({
       )}
 
       <PrintableWorksheetModal
-        open={printMode !== null}
-        onClose={() => setPrintMode(null)}
+        open={printMode !== null || customPrintPayload !== null}
+        onClose={() => {
+          setPrintMode(null);
+          setCustomPrintPayload(null);
+        }}
         title={
-          printMode === 'quiz'
+          customPrintPayload
+            ? customPrintPayload.title
+            : printMode === 'quiz'
             ? `برگه آزمون جامع — ${ch.short}`
             : `برگه تمرین — ${lesson.title}`
         }
         courseTitle={pkg.title}
-        chapterTitle={ch.title}
+        chapterTitle={customPrintPayload ? customPrintPayload.chapterTitle : ch.title}
         studentName={studentName}
         gradeLabel={studentGradeLabel}
         questions={
-          (printMode === 'quiz'
+          (customPrintPayload
+            ? customPrintPayload.questions
+            : printMode === 'quiz'
             ? activeQuizQuestions.map((q) => ({
                 prompt: q.q,
                 options: q.opts,

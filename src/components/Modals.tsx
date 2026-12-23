@@ -1028,7 +1028,11 @@ export function DashboardModal({
                           className="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"
                         >
                           <span className="font-semibold">
-                            {chObj?.short || `فصل ${toPersianDigits(entry.chapterId)}`}
+                            {entry.label ||
+                              chObj?.short ||
+                              (entry.chapterId === 0
+                                ? 'آزمون ترکیبی'
+                                : `فصل ${toPersianDigits(entry.chapterId)}`)}
                           </span>
                           <span>
                             نمره: <strong>{toPersianDigits(entry.grade20)} از ۲۰</strong> (

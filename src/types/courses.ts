@@ -248,11 +248,14 @@ export interface SavedQuizAnswerItem {
   correctIndex: number;
   explain: string;
   solutionSteps?: string[];
+  chapterId?: number;
+  chapterShort?: string;
 }
 
 export interface SavedQuizSheet {
   id: string;
   chapterId: number;
+  chapterIds?: number[];
   chapterTitle: string;
   round: number;
   score: number;
@@ -272,6 +275,8 @@ export interface CustomSubjectProgress {
   quizBest: Record<number, { score: number; total: number; grade20: number }>;
   quizHistory: {
     chapterId: number;
+    chapterIds?: number[];
+    label?: string;
     score: number;
     total: number;
     grade20: number;

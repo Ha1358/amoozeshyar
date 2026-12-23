@@ -294,6 +294,18 @@ export const BUILTIN_COURSE_CATALOG: CatalogCourseEntry[] = [
     url: 'https://ha1358.github.io/amoozeshyar/courses/math8.json',
   },
   {
+    id: 'science_grade8_806',
+    title: 'علوم تجربی — پایه هشتم',
+    subtitle: 'کد کتاب ۸۰۶ (چاپ ۱۴۰۵-۱۴۰۶) · ۱۵ فصل کامل مطابق کتاب درسی همراه با درسنامه صفحه‌به‌صفحه، فرمول‌ها، تمرین‌های چندسری، راه‌حل گام‌به‌گام و آزمون پایان فصل',
+    version: '1.0.0',
+    category: 'science',
+    isExtracurricular: false,
+    educationLevels: ['middle'],
+    grades: ['پایه هشتم'],
+    localPath: 'courses/science8.json',
+    url: 'https://ha1358.github.io/amoozeshyar/courses/science8.json',
+  },
+  {
     id: 'math_grade10_riazi1',
     title: 'ریاضی ۱ — پایه دهم (نظری)',
     subtitle: 'رشته‌های ریاضی و فیزیک و علوم تجربی · ۷ فصل کامل (۲۳ درس) همراه با درسنامه جامع، فرمول‌ها، تمرین‌های چندسری و آزمون فصل',

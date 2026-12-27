@@ -12,6 +12,7 @@ export interface NativeApkUpdateBridge {
   hasCachedApkUpdateForVersion?: (url: string, targetVersionCode: number) => boolean;
   getInstalledVersionCode?: () => number;
   saveTextFile?: (fileName: string, content: string, mimeType?: string) => string;
+  printHtml?: (html: string, jobName?: string) => boolean;
   openExternalUrl?: (url: string) => boolean;
   cancelApkDownload?: () => void;
   exitApp?: () => void;
@@ -251,6 +252,19 @@ export function saveTextFileForUser(
   } catch {
     return { ok: false };
   }
+}
+
+export function printHtmlNatively(html: string, jobName = 'Amoozeshyar-Exam'): boolean {
+  if (typeof window === 'undefined' || !html) return false;
+  try {
+    const bridge = window.AmoozeshyarAndroid;
+    if (typeof bridge?.printHtml === 'function') {
+      return Boolean(bridge.printHtml(html, jobName));
+    }
+  } catch {
+    // Fallback handled by caller
+  }
+  return false;
 }
 
 export function performAndroidExit(): void {

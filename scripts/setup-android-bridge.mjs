@@ -15,8 +15,8 @@ const versionJson = fs.existsSync(versionJsonPath)
   ? JSON.parse(fs.readFileSync(versionJsonPath, 'utf8'))
   : {};
 
-const appVersion = String(pkgJson.version || versionJson.version || '2.3.24');
-const appVersionCode = Number(versionJson.versionCode || 47);
+const appVersion = String(pkgJson.version || versionJson.version || '2.3.25');
+const appVersionCode = Number(versionJson.versionCode || 48);
 
 function findFileRecursive(dir, targetNames) {
   if (!fs.existsSync(dir)) return null;
@@ -181,10 +181,14 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+import android.print.PrintAttributes;
+import android.print.PrintDocumentAdapter;
+import android.print.PrintManager;
 import android.provider.MediaStore;
 import android.provider.Settings;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import androidx.activity.OnBackPressedCallback;
 import androidx.core.content.FileProvider;
 import com.getcapacitor.BridgeActivity;
@@ -595,6 +599,52 @@ public class MainActivity extends BridgeActivity {
             } catch (Exception e) {
                 return "";
             }
+        }
+
+        private WebView activePrintWebView = null;
+
+        @JavascriptInterface
+        public boolean printHtml(String htmlContent, String jobName) {
+            if (htmlContent == null || htmlContent.trim().isEmpty()) return false;
+            final String safeJob = (jobName != null && !jobName.trim().isEmpty())
+                ? jobName.trim()
+                : "Amoozeshyar-Exam";
+            runOnUiThread(() -> {
+                try {
+                    WebView printView = new WebView(MainActivity.this);
+                    printView.getSettings().setJavaScriptEnabled(false);
+                    printView.getSettings().setDefaultTextEncodingName("UTF-8");
+                    activePrintWebView = printView;
+                    printView.setWebViewClient(new WebViewClient() {
+                        @Override
+                        public void onPageFinished(WebView view, String url) {
+                            try {
+                                PrintManager pm = (PrintManager) getSystemService(Context.PRINT_SERVICE);
+                                if (pm != null) {
+                                    PrintDocumentAdapter adapter = view.createPrintDocumentAdapter(safeJob);
+                                    PrintAttributes attrs = new PrintAttributes.Builder()
+                                        .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
+                                        .build();
+                                    pm.print(safeJob, adapter, attrs);
+                                }
+                            } catch (Exception ignored) {
+                            } finally {
+                                activePrintWebView = null;
+                            }
+                        }
+                    });
+                    printView.loadDataWithBaseURL(
+                        "https://localhost/",
+                        htmlContent,
+                        "text/html",
+                        "UTF-8",
+                        null
+                    );
+                } catch (Exception ignored) {
+                    activePrintWebView = null;
+                }
+            });
+            return true;
         }
 
         @JavascriptInterface
@@ -1055,9 +1105,13 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
+import android.print.PrintAttributes
+import android.print.PrintManager
 import android.provider.MediaStore
 import android.provider.Settings
 import android.webkit.JavascriptInterface
+import android.webkit.WebView
+import android.webkit.WebViewClient
 import androidx.activity.OnBackPressedCallback
 import androidx.core.content.FileProvider
 import com.getcapacitor.BridgeActivity
@@ -1427,6 +1481,50 @@ class MainActivity : BridgeActivity() {
             } catch (_: Exception) {
                 ""
             }
+        }
+
+        private var activePrintWebView: WebView? = null
+
+        @JavascriptInterface
+        fun printHtml(htmlContent: String?, jobName: String?): Boolean {
+            if (htmlContent.isNullOrBlank()) return false
+            val safeJob = jobName?.trim()?.takeIf { it.isNotEmpty() } ?: "Amoozeshyar-Exam"
+            runOnUiThread {
+                try {
+                    val printView = WebView(this@MainActivity).apply {
+                        settings.javaScriptEnabled = false
+                        settings.defaultTextEncodingName = "UTF-8"
+                    }
+                    activePrintWebView = printView
+                    printView.webViewClient = object : WebViewClient() {
+                        override fun onPageFinished(view: WebView?, url: String?) {
+                            try {
+                                val pm = getSystemService(Context.PRINT_SERVICE) as? PrintManager
+                                if (pm != null && view != null) {
+                                    val adapter = view.createPrintDocumentAdapter(safeJob)
+                                    val attrs = PrintAttributes.Builder()
+                                        .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
+                                        .build()
+                                    pm.print(safeJob, adapter, attrs)
+                                }
+                            } catch (_: Exception) {
+                            } finally {
+                                activePrintWebView = null
+                            }
+                        }
+                    }
+                    printView.loadDataWithBaseURL(
+                        "https://localhost/",
+                        htmlContent,
+                        "text/html",
+                        "UTF-8",
+                        null
+                    )
+                } catch (_: Exception) {
+                    activePrintWebView = null
+                }
+            }
+            return true
         }
 
         @JavascriptInterface

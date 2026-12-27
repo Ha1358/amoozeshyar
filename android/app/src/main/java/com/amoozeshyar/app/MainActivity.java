@@ -15,10 +15,14 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+import android.print.PrintAttributes;
+import android.print.PrintDocumentAdapter;
+import android.print.PrintManager;
 import android.provider.MediaStore;
 import android.provider.Settings;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import androidx.activity.OnBackPressedCallback;
 import androidx.core.content.FileProvider;
 import com.getcapacitor.BridgeActivity;
@@ -429,6 +433,52 @@ public class MainActivity extends BridgeActivity {
             } catch (Exception e) {
                 return "";
             }
+        }
+
+        private WebView activePrintWebView = null;
+
+        @JavascriptInterface
+        public boolean printHtml(String htmlContent, String jobName) {
+            if (htmlContent == null || htmlContent.trim().isEmpty()) return false;
+            final String safeJob = (jobName != null && !jobName.trim().isEmpty())
+                ? jobName.trim()
+                : "Amoozeshyar-Exam";
+            runOnUiThread(() -> {
+                try {
+                    WebView printView = new WebView(MainActivity.this);
+                    printView.getSettings().setJavaScriptEnabled(false);
+                    printView.getSettings().setDefaultTextEncodingName("UTF-8");
+                    activePrintWebView = printView;
+                    printView.setWebViewClient(new WebViewClient() {
+                        @Override
+                        public void onPageFinished(WebView view, String url) {
+                            try {
+                                PrintManager pm = (PrintManager) getSystemService(Context.PRINT_SERVICE);
+                                if (pm != null) {
+                                    PrintDocumentAdapter adapter = view.createPrintDocumentAdapter(safeJob);
+                                    PrintAttributes attrs = new PrintAttributes.Builder()
+                                        .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
+                                        .build();
+                                    pm.print(safeJob, adapter, attrs);
+                                }
+                            } catch (Exception ignored) {
+                            } finally {
+                                activePrintWebView = null;
+                            }
+                        }
+                    });
+                    printView.loadDataWithBaseURL(
+                        "https://localhost/",
+                        htmlContent,
+                        "text/html",
+                        "UTF-8",
+                        null
+                    );
+                } catch (Exception ignored) {
+                    activePrintWebView = null;
+                }
+            });
+            return true;
         }
 
         @JavascriptInterface

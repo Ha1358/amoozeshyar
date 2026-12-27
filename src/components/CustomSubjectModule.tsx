@@ -1060,6 +1060,7 @@ export function CustomSubjectModule({
   const [customPrintPayload, setCustomPrintPayload] = useState<{
     title: string;
     chapterTitle: string;
+    durationMinutes?: number;
     questions: PrintableQuestionItem[];
   } | null>(null);
   const [chapterIdx, setChapterIdx] = useState(0);
@@ -2725,6 +2726,7 @@ export function CustomSubjectModule({
         chapterTitle={customPrintPayload ? customPrintPayload.chapterTitle : ch.title}
         studentName={studentName}
         gradeLabel={studentGradeLabel}
+        durationMinutes={customPrintPayload?.durationMinutes}
         questions={
           (customPrintPayload
             ? customPrintPayload.questions
@@ -2735,6 +2737,8 @@ export function CustomSubjectModule({
                 correctAnswer: q.opts[q.ans],
                 explain: q.explain,
                 solutionSteps: q.solutionSteps,
+                skill: q.skill,
+                difficulty: q.difficulty,
               }))
             : lesson.exercises.map((exBase) => {
                 const ex = getExerciseVariantForRound(exBase, currentRound);
@@ -2748,6 +2752,8 @@ export function CustomSubjectModule({
                   correctAnswer: correctDisplay,
                   explain: ex.explain,
                   solutionSteps: ex.solutionSteps,
+                  skill: exBase.skill,
+                  difficulty: exBase.difficulty,
                 };
               })) as PrintableQuestionItem[]
         }

@@ -10,9 +10,14 @@ import {
   EyeOff,
   FileText,
 } from 'lucide-react';
-import { detectPlatformEnv, triggerNativeShare } from '../utils/androidSupport';
+import {
+  detectPlatformEnv,
+  printHtmlNatively,
+  saveTextFileForUser,
+  triggerNativeShare,
+} from '../utils/androidSupport';
 import { toPersianDigits } from '../utils/mathHelpers';
-import { BidiText } from './MathPrimitives';
+import { BidiText, splitBidiSegments } from './MathPrimitives';
 
 export interface PrintableQuestionItem {
   prompt: string;
@@ -20,6 +25,26 @@ export interface PrintableQuestionItem {
   correctAnswer?: string;
   explain?: string;
   solutionSteps?: string[];
+  skill?: string;
+  difficulty?: 'easy' | 'medium' | 'hard';
+  points?: number;
+}
+
+const DIFFICULTY_FA: Record<'easy' | 'medium' | 'hard', string> = {
+  easy: 'آسان',
+  medium: 'متوسط',
+  hard: 'چالشی',
+};
+
+function computeRubricPoints(questions: PrintableQuestionItem[]): number[] {
+  if (questions.length === 0) return [];
+  const allSpecified = questions.every((q) => typeof q.points === 'number' && q.points > 0);
+  if (allSpecified) return questions.map((q) => q.points as number);
+  // Distribute 20 points cleanly in 0.25-point increments (standard Iranian school exam rubric)
+  const totalQuarters = 80; // 20.00 * 4
+  const base = Math.floor(totalQuarters / questions.length);
+  const rem = totalQuarters - base * questions.length;
+  return questions.map((_q, i) => (base + (i < rem ? 1 : 0)) / 4);
 }
 
 function escapeHtml(text: string): string {
@@ -31,15 +56,21 @@ function escapeHtml(text: string): string {
 }
 
 function formatMathHtml(text: string): string {
-  const escaped = escapeHtml(text);
-  // Convert numeric/algebraic fractions like -4/5, 1/3, a/b, (-5/6) into stacked .frac markup, avoiding dates/URLs
-  return escaped.replace(
-    /(?<![A-Za-z0-9./:])(-?[0-9۰-۹]+(?:\.[0-9۰-۹]+)?|[a-zA-Z])\s*\/\s*(\([^()/<>]{1,24}\)|-?[0-9۰-۹]+(?:\.[0-9۰-۹]+)?|[a-zA-Z])(?![0-9۰-۹/])/g,
-    (_all, n: string, d: string) => {
+  const fracRe =
+    /(?<![A-Za-z0-9./:])(-?[0-9۰-۹]+(?:\.[0-9۰-۹]+)?|[a-zA-Z])\s*\/\s*(\([^()/<>]{1,24}\)|-?[0-9۰-۹]+(?:\.[0-9۰-۹]+)?|[a-zA-Z])(?![0-9۰-۹/])/g;
+  const formatChunk = (chunk: string) =>
+    escapeHtml(chunk).replace(fracRe, (_all, n: string, d: string) => {
       const cleanD = d.startsWith('(') && d.endsWith(')') ? d.slice(1, -1).trim() : d;
       return `<span class="frac"><span class="num">${n}</span><span class="den">${cleanD}</span></span>`;
-    }
-  );
+    });
+
+  return splitBidiSegments(text)
+    .map((seg) =>
+      seg.ltr
+        ? `<bdi dir="ltr" class="bidi-ltr">${formatChunk(seg.text)}</bdi>`
+        : formatChunk(seg.text)
+    )
+    .join('');
 }
 
 function buildStandalonePrintableHtml(params: {
@@ -49,11 +80,23 @@ function buildStandalonePrintableHtml(params: {
   studentName?: string;
   gradeLabel?: string;
   includeAnswers: boolean;
+  includeRubric: boolean;
+  durationMinutes?: number;
   questions: PrintableQuestionItem[];
 }): string {
-  const { title, courseTitle, chapterTitle, studentName, gradeLabel, includeAnswers, questions } =
-    params;
+  const {
+    title,
+    courseTitle,
+    chapterTitle,
+    studentName,
+    gradeLabel,
+    includeAnswers,
+    includeRubric,
+    durationMinutes,
+    questions,
+  } = params;
   const persianOptLabels = ['الف', 'ب', 'ج', 'د', 'هـ', 'و'];
+  const rubricPoints = includeRubric ? computeRubricPoints(questions) : [];
 
   const questionsHtml = questions
     .map((q, idx) => {
@@ -69,8 +112,17 @@ function buildStandalonePrintableHtml(params: {
               .join('')}</div>`
           : `<div class="blank-line">پاسخ: ....................................................................................</div>`;
 
+      const metaParts: string[] = [];
+      if (q.skill) metaParts.push(escapeHtml(q.skill));
+      if (q.difficulty) metaParts.push(DIFFICULTY_FA[q.difficulty]);
+      const metaTagHtml =
+        metaParts.length > 0 ? `<span class="q-meta">${metaParts.join(' · ')}</span>` : '';
+      const ptsHtml = includeRubric
+        ? `<span class="q-pts">(${toPersianDigits(rubricPoints[idx])} نمره)</span>`
+        : '';
+
       return `<div class="q-item">
-        <div class="q-title">${toPersianDigits(idx + 1)}) ${formatMathHtml(q.prompt)}</div>
+        <div class="q-title"><span class="q-num">${toPersianDigits(idx + 1)})</span> ${formatMathHtml(q.prompt)} ${metaTagHtml} ${ptsHtml}</div>
         ${optsHtml}
       </div>`;
     })
@@ -99,6 +151,14 @@ function buildStandalonePrintableHtml(params: {
       </div>`
     : '';
 
+  const makeCloseTag = (name: string) =>
+    [60, 47].map((n) => String.fromCharCode(n)).join('') +
+    name +
+    String.fromCharCode(62);
+  const closeHeadTag = makeCloseTag('head');
+  const closeBodyTag = makeCloseTag('body');
+  const closeHtmlTag = makeCloseTag('html');
+
   return `<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -115,6 +175,17 @@ function buildStandalonePrintableHtml(params: {
     margin: 0;
     padding: 20px;
     line-height: 1.85;
+  }
+  bdi, .bidi-ltr {
+    unicode-bidi: isolate;
+  }
+  .bidi-ltr {
+    direction: ltr;
+  }
+  .q-num {
+    display: inline-block;
+    unicode-bidi: isolate;
+    margin-left: 4px;
   }
   .frac {
     display: inline-flex;
@@ -194,6 +265,26 @@ function buildStandalonePrintableHtml(params: {
     font-size: 14px;
     margin-bottom: 8px;
   }
+  .q-meta {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #475569;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 0 6px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .q-pts {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-right: 6px;
+    white-space: nowrap;
+  }
   .opts {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -237,27 +328,28 @@ function buildStandalonePrintableHtml(params: {
     .sheet { border: none; padding: 0; max-width: 100%; }
   }
 </style>
-</head>
+${closeHeadTag}
 <body>
   <div class="toolbar">
     <button class="print-btn" onclick="window.print()">چاپ برگه / ذخیره PDF</button>
   </div>
   <div class="sheet">
     <div class="header-box">
-      <h1>${escapeHtml(title)}</h1>
-      <div style="font-size:13px;color:#475569;">${escapeHtml(courseTitle)} — ${escapeHtml(chapterTitle)}</div>
+      <h1>${formatMathHtml(title)}</h1>
+      <div style="font-size:13px;color:#475569;">${formatMathHtml(courseTitle)} — ${formatMathHtml(chapterTitle)}</div>
       <div class="meta-row">
         <span>نام و نام خانوادگی: ${escapeHtml(studentName || '............................')}</span>
         <span>پایه / سطح: ${escapeHtml(gradeLabel || '....................')}</span>
         <span>تعداد سؤالات: ${toPersianDigits(questions.length)}</span>
-        <span>نمره: ............</span>
+        ${durationMinutes ? `<span>زمان پاسخ‌گویی: ${toPersianDigits(durationMinutes)} دقیقه</span>` : ''}
+        <span>نمره: ${includeRubric ? '........ از ۲۰' : '............'}</span>
       </div>
     </div>
     ${questionsHtml}
     ${answersHtml}
   </div>
-</body>
-</html>`;
+${closeBodyTag}
+${closeHtmlTag}`;
 }
 
 export function PrintableWorksheetModal({
@@ -268,6 +360,7 @@ export function PrintableWorksheetModal({
   chapterTitle,
   studentName,
   gradeLabel,
+  durationMinutes,
   questions,
 }: {
   open: boolean;
@@ -277,22 +370,54 @@ export function PrintableWorksheetModal({
   chapterTitle: string;
   studentName?: string;
   gradeLabel?: string;
+  durationMinutes?: number;
   questions: PrintableQuestionItem[];
 }) {
   const [includeAnswers, setIncludeAnswers] = useState(false);
   const [showStudentInfo, setShowStudentInfo] = useState(true);
+  const [includeRubric, setIncludeRubric] = useState(true);
   const [feedbackMsg, setFeedbackMsg] = useState<string | null>(null);
   const env = detectPlatformEnv();
   const persianOptLabels = ['الف', 'ب', 'ج', 'د', 'هـ', 'و'];
+  const rubricPoints = computeRubricPoints(questions);
 
   if (!open) return null;
+
+  const buildCurrentHtml = () =>
+    buildStandalonePrintableHtml({
+      title,
+      courseTitle,
+      chapterTitle,
+      studentName: showStudentInfo ? studentName : undefined,
+      gradeLabel: showStudentInfo ? gradeLabel : undefined,
+      includeAnswers,
+      includeRubric,
+      durationMinutes,
+      questions,
+    });
 
   const handlePrintNow = () => {
     setFeedbackMsg(null);
     if (env.isNativeApk) {
-      setFeedbackMsg(
-        'در اپلیکیشن موبایل اگر پنجره چاپ باز نشد، از دکمه «دانلود برگه قابل چاپ (HTML)» یا «اشتراک‌گذاری» استفاده کرده و در مرورگر یا چاپگر موبایل چاپ کنید.'
+      const html = buildCurrentHtml();
+      const printedNatively = printHtmlNatively(html, title || 'Amoozeshyar-Exam');
+      if (printedNatively) {
+        setFeedbackMsg('پنجره چاپ و ذخیره PDF سیستم اندروید باز شد.');
+        return;
+      }
+      const saved = saveTextFileForUser(
+        'amoozeshyar-questions.html',
+        html,
+        'text/html;charset=utf-8'
       );
+      setFeedbackMsg(
+        saved.ok
+          ? saved.savedLocation
+            ? `فایل قابل چاپ در مسیر «${saved.savedLocation}» ذخیره شد؛ آن را با مرورگر گوشی باز و چاپ کنید.`
+            : 'فایل قابل چاپ ذخیره شد؛ آن را با مرورگر گوشی باز و چاپ کنید.'
+          : 'برای چاپ در این نسخه اپلیکیشن، از دکمه «دانلود برگه چاپی (HTML)» یا «اشتراک‌گذاری» استفاده کنید.'
+      );
+      return;
     }
     try {
       window.print();
@@ -304,26 +429,20 @@ export function PrintableWorksheetModal({
   };
 
   const handleDownloadPrintableHtml = () => {
-    const html = buildStandalonePrintableHtml({
-      title,
-      courseTitle,
-      chapterTitle,
-      studentName: showStudentInfo ? studentName : undefined,
-      gradeLabel: showStudentInfo ? gradeLabel : undefined,
-      includeAnswers,
-      questions,
-    });
-    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'amoozeshyar-questions.html';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
+    const html = buildCurrentHtml();
+    const res = saveTextFileForUser(
+      'amoozeshyar-questions.html',
+      html,
+      'text/html;charset=utf-8'
+    );
+    if (!res.ok) {
+      setFeedbackMsg('ذخیره فایل برگه چاپی با خطا مواجه شد.');
+      return;
+    }
     setFeedbackMsg(
-      'فایل آماده چاپ (amoozeshyar-questions.html) دانلود شد؛ با باز کردن آن در مرورگر گوشی یا کامپیوتر می‌توانید مستقیماً چاپ یا خروجی PDF بگیرید.'
+      res.usedNative && res.savedLocation
+        ? `فایل آماده چاپ در مسیر «${res.savedLocation}» ذخیره شد؛ با باز کردن آن در مرورگر گوشی می‌توانید چاپ یا خروجی PDF بگیرید.`
+        : 'فایل آماده چاپ (amoozeshyar-questions.html) دانلود شد؛ با باز کردن آن در مرورگر گوشی یا کامپیوتر می‌توانید مستقیماً چاپ یا خروجی PDF بگیرید.'
     );
   };
 
@@ -363,13 +482,15 @@ export function PrintableWorksheetModal({
       {/* Header Box */}
       <div className="border-2 border-slate-800 rounded-xl p-4 space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h4 className="font-bold text-base sm:text-lg text-slate-900">{title}</h4>
+          <h4 className="font-bold text-base sm:text-lg text-slate-900">
+            <BidiText text={title} />
+          </h4>
           <span className="text-xs font-bold text-slate-600 tabular-nums">
             تعداد سؤالات: {toPersianDigits(questions.length)}
           </span>
         </div>
         <div className="text-xs sm:text-sm font-semibold text-slate-700">
-          {courseTitle} · {chapterTitle}
+          <BidiText text={courseTitle} /> · <BidiText text={chapterTitle} />
         </div>
         <div className="pt-2 border-t border-dashed border-slate-300 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-slate-700 tabular-nums">
           <div>
@@ -384,7 +505,14 @@ export function PrintableWorksheetModal({
               {showStudentInfo && gradeLabel ? gradeLabel : '.................'}
             </strong>
           </div>
-          <div>نمره: .................</div>
+          <div>
+            نمره: <strong>{includeRubric ? '........ از ۲۰' : '.................'}</strong>
+            {durationMinutes ? (
+              <span className="mr-2 text-slate-600">
+                · زمان: {toPersianDigits(durationMinutes)} دقیقه
+              </span>
+            ) : null}
+          </div>
         </div>
       </div>
 
@@ -395,8 +523,23 @@ export function PrintableWorksheetModal({
             key={idx}
             className="pb-3 border-b border-slate-200 last:border-b-0 break-inside-avoid space-y-2"
           >
-            <div className="font-bold text-xs sm:text-sm text-slate-900 leading-relaxed">
-              {toPersianDigits(idx + 1)}) <BidiText text={q.prompt} />
+            <div className="font-bold text-xs sm:text-sm text-slate-900 leading-relaxed flex flex-wrap items-baseline justify-between gap-2">
+              <div className="min-w-0 flex-1">
+                <span className="inline-block ml-1 tabular-nums [unicode-bidi:isolate]">
+                  {toPersianDigits(idx + 1)})
+                </span>
+                <BidiText text={q.prompt} />
+                {(q.skill || q.difficulty) && (
+                  <span className="inline-block mr-1.5 text-[10px] font-semibold text-slate-600 bg-slate-100 border border-slate-200 rounded px-1.5 py-0.5 align-middle">
+                    {[q.skill, q.difficulty ? DIFFICULTY_FA[q.difficulty] : ''].filter(Boolean).join(' · ')}
+                  </span>
+                )}
+              </div>
+              {includeRubric && (
+                <span className="text-[11px] font-bold text-blue-900 tabular-nums shrink-0">
+                  ({toPersianDigits(rubricPoints[idx])} نمره)
+                </span>
+              )}
             </div>
             {q.options && q.options.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pr-4 text-xs sm:text-sm text-slate-800">
@@ -514,6 +657,18 @@ export function PrintableWorksheetModal({
               >
                 <FileText className="w-4 h-4" />
                 <span>{showStudentInfo ? 'درج نام در سربرگ' : 'سربرگ خام'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setIncludeRubric((v) => !v)}
+                className={`min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border transition-colors ${
+                  includeRubric
+                    ? 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-300 text-indigo-800 dark:text-indigo-200'
+                    : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300'
+                }`}
+              >
+                <span>{includeRubric ? 'بارم‌بندی ۲۰ نمره فعال' : 'بدون بارم‌بندی'}</span>
               </button>
             </div>
 

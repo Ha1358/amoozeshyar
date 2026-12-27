@@ -124,6 +124,8 @@ export interface CustomExerciseItem {
   hint?: string;
   explain: string;
   solutionSteps?: string[];
+  skill?: string;
+  difficulty?: 'easy' | 'medium' | 'hard';
   variants?: CustomExerciseVariant[];
 }
 
@@ -207,6 +209,9 @@ export interface CustomQuizItem {
   explain: string;
   solutionSteps?: string[];
   lessonRef?: string;
+  skill?: string;
+  difficulty?: 'easy' | 'medium' | 'hard';
+  weight?: number;
 }
 
 export interface CustomChapterItem {
@@ -250,6 +255,8 @@ export interface SavedQuizAnswerItem {
   solutionSteps?: string[];
   chapterId?: number;
   chapterShort?: string;
+  skill?: string;
+  difficulty?: 'easy' | 'medium' | 'hard';
 }
 
 export interface SavedQuizSheet {

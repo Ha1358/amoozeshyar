@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "english_grade8_prospect2",
   "title": "زبان انگلیسی پایه هشتم (Prospect 2)",
-  "subtitle": "کد کتاب دانش‌آموز ۸۱۰ و کتاب کار ۸۱۱ (چاپ ۱۴۰۵-۱۴۰۶) · ۷ درس اصلی + ۳ مرور کامل با الگوهای مکالمه، املا و تلفظ، واژگان مصور، تمرین‌های هم‌سطح کتاب کار و آزمون پایان فصل",
+  "subtitle": "کد کتاب دانش‌آموز ۸۱۰ و کتاب کار ۸۱۱ (چاپ ۱۴۰۵-۱۴۰۶) · ۷ درس اصلی + ۳ مرور کامل · ۱۱۴ سؤال آزمون استاندارد نوبت اول و دوم (مکالمه، واژگان، املا، گرامر، تلفظ و درک مطلب) با راه‌حل گام‌به‌گام",
   "category": "english",
   "educationLevels": [
     "middle"
@@ -14,7 +14,7 @@
   "enableCalculator": false,
   "enableAudio": false,
   "dir": "rtl",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "updatedAt": "2026-12-27",
   "formulas": [
     {
@@ -397,82 +397,257 @@
                 "برج پیزا (Leaning Tower of Pisa) در ایتالیا، برج ایفل در فرانسه، دیوار بزرگ در چین و فرش در ایران قرار دارند."
               ],
               "explain": "برج پیزا نماد معروف کشور ایتالیا است."
+            },
+            {
+              "id": "en8_l1_wb_pro1",
+              "type": "mcq",
+              "skill": "مرتب‌سازی جمله",
+              "difficulty": "medium",
+              "prompt": "کدام گزینه ترتیب صحیح جمله زیر است؟\n(from / your / where / teacher / is / ?)",
+              "options": [
+                "Where your teacher is from?",
+                "Where is your teacher from?",
+                "Is where from your teacher?",
+                "Your teacher where is from?"
+              ],
+              "acceptedAnswers": [
+                "Where is your teacher from?"
+              ],
+              "ansIndex": 1,
+              "hint": "در سؤال‌های با Where، فعل to be قبل از فاعل می‌آید و from آخر جمله قرار می‌گیرد.",
+              "solutionSteps": [
+                "ساختار سؤال ملیت: Where + am/is/are + subject + from?",
+                "پس شکل صحیح: Where is your teacher from?"
+              ],
+              "explain": "ترتیب صحیح پرسش با Where و from رعایت شده است."
+            },
+            {
+              "id": "en8_l1_wb_pro2",
+              "type": "fill",
+              "skill": "املا",
+              "difficulty": "easy",
+              "prompt": "املای صحیح نام کشور «اسپانیا» را با تکمیل جای خالی بنویسید: S _ a _ n",
+              "acceptedAnswers": [
+                "Spain",
+                "spain"
+              ],
+              "hint": "نام کشوری که پایتخت آن Madrid است.",
+              "solutionSteps": [
+                "حروف جاافتاده p و i هستند → Spain."
+              ],
+              "explain": "املای صحیح کشور اسپانیا Spain است."
             }
           ]
         }
       ],
       "quiz": [
         {
-          "q": "Where ______ your cousins from?",
+          "q": "[Conversation] A: Welcome to our school! Where are you from?\nB: ______________________",
           "opts": [
-            "is",
-            "am",
-            "are",
-            "be"
+            "I am fine, thank you.",
+            "I am from Shiraz, Iran.",
+            "Yes, I can swim.",
+            "It is on Monday."
           ],
-          "ans": 2,
-          "explain": "فاعل جمع (cousins) فعل are می‌گیرد.",
-          "lessonRef": "en8_l1_sb"
+          "ans": 1,
+          "skill": "مکالمه",
+          "difficulty": "easy",
+          "lessonRef": "en8_l1_sb",
+          "solutionSteps": [
+            "سؤال «Where are you from?» درباره کشور یا شهر مبدأ می‌پرسد.",
+            "پاسخ مناسب: I am from Shiraz, Iran."
+          ],
+          "explain": "برای پاسخ به Where are you from? از نام شهر یا کشور استفاده می‌شود."
         },
         {
-          "q": "He is from Japan. He is ______.",
+          "q": "[Grammar] My new classmates ______ from Brazil, and I ______ from Iran.",
           "opts": [
-            "Japanese",
-            "Japanian",
-            "Japenese",
-            "Asiany"
+            "is / am",
+            "are / am",
+            "am / are",
+            "are / is"
+          ],
+          "ans": 1,
+          "skill": "گرامر",
+          "difficulty": "easy",
+          "lessonRef": "en8_l1_sb",
+          "solutionSteps": [
+            "فاعل classmates جمع است پس are می‌گیرد.",
+            "ضمیر I همیشه با am می‌آید."
+          ],
+          "explain": "جمع + are و I + am."
+        },
+        {
+          "q": "[Vocabulary — Odd One Out] Which word is different from the others?",
+          "opts": [
+            "Iran",
+            "China",
+            "Spanish",
+            "France"
+          ],
+          "ans": 2,
+          "skill": "واژگان",
+          "difficulty": "medium",
+          "lessonRef": "en8_l1_sb",
+          "solutionSteps": [
+            "Iran, China و France نام کشورند.",
+            "Spanish صفت ملیت (اسپانیایی) است و با بقیه فرق دارد."
+          ],
+          "explain": "Spanish ملیت است، نه نام کشور."
+        },
+        {
+          "q": "[Grammar] Is Mina Chinese? — No, ______ . She is from Japan.",
+          "opts": [
+            "she isn't",
+            "he isn't",
+            "she doesn't",
+            "I'm not"
           ],
           "ans": 0,
-          "explain": "صفت ملیت کشور Japan برابر Japanese است.",
-          "lessonRef": "en8_l1_sb"
+          "skill": "گرامر",
+          "difficulty": "easy",
+          "lessonRef": "en8_l1_sb",
+          "solutionSteps": [
+            "سؤال با Is Mina شروع شده، پس پاسخ کوتاه منفی باید با she isn’t باشد."
+          ],
+          "explain": "پاسخ کوتاه منفی با فعل is برای فاعل مؤنث: No, she isn’t."
         },
         {
-          "q": "Which word has the \"ch\" sound?",
+          "q": "[Spelling] Choose the correctly spelled nationality word for \"Britain\":",
           "opts": [
-            "shoes",
-            "fish",
-            "chair",
-            "Spanish"
+            "Britesh",
+            "British",
+            "Bretish",
+            "Brithish"
+          ],
+          "ans": 1,
+          "skill": "املا",
+          "difficulty": "easy",
+          "lessonRef": "en8_l1_wb",
+          "solutionSteps": [
+            "املای صحیح ملیت بریتانیا: B-r-i-t-i-s-h (British)."
+          ],
+          "explain": "British تنها گزینه با املای صحیح است."
+        },
+        {
+          "q": "[Grammar — Country vs. Nationality] Choose the correct sentence:",
+          "opts": [
+            "Ali is from Iranian.",
+            "Maria is Spain.",
+            "Kenji is from Japan. He is Japanese.",
+            "We are from French."
           ],
           "ans": 2,
-          "explain": "chair با دونویسه ch و صدای /tʃ/ شروع می‌شود.",
-          "lessonRef": "en8_l1_sb"
+          "skill": "گرامر",
+          "difficulty": "medium",
+          "lessonRef": "en8_l1_sb",
+          "solutionSteps": [
+            "بعد از from نام کشور می‌آید (from Japan).",
+            "بدون from صفت ملیت می‌آید (is Japanese)."
+          ],
+          "explain": "با from نام کشور و بدون from ملیت به کار می‌رود."
         },
         {
-          "q": "Shanghai is a big city in ______.",
+          "q": "[Pronunciation] In the sentence \"What is your nationality?\", the word \"nationality\" ends in the sound:",
           "opts": [
-            "Brazil",
-            "China",
+            "/ti/",
+            "/ʃ/",
+            "/g/",
+            "/z/"
+          ],
+          "ans": 0,
+          "skill": "تلفظ",
+          "difficulty": "medium",
+          "lessonRef": "en8_l1_sb",
+          "solutionSteps": [
+            "پسوند -ty در پایان کلمه nationality با صدای /ti/ تلفظ می‌شود."
+          ],
+          "explain": "پایان nationality با صدای /ti/ خوانده می‌شود."
+        },
+        {
+          "q": "[Conversation] A: Who is that boy next to the door?\nB: ______________________",
+          "opts": [
+            "He is my new classmate, Pedro.",
+            "He is from Spanish.",
+            "Thank you very much.",
+            "It is half past two."
+          ],
+          "ans": 0,
+          "skill": "مکالمه",
+          "difficulty": "easy",
+          "lessonRef": "en8_l1_sb",
+          "solutionSteps": [
+            "پرسش با Who درباره هویت شخص می‌پرسد."
+          ],
+          "explain": "پاسخ معرفی شخص با He is ... صحیح است."
+        },
+        {
+          "q": "[Grammar — Unscramble] Put the words in the right order:\n(nationality / is / what / his / ?)",
+          "opts": [
+            "What is his nationality?",
+            "What his nationality is?",
+            "Is what his nationality?",
+            "His nationality is what?"
+          ],
+          "ans": 0,
+          "skill": "مرتب‌سازی",
+          "difficulty": "medium",
+          "lessonRef": "en8_l1_wb",
+          "solutionSteps": [
+            "ترتیب سؤال ملیت: What + is + صفت ملکی + nationality?"
+          ],
+          "explain": "What is his nationality? ساختار درست پرسشی است."
+        },
+        {
+          "q": "[Reading] Read: \"Hello! I am Hana. I live in Tabriz, Iran. My penfriend Emma is from England. She is British.\"\nQuestion: Where is Emma from?",
+          "opts": [
+            "Iran",
+            "Tabriz",
+            "England",
+            "France"
+          ],
+          "ans": 2,
+          "skill": "درک مطلب",
+          "difficulty": "easy",
+          "lessonRef": "en8_l1_wb",
+          "solutionSteps": [
+            "در متن آمده است: \"My penfriend Emma is from England.\""
+          ],
+          "explain": "بر اساس متن، اما اهل انگلستان (England) است."
+        },
+        {
+          "q": "[Vocabulary] Match the capital city to the country: \"Paris\" is the capital of ______.",
+          "opts": [
+            "Spain",
             "France",
-            "Iraq"
+            "China",
+            "Brazil"
           ],
           "ans": 1,
-          "explain": "شانگهای در کشور چین قرار دارد.",
-          "lessonRef": "en8_l1_wb"
+          "skill": "واژگان",
+          "difficulty": "easy",
+          "lessonRef": "en8_l1_wb",
+          "solutionSteps": [
+            "پاریس پایتخت کشور فرانسه (France) است."
+          ],
+          "explain": "Paris → France."
         },
         {
-          "q": "Louis Pasteur was a ______ scientist.",
+          "q": "[Spelling] Complete the word for \"country\" in the blank: c _ u _ t _ y",
           "opts": [
-            "German",
-            "French",
-            "Iranian",
-            "Spanish"
+            "o, n, r",
+            "a, n, r",
+            "o, m, r",
+            "u, n, l"
           ],
-          "ans": 1,
-          "explain": "لویی پاستور دانشمند فرانسوی (French) بود.",
-          "lessonRef": "en8_l1_wb"
-        },
-        {
-          "q": "Are you from England? — No, ______.",
-          "opts": [
-            "I aren’t",
-            "I’m not",
-            "he isn’t",
-            "we isn’t"
+          "ans": 0,
+          "skill": "املا",
+          "difficulty": "medium",
+          "lessonRef": "en8_l1_wb",
+          "solutionSteps": [
+            "املای صحیح: c-o-u-n-t-r-y → حروف جاافتاده o, n, r هستند."
           ],
-          "ans": 1,
-          "explain": "پاسخ کوتاه منفی برای you مفرد، No, I’m not است.",
-          "lessonRef": "en8_l1_sb"
+          "explain": "کلمه کامل برابر country است."
         }
       ]
     },
@@ -748,82 +923,240 @@
                 "every یعنی هر، و morning یعنی صبح."
               ],
               "explain": "every morning به معنای هر روز صبح است."
+            },
+            {
+              "id": "en8_l2_wb_pro1",
+              "type": "mcq",
+              "skill": "مرتب‌سازی جمله",
+              "difficulty": "medium",
+              "prompt": "کدام جمله ترتیب کلمات صحیح دارد؟\n(usually / football / on / plays / Fridays / Amir)",
+              "options": [
+                "Amir plays usually football on Fridays.",
+                "Amir usually plays football on Fridays.",
+                "Usually Amir plays on Fridays football.",
+                "On Fridays plays Amir usually football."
+              ],
+              "acceptedAnswers": [
+                "Amir usually plays football on Fridays."
+              ],
+              "ansIndex": 1,
+              "hint": "قید تکرار usually قبل از فعل اصلی (plays) می‌آید و عبارت زمانی آخر جمله.",
+              "solutionSteps": [
+                "فاعل (Amir) + قید تکرار (usually) + فعل (plays) + مفعول (football) + زمان (on Fridays)."
+              ],
+              "explain": "Amir usually plays football on Fridays."
             }
           ]
         }
       ],
       "quiz": [
         {
-          "q": "______ do you study English? — On Mondays.",
+          "q": "[Grammar] My sister ______ her homework in the evening, and we ______ dinner at 8.",
+          "opts": [
+            "do / eat",
+            "does / eat",
+            "does / eats",
+            "doing / eating"
+          ],
+          "ans": 1,
+          "skill": "گرامر",
+          "difficulty": "easy",
+          "lessonRef": "en8_l2_sb",
+          "solutionSteps": [
+            "برای فاعل سوم شخص مفرد (My sister) فعل -es می‌گیرد: does.",
+            "برای فاعل we شکل ساده فعل می‌آید: eat."
+          ],
+          "explain": "My sister does ... / we eat ..."
+        },
+        {
+          "q": "[Grammar] We have math class ______ Tuesdays and Thursdays ______ 9:30.",
+          "opts": [
+            "in / on",
+            "on / at",
+            "at / in",
+            "on / in"
+          ],
+          "ans": 1,
+          "skill": "گرامر",
+          "difficulty": "medium",
+          "lessonRef": "en8_l2_sb",
+          "solutionSteps": [
+            "قبل از روزهای هفته حرف اضافه on می‌آید (on Tuesdays).",
+            "قبل از ساعت دقیق حرف اضافه at می‌آید (at 9:30)."
+          ],
+          "explain": "on + روز هفته؛ at + ساعت دقیق."
+        },
+        {
+          "q": "[Conversation] A: What do you do on Fridays?\nB: ______________________",
+          "opts": [
+            "I usually visit my grandparents.",
+            "Yes, I do.",
+            "I am from Brazil.",
+            "I have a toothache."
+          ],
+          "ans": 0,
+          "skill": "مکالمه",
+          "difficulty": "easy",
+          "lessonRef": "en8_l2_sb",
+          "solutionSteps": [
+            "پرسش با What درباره فعالیت روزمره می‌پرسد، پس پاسخ با Yes/No مناسب نیست."
+          ],
+          "explain": "بیان برنامه روز جمعه پاسخ درست است."
+        },
+        {
+          "q": "[Vocabulary — Odd One Out] Which word does NOT belong to the group?",
+          "opts": [
+            "Saturday",
+            "Wednesday",
+            "Evening",
+            "Monday"
+          ],
+          "ans": 2,
+          "skill": "واژگان",
+          "difficulty": "easy",
+          "lessonRef": "en8_l2_sb",
+          "solutionSteps": [
+            "Saturday, Wednesday و Monday روزهای هفته‌اند، اما Evening یکی از بخش‌های شبانه‌روز است."
+          ],
+          "explain": "Evening نام روز هفته نیست."
+        },
+        {
+          "q": "[Grammar] ______ does Reza go to the gym? — Twice a week.",
           "opts": [
             "Where",
             "What",
-            "When",
+            "How often",
             "Who"
           ],
           "ans": 2,
-          "explain": "برای پرسیدن زمان از When استفاده می‌شود.",
-          "lessonRef": "en8_l2_sb"
+          "skill": "گرامر",
+          "difficulty": "medium",
+          "lessonRef": "en8_l2_sb",
+          "solutionSteps": [
+            "عبارت Twice a week (هفته‌ای دو بار) تعداد دفعات تکرار را بیان می‌کند و با How often پرسیده می‌شود."
+          ],
+          "explain": "برای پرسش درباره تکرار از How often استفاده می‌کنیم."
         },
         {
-          "q": "In Iran, Thursday and Friday are ______.",
+          "q": "[Spelling] Choose the correct spelling for the fourth day of the English week:",
           "opts": [
-            "weekdays",
-            "the weekend",
-            "mornings",
-            "midnight"
+            "Wensday",
+            "Wednesday",
+            "Wednsday",
+            "Wednesdey"
           ],
           "ans": 1,
-          "explain": "در تقویم ایران پنج‌شنبه و جمعه آخر هفته هستند.",
-          "lessonRef": "en8_l2_sb"
-        },
-        {
-          "q": "7:30 in the morning is 7:30 ______.",
-          "opts": [
-            "p.m.",
-            "a.m.",
-            "noon",
-            "night"
+          "skill": "املا",
+          "difficulty": "medium",
+          "lessonRef": "en8_l2_wb",
+          "solutionSteps": [
+            "در کلمه Wednesday حرف d میانی بی‌صداست ولی نوشته می‌شود."
           ],
-          "ans": 1,
-          "explain": "ساعات صبح با a.m. مشخص می‌شوند.",
-          "lessonRef": "en8_l2_sb"
+          "explain": "املای صحیح چهارشنبه Wednesday است."
         },
         {
-          "q": "Which word starts with the \"st\" blend without an /e/ sound?",
+          "q": "[Grammar] ______ your parents work on the weekend? — No, they ______.",
           "opts": [
-            "stay",
-            "chair",
-            "shoe",
-            "day"
+            "Do / don't",
+            "Does / doesn't",
+            "Are / aren't",
+            "Do / doesn't"
           ],
           "ans": 0,
-          "explain": "در study و stay صدای /e/ در ابتدا تلفظ نمی‌شود.",
-          "lessonRef": "en8_l2_sb"
+          "skill": "گرامر",
+          "difficulty": "easy",
+          "lessonRef": "en8_l2_sb",
+          "solutionSteps": [
+            "فاعل your parents جمع است و با فعل اصلی work نیاز به Do دارد.",
+            "پاسخ کوتاه منفی: No, they don’t."
+          ],
+          "explain": "برای فاعل جمع در حال ساده از Do / don’t استفاده می‌شود."
         },
         {
-          "q": "I go to the library ______ Tuesdays.",
+          "q": "[Pronunciation] Which word ends with the /z/ sound when adding -s?",
           "opts": [
-            "in",
-            "on",
-            "at",
-            "of"
+            "books",
+            "plays",
+            "cooks",
+            "stops"
           ],
           "ans": 1,
-          "explain": "قبل از نام روز هفته حرف اضافه on می‌آید.",
-          "lessonRef": "en8_l2_sb"
+          "skill": "تلفظ",
+          "difficulty": "hard",
+          "lessonRef": "en8_l2_sb",
+          "solutionSteps": [
+            "بعد از صداهای بی‌واک /k, p/ پایان -s با صدای /s/ خوانده می‌شود.",
+            "بعد از واکه در play، پایان -s با صدای /z/ خوانده می‌شود."
+          ],
+          "explain": "plays با صدای /z/ تلفظ می‌شود."
         },
         {
-          "q": "What does \"evening class\" mean?",
+          "q": "[Reading] Read: \"Sara gets up at 6:30 every day. She goes to school in the morning. In the afternoon, she reads books and helps her mother.\"\nQuestion: When does Sara read books?",
           "opts": [
-            "شیفت شب",
-            "کلاس عصر/غروب",
-            "روزنامه بعدازظهر",
-            "نماز صبح"
+            "At night",
+            "In the morning",
+            "In the afternoon",
+            "On Sundays only"
+          ],
+          "ans": 2,
+          "skill": "درک مطلب",
+          "difficulty": "easy",
+          "lessonRef": "en8_l2_wb",
+          "solutionSteps": [
+            "متن صراحتاً می‌گوید: \"In the afternoon, she reads books...\""
+          ],
+          "explain": "سارا بعدازظهرها کتاب می‌خواند."
+        },
+        {
+          "q": "[Vocabulary] Choose the correct verb collocation: \"I always ______ my teeth before bed.\"",
+          "opts": [
+            "wash",
+            "brush",
+            "play",
+            "watch"
           ],
           "ans": 1,
-          "explain": "evening یعنی غروب/عصر و class یعنی کلاس.",
-          "lessonRef": "en8_l2_wb"
+          "skill": "واژگان",
+          "difficulty": "easy",
+          "lessonRef": "en8_l2_wb",
+          "solutionSteps": [
+            "هم‌نشین صحیح با teeth فعل brush (مسواک زدن) است."
+          ],
+          "explain": "brush my teeth ترکیب درست است."
+        },
+        {
+          "q": "[Grammar — Unscramble] Choose the right order: (studies / usually / library / the / in / he)",
+          "opts": [
+            "He usually studies in the library.",
+            "He studies in usually the library.",
+            "Usually studies he in the library.",
+            "In the library usually he studies."
+          ],
+          "ans": 0,
+          "skill": "مرتب‌سازی",
+          "difficulty": "medium",
+          "lessonRef": "en8_l2_wb",
+          "solutionSteps": [
+            "ترتیب: فاعل (He) + قید تکرار (usually) + فعل (studies) + مکان (in the library)."
+          ],
+          "explain": "جمله اول از نظر ساختار دستوری صحیح است."
+        },
+        {
+          "q": "[Conversation] A: What time does your English class start?\nB: ______________________",
+          "opts": [
+            "It starts at 10 o’clock.",
+            "On the chair.",
+            "I am twelve.",
+            "Yes, it is."
+          ],
+          "ans": 0,
+          "skill": "مکالمه",
+          "difficulty": "easy",
+          "lessonRef": "en8_l2_sb",
+          "solutionSteps": [
+            "سؤال What time درباره ساعت دقیق می‌پرسد."
+          ],
+          "explain": "It starts at 10 o’clock پاسخ دقیق سؤال ساعت است."
         }
       ]
     },
@@ -869,58 +1202,240 @@
                 "گزینه دوم هم نام کشور بعد از from و هم فعل is برای فاعل she را درست آورده است."
               ],
               "explain": "She is from France کاملاً صحیح است."
+            },
+            {
+              "id": "en8_rev1_pro1",
+              "type": "mcq",
+              "skill": "مکالمه",
+              "difficulty": "easy",
+              "prompt": "A: Are your friends from Turkey?  B: No, ______ from Iran.",
+              "options": [
+                "he's",
+                "they're",
+                "we're",
+                "it's"
+              ],
+              "acceptedAnswers": [
+                "they're"
+              ],
+              "ansIndex": 1,
+              "hint": "مرجع ضمیر friends جمع است.",
+              "solutionSteps": [
+                "your friends جمع و غایب است، پس ضمیر they و فعل are → they’re."
+              ],
+              "explain": "برای جمع از they’re استفاده می‌کنیم."
+            },
+            {
+              "id": "en8_rev1_pro2",
+              "type": "mcq",
+              "skill": "گرامر",
+              "difficulty": "medium",
+              "prompt": "We never go to school ______ Fridays, and we wake up late ______ the morning.",
+              "options": [
+                "in / on",
+                "on / in",
+                "at / on",
+                "on / at"
+              ],
+              "acceptedAnswers": [
+                "on / in"
+              ],
+              "ansIndex": 1,
+              "hint": "روز هفته با on و بخش شبانه‌روز (the morning) با in می‌آید.",
+              "solutionSteps": [
+                "on Fridays + in the morning ترکیب صحیح است."
+              ],
+              "explain": "on برای روز و in برای morning."
+            },
+            {
+              "id": "en8_rev1_pro3",
+              "type": "fill",
+              "skill": "املا",
+              "difficulty": "medium",
+              "prompt": "نام ملیت مربوط به کشور چین را بنویسید: Ch _ n _ s _",
+              "acceptedAnswers": [
+                "Chinese",
+                "chinese"
+              ],
+              "hint": "کشور China است.",
+              "solutionSteps": [
+                "املای صحیح: C-h-i-n-e-s-e."
+              ],
+              "explain": "ملیت China برابر Chinese است."
             }
           ]
         }
       ],
       "quiz": [
         {
-          "q": "Are you from Brazil? — Yes, I’m ______.",
+          "q": "[Conversation] A: Hi, is that your new classmate?\nB: Yes, he’s from Italy. He’s ______.",
           "opts": [
-            "Brazil",
-            "Brazilian",
-            "Spain",
-            "Britain"
+            "Italy",
+            "Italian",
+            "French",
+            "Spanish"
           ],
           "ans": 1,
-          "explain": "ملیت برزیل Brazilian است.",
-          "lessonRef": "en8_rev1"
+          "skill": "مکالمه",
+          "difficulty": "easy",
+          "lessonRef": "en8_rev1",
+          "solutionSteps": [
+            "بعد از he’s (بدون from) صفت ملیت لازم است: Italian."
+          ],
+          "explain": "ملیت ایتالیا Italian است."
         },
         {
-          "q": "Which word has the \"ay\" sound /eɪ/?",
+          "q": "[Grammar] My father ______ work in an office; he works in a hospital.",
           "opts": [
-            "week",
-            "day",
-            "chair",
-            "fish"
+            "don't",
+            "doesn't",
+            "isn't",
+            "aren't"
           ],
           "ans": 1,
-          "explain": "day و stay دارای صدای /eɪ/ هستند.",
-          "lessonRef": "en8_rev1"
+          "skill": "گرامر",
+          "difficulty": "easy",
+          "lessonRef": "en8_rev1",
+          "solutionSteps": [
+            "فاعل My father مفرد است و با فعل اصلی work برای منفی کردن به doesn’t نیاز دارد."
+          ],
+          "explain": "منفی حال ساده برای سوم شخص مفرد: doesn’t."
         },
         {
-          "q": "When do you visit relatives? — ______ Fridays.",
+          "q": "[Grammar] ______ is your brother’s birthday? — It is in January.",
           "opts": [
-            "In",
-            "At",
-            "On",
-            "To"
+            "Where",
+            "What",
+            "When",
+            "Who"
           ],
           "ans": 2,
-          "explain": "برای نام روزها حرف اضافه on به کار می‌رود.",
-          "lessonRef": "en8_rev1"
+          "skill": "گرامر",
+          "difficulty": "easy",
+          "lessonRef": "en8_rev1",
+          "solutionSteps": [
+            "پاسخ زمان (ماه ژانویه) است، پس کلمه پرسشی When صحیح است."
+          ],
+          "explain": "برای پرسش درباره زمان از When استفاده می‌کنیم."
         },
         {
-          "q": "Which word contains \"sh\"?",
+          "q": "[Vocabulary — Odd One Out] Choose the odd word:",
           "opts": [
-            "Spanish",
-            "France",
-            "China",
-            "Monday"
+            "Chinese",
+            "Japanese",
+            "Brazil",
+            "Iranian"
+          ],
+          "ans": 2,
+          "skill": "واژگان",
+          "difficulty": "medium",
+          "lessonRef": "en8_rev1",
+          "solutionSteps": [
+            "سه گزینه صفت ملیت‌اند؛ Brazil نام کشور است."
+          ],
+          "explain": "Brazil کشور است نه ملیت."
+        },
+        {
+          "q": "[Grammar] Choose the correct time expression sentence:",
+          "opts": [
+            "I watch TV on the evening.",
+            "She plays tennis at Monday.",
+            "We eat breakfast at 7:00 in the morning.",
+            "They study in Tuesday."
+          ],
+          "ans": 2,
+          "skill": "گرامر",
+          "difficulty": "medium",
+          "lessonRef": "en8_rev1",
+          "solutionSteps": [
+            "at 7:00 (ساعت) و in the morning (بخش شبانه‌روز) هر دو درست به کار رفته‌اند."
+          ],
+          "explain": "ساعت با at و the morning با in می‌آید."
+        },
+        {
+          "q": "[Spelling] Choose the correctly spelled word for \"weekend\":",
+          "opts": [
+            "weekand",
+            "weekend",
+            "weakend",
+            "wekend"
+          ],
+          "ans": 1,
+          "skill": "املا",
+          "difficulty": "easy",
+          "lessonRef": "en8_rev1",
+          "solutionSteps": [
+            "ترکیب week + end برابر weekend است."
+          ],
+          "explain": "weekend املای صحیح آخر هفته است."
+        },
+        {
+          "q": "[Grammar — Unscramble] (usually / do / when / you / study / ?)",
+          "opts": [
+            "When do you usually study?",
+            "When you usually do study?",
+            "Do usually when you study?",
+            "Usually when do study you?"
           ],
           "ans": 0,
-          "explain": "Spanish به sh ختم می‌شود.",
-          "lessonRef": "en8_rev1"
+          "skill": "مرتب‌سازی",
+          "difficulty": "medium",
+          "lessonRef": "en8_rev1",
+          "solutionSteps": [
+            "When + do + you + usually + study?"
+          ],
+          "explain": "ترتیب پرسش زمان با قید تکرار رعایت شده است."
+        },
+        {
+          "q": "[Reading] Read: \"Marco is from Rome, Italy. Every Tuesday afternoon, he goes to the park with his friends. They play football together.\"\nQuestion: What day does Marco go to the park?",
+          "opts": [
+            "Monday",
+            "Tuesday",
+            "Thursday",
+            "Friday"
+          ],
+          "ans": 1,
+          "skill": "درک مطلب",
+          "difficulty": "easy",
+          "lessonRef": "en8_rev1",
+          "solutionSteps": [
+            "در متن نوشته شده: \"Every Tuesday afternoon, he goes to the park...\""
+          ],
+          "explain": "مارکو سه‌شنبه‌ها به پارک می‌رود."
+        },
+        {
+          "q": "[Conversation] A: Where ______ your cousins from?\nB: They’re from France.",
+          "opts": [
+            "is",
+            "am",
+            "are",
+            "do"
+          ],
+          "ans": 2,
+          "skill": "مکالمه",
+          "difficulty": "easy",
+          "lessonRef": "en8_rev1",
+          "solutionSteps": [
+            "cousins جمع است و با from نیاز به are دارد."
+          ],
+          "explain": "Where are your cousins from?"
+        },
+        {
+          "q": "[Vocabulary] Choose the opposite of \"morning\":",
+          "opts": [
+            "evening / night",
+            "Tuesday",
+            "week",
+            "country"
+          ],
+          "ans": 0,
+          "skill": "واژگان",
+          "difficulty": "easy",
+          "lessonRef": "en8_rev1",
+          "solutionSteps": [
+            "مقابل morning (صبح) در بخش‌های شبانه‌روز evening / night است."
+          ],
+          "explain": "صبح در برابر عصر/شب."
         }
       ]
     },
@@ -1165,82 +1680,252 @@
                 "روزنامه‌نگار برای روزنامه می‌نویسد و گزارش تهیه می‌کند."
               ],
               "explain": "write for a newspaper یعنی نوشتن برای روزنامه."
+            },
+            {
+              "id": "en8_l3_wb_pro1",
+              "type": "mcq",
+              "skill": "گرامر",
+              "difficulty": "easy",
+              "prompt": "My little brother ______ ride a bike, but he ______ drive a car.",
+              "options": [
+                "can / can't",
+                "can't / can",
+                "can / cans",
+                "is / can"
+              ],
+              "acceptedAnswers": [
+                "can / can't"
+              ],
+              "ansIndex": 0,
+              "hint": "حرف ربط but نشان‌دهنده تضاد بین توانایی و ناتوانی است.",
+              "solutionSteps": [
+                "کلمه but دو جمله مخالف هم را وصل می‌کند: دوچرخه‌سواری بلد است اما رانندگی نه."
+              ],
+              "explain": "can ... but can’t ساختار طبیعی توانایی است."
+            },
+            {
+              "id": "en8_l3_wb_pro2",
+              "type": "fill",
+              "skill": "مرتب‌سازی جمله",
+              "difficulty": "medium",
+              "prompt": "با کلمات درهم‌ریخته یک جمله پرسشی بسازید: (can / chess / you / play / ?)",
+              "acceptedAnswers": [
+                "Can you play chess?",
+                "Can you play chess"
+              ],
+              "hint": "سؤال توانایی با Can آغاز می‌شود.",
+              "solutionSteps": [
+                "Can + فاعل (you) + فعل ساده (play) + مفعول (chess)?"
+              ],
+              "explain": "سؤال درست: Can you play chess?"
             }
           ]
         }
       ],
       "quiz": [
         {
-          "q": "Are you good at ______ chess?",
+          "q": "[Grammar] She can ______ the piano very well, and she ______ swim fast too.",
           "opts": [
-            "play",
-            "playing",
-            "plays",
-            "played"
+            "plays / can",
+            "play / can",
+            "playing / cans",
+            "to play / can"
           ],
           "ans": 1,
-          "explain": "بعد از good at فعل با ing می‌آید.",
-          "lessonRef": "en8_l3_sb"
-        },
-        {
-          "q": "Can she swim? — No, she ______.",
-          "opts": [
-            "isn’t",
-            "doesn’t",
-            "can’t",
-            "aren’t"
+          "skill": "گرامر",
+          "difficulty": "easy",
+          "lessonRef": "en8_l3_sb",
+          "solutionSteps": [
+            "بعد از فعل مدال can همیشه شکل ساده فعل بدون to و بدون -s می‌آید."
           ],
-          "ans": 2,
-          "explain": "پاسخ کوتاه به سؤال با can، با can/can’t داده می‌شود.",
-          "lessonRef": "en8_l3_sb"
+          "explain": "ساختار درست: can + شکل ساده فعل."
         },
         {
-          "q": "______ can speak English well? — Parham can.",
+          "q": "[Conversation] A: Can you speak French?\nB: ______________________",
           "opts": [
-            "Where",
-            "When",
-            "Who",
-            "What"
-          ],
-          "ans": 2,
-          "explain": "برای پرسیدن شخص از Who استفاده می‌کنیم.",
-          "lessonRef": "en8_l3_sb"
-        },
-        {
-          "q": "In which word does \"oo\" sound LONG /uː/?",
-          "opts": [
-            "football",
-            "book",
-            "cook",
-            "afternoon"
-          ],
-          "ans": 3,
-          "explain": "oo در afternoon صدای بلند /uː/ دارد.",
-          "lessonRef": "en8_l3_sb"
-        },
-        {
-          "q": "They can ______ a puzzle very fast.",
-          "opts": [
-            "do",
-            "make",
-            "ride",
-            "go"
+            "No, I can’t, but I can speak English.",
+            "Yes, I am.",
+            "No, I don’t from France.",
+            "It is on Wednesday."
           ],
           "ans": 0,
-          "explain": "فعل همراه puzzle برابر do است (do a puzzle).",
-          "lessonRef": "en8_l3_sb"
+          "skill": "مکالمه",
+          "difficulty": "easy",
+          "lessonRef": "en8_l3_sb",
+          "solutionSteps": [
+            "پرسش با Can پرسیده شده و باید با can / can’t پاسخ داده شود."
+          ],
+          "explain": "پاسخ با No, I can’t صحیح و طبیعی است."
         },
         {
-          "q": "My father is good at ______ a horse.",
+          "q": "[Vocabulary — Odd One Out] Which word is NOT a sport or physical ability?",
           "opts": [
+            "swim",
+            "run",
+            "paint",
+            "skate"
+          ],
+          "ans": 2,
+          "skill": "واژگان",
+          "difficulty": "medium",
+          "lessonRef": "en8_l3_sb",
+          "solutionSteps": [
+            "swim, run و skate همگی فعالیت ورزشی‌اند؛ paint فعالیت هنری (نقاشی) است."
+          ],
+          "explain": "paint در گروه ورزشی نیست."
+        },
+        {
+          "q": "[Grammar] Choose the grammatically INCORRECT sentence:",
+          "opts": [
+            "He can ride a horse.",
+            "They can’t cook well.",
+            "She cans speak Arabic.",
+            "Can your sister draw?"
+          ],
+          "ans": 2,
+          "skill": "گرامر",
+          "difficulty": "medium",
+          "lessonRef": "en8_l3_sb",
+          "solutionSteps": [
+            "فعل can برای سوم شخص مفرد هرگز -s نمی‌گیرد (cans غلط است)."
+          ],
+          "explain": "can تغییر شکل نمی‌دهد و همیشه بدون -s می‌آید."
+        },
+        {
+          "q": "[Vocabulary] Choose the correct action verb: \"Mina can ______ beautiful pictures of nature.\"",
+          "opts": [
+            "draw",
+            "drive",
             "ride",
-            "riding",
-            "play",
-            "playing"
+            "speak"
+          ],
+          "ans": 0,
+          "skill": "واژگان",
+          "difficulty": "easy",
+          "lessonRef": "en8_l3_wb",
+          "solutionSteps": [
+            "فعل متناسب با pictures (تصاویر) فعل draw (کشیدن/نقاشی کردن) است."
+          ],
+          "explain": "draw pictures ترکیب صحیح است."
+        },
+        {
+          "q": "[Spelling] Complete the word meaning «عکس گرفتن»: t _ k _ a p h o t o",
+          "opts": [
+            "a, e",
+            "e, a",
+            "o, e",
+            "a, o"
+          ],
+          "ans": 0,
+          "skill": "املا",
+          "difficulty": "easy",
+          "lessonRef": "en8_l3_wb",
+          "solutionSteps": [
+            "عبارت صحیح take a photo است → حروف جاافتاده a و e هستند."
+          ],
+          "explain": "take a photo ترکیب املایی درست است."
+        },
+        {
+          "q": "[Pronunciation] In \"I can swim\", the word \"can\" is usually pronounced weakly as:",
+          "opts": [
+            "/kən/",
+            "/kæːnt/",
+            "/sæn/",
+            "/kɒn/"
+          ],
+          "ans": 0,
+          "skill": "تلفظ",
+          "difficulty": "hard",
+          "lessonRef": "en8_l3_sb",
+          "solutionSteps": [
+            "در جمله مثبت عادی، can معمولاً بی‌تکیه و به شکل /kən/ خوانده می‌شود، ولی can’t با تکیه قوی است."
+          ],
+          "explain": "شکل ضعیف can در گفتار روزمره /kən/ است."
+        },
+        {
+          "q": "[Grammar] A: What can your friend do?\nB: He can ______ a car and ______ a computer.",
+          "opts": [
+            "ride / use",
+            "drive / use",
+            "drive / play",
+            "play / cook"
           ],
           "ans": 1,
-          "explain": "اسب‌سواری: ride a horse → بعد از good at: riding.",
-          "lessonRef": "en8_l3_wb"
+          "skill": "گرامر و واژگان",
+          "difficulty": "easy",
+          "lessonRef": "en8_l3_sb",
+          "solutionSteps": [
+            "برای خودرو drive a car و برای رایانه use a computer به کار می‌رود."
+          ],
+          "explain": "drive a car / use a computer."
+        },
+        {
+          "q": "[Reading] Read: \"Nima loves sports. He can play volleyball and table tennis, and he can swim fast. He can’t play the guitar.\"\nQuestion: What can Nima NOT do?",
+          "opts": [
+            "Swim fast",
+            "Play volleyball",
+            "Play the guitar",
+            "Play table tennis"
+          ],
+          "ans": 2,
+          "skill": "درک مطلب",
+          "difficulty": "easy",
+          "lessonRef": "en8_l3_wb",
+          "solutionSteps": [
+            "متن می‌گوید: \"He can’t play the guitar.\""
+          ],
+          "explain": "نیما نمی‌تواند گیتار بزند."
+        },
+        {
+          "q": "[Grammar — Unscramble] Put the words in the correct order:\n(well / cannot / my / cook / brother)",
+          "opts": [
+            "My brother cannot cook well.",
+            "Cannot my brother well cook.",
+            "My brother cook cannot well.",
+            "Well my brother cannot cook."
+          ],
+          "ans": 0,
+          "skill": "مرتب‌سازی",
+          "difficulty": "medium",
+          "lessonRef": "en8_l3_wb",
+          "solutionSteps": [
+            "فاعل (My brother) + cannot + فعل ساده (cook) + قید حالت (well)."
+          ],
+          "explain": "My brother cannot cook well."
+        },
+        {
+          "q": "[Conversation] A: I’m good at computers. What about you?\nB: ______________________",
+          "opts": [
+            "I’m good at drawing and painting.",
+            "I’m from Mashhad.",
+            "I go to bed at 10.",
+            "He has a headache."
+          ],
+          "ans": 0,
+          "skill": "مکالمه",
+          "difficulty": "easy",
+          "lessonRef": "en8_l3_sb",
+          "solutionSteps": [
+            "سؤال What about you? همان موضوع مهارت را از مخاطب می‌پرسد."
+          ],
+          "explain": "I’m good at drawing and painting پاسخ متناسب است."
+        },
+        {
+          "q": "[Vocabulary] Choose the correct noun: \"He can ride a ______ in the park.\"",
+          "opts": [
+            "photo",
+            "bike",
+            "piano",
+            "chess"
+          ],
+          "ans": 1,
+          "skill": "واژگان",
+          "difficulty": "easy",
+          "lessonRef": "en8_l3_sb",
+          "solutionSteps": [
+            "هم‌نشین فعل ride معمولاً bike یا horse است."
+          ],
+          "explain": "ride a bike ترکیب صحیح است."
         }
       ]
     },
@@ -1496,82 +2181,252 @@
                 "استراحت کردن، سوپ مرغ، ویتامین C و نوشیدن آب برای بهبود مفیدند."
               ],
               "explain": "getting some rest (استراحت کردن) به بهبود کمک می‌کند."
+            },
+            {
+              "id": "en8_l4_wb_pro1",
+              "type": "mcq",
+              "skill": "مکالمه",
+              "difficulty": "easy",
+              "prompt": "A: What’s the matter with you, Hamid?  B: I have a terrible ______.",
+              "options": [
+                "toothache",
+                "Iranian",
+                "Monday",
+                "bicycle"
+              ],
+              "acceptedAnswers": [
+                "toothache"
+              ],
+              "ansIndex": 0,
+              "hint": "کلمه‌ای که یکی از مشکلات سلامتی است.",
+              "solutionSteps": [
+                "toothache به معنای دندان‌درد است و با ساختار have a ... می‌آید."
+              ],
+              "explain": "I have a terrible toothache."
+            },
+            {
+              "id": "en8_l4_wb_pro2",
+              "type": "fill",
+              "skill": "املا",
+              "difficulty": "medium",
+              "prompt": "املای صحیح کلمه «سردرد» را کامل کنید: h _ _ d a c h e",
+              "acceptedAnswers": [
+                "headache",
+                "Headache"
+              ],
+              "hint": "head + ache",
+              "solutionSteps": [
+                "دو حرف جاافتاده e و a هستند → headache."
+              ],
+              "explain": "headache به معنای سردرد است."
             }
           ]
         }
       ],
       "quiz": [
         {
-          "q": "What’s ______? — I have a backache.",
+          "q": "[Conversation] A: You don’t look well! What’s wrong?\nB: ______________________",
           "opts": [
-            "old",
-            "wrong",
-            "well",
-            "fine"
-          ],
-          "ans": 1,
-          "explain": "What’s wrong? یکی از راه‌های پرسیدن مشکل سلامت است.",
-          "lessonRef": "en8_l4_sb"
-        },
-        {
-          "q": "She ______ see a doctor.",
-          "opts": [
-            "should",
-            "shoulds",
-            "should to",
-            "shoulding"
+            "I have a bad cold and a fever.",
+            "I can play chess well.",
+            "I’m from Spain.",
+            "It’s on Tuesday."
           ],
           "ans": 0,
-          "explain": "بعد از should بدون to، فعل ساده می‌آید.",
-          "lessonRef": "en8_l4_sb"
+          "skill": "مکالمه",
+          "difficulty": "easy",
+          "lessonRef": "en8_l4_sb",
+          "solutionSteps": [
+            "پرسش What’s wrong? درباره مشکل یا کسالت می‌پرسد."
+          ],
+          "explain": "بیان مشکل سلامتی (cold and fever) پاسخ درست است."
         },
         {
-          "q": "Which word means \"آبریزش بینی\"?",
+          "q": "[Grammar] You have a high fever. You ______ go out; you ______ stay in bed and rest.",
           "opts": [
-            "sore eyes",
-            "running nose",
+            "should / shouldn't",
+            "shouldn't / should",
+            "can't / shouldn't",
+            "should / can"
+          ],
+          "ans": 1,
+          "skill": "گرامر",
+          "difficulty": "easy",
+          "lessonRef": "en8_l4_sb",
+          "solutionSteps": [
+            "برای توصیه منفی از shouldn’t (نباید بیرون بروی) و برای توصیه مثبت از should (باید استراحت کنی) استفاده می‌شود."
+          ],
+          "explain": "You shouldn’t go out; you should rest."
+        },
+        {
+          "q": "[Vocabulary] If you have a bad ______, you should visit the dentist.",
+          "opts": [
             "earache",
-            "cough"
+            "toothache",
+            "headache",
+            "backache"
           ],
           "ans": 1,
-          "explain": "running nose به معنای آبریزش بینی است.",
-          "lessonRef": "en8_l4_sb"
+          "skill": "واژگان",
+          "difficulty": "easy",
+          "lessonRef": "en8_l4_sb",
+          "solutionSteps": [
+            "dentist به معنای دندان‌پزشک است، پس مشکل مربوطه toothache (دندان‌درد) است."
+          ],
+          "explain": "دندان‌درد → مراجعه به دندان‌پزشک."
         },
         {
-          "q": "In \"headache\", the letters \"ea\" sound like ______.",
+          "q": "[Grammar] Choose the correct advice sentence:",
           "opts": [
-            "/iː/",
-            "/e/",
-            "/aɪ/",
-            "/oʊ/"
+            "He should drinks warm water.",
+            "He should to drink warm water.",
+            "He should drink warm water.",
+            "He shoulds drink warm water."
+          ],
+          "ans": 2,
+          "skill": "گرامر",
+          "difficulty": "medium",
+          "lessonRef": "en8_l4_sb",
+          "solutionSteps": [
+            "بعد از should مانند can همیشه فعل ساده بدون to و بدون -s می‌آید."
+          ],
+          "explain": "should + شکل ساده فعل: should drink."
+        },
+        {
+          "q": "[Vocabulary — Odd One Out] Which word is NOT a health problem?",
+          "opts": [
+            "cough",
+            "fever",
+            "stomachache",
+            "library"
+          ],
+          "ans": 3,
+          "skill": "واژگان",
+          "difficulty": "easy",
+          "lessonRef": "en8_l4_sb",
+          "solutionSteps": [
+            "cough, fever و stomachache همگی بیماری/دردند؛ library مکان (کتابخانه) است."
+          ],
+          "explain": "library مشکل سلامتی نیست."
+        },
+        {
+          "q": "[Spelling] Choose the correctly spelled word for «سرفه»:",
+          "opts": [
+            "cof",
+            "cough",
+            "caugh",
+            "couhg"
           ],
           "ans": 1,
-          "explain": "ea در headache و health صدای کوتاه /e/ دارد.",
-          "lessonRef": "en8_l4_sb"
+          "skill": "املا",
+          "difficulty": "medium",
+          "lessonRef": "en8_l4_wb",
+          "solutionSteps": [
+            "املای صحیح سرفه c-o-u-g-h است (که gh با صدای /f/ خوانده می‌شود)."
+          ],
+          "explain": "cough املای درست سرفه است."
         },
         {
-          "q": "Where do you buy medicine?",
+          "q": "[Pronunciation] The letters \"gh\" in \"cough\" are pronounced as:",
           "opts": [
-            "drugstore",
-            "stadium",
-            "zoo",
-            "bridge"
+            "/g/",
+            "/f/",
+            "/k/",
+            "/t/"
+          ],
+          "ans": 1,
+          "skill": "تلفظ",
+          "difficulty": "medium",
+          "lessonRef": "en8_l4_sb",
+          "solutionSteps": [
+            "در کلماتی مانند cough و laugh ترکیب gh با صدای /f/ تلفظ می‌شود."
+          ],
+          "explain": "در cough ترکیب gh صدای /f/ دارد."
+        },
+        {
+          "q": "[Grammar] ______ does she have? — She has a sore throat.",
+          "opts": [
+            "What",
+            "Where",
+            "When",
+            "Who"
           ],
           "ans": 0,
-          "explain": "drugstore به معنای داروخانه است.",
-          "lessonRef": "en8_l4_sb"
+          "skill": "گرامر",
+          "difficulty": "easy",
+          "lessonRef": "en8_l4_sb",
+          "solutionSteps": [
+            "برای پرسیدن نوع بیماری با فعل have از What استفاده می‌شود."
+          ],
+          "explain": "What does she have? → She has a sore throat."
         },
         {
-          "q": "Why ______ you drink some hot tea?",
+          "q": "[Reading] Read: \"Omid ate too much fast food yesterday. Now he has a stomachache. The doctor says he should drink warm tea and eat healthy soup.\"\nQuestion: What should Omid eat?",
           "opts": [
-            "do",
-            "don’t",
-            "isn’t",
-            "aren’t"
+            "More fast food",
+            "Ice cream",
+            "Healthy soup",
+            "Candy"
           ],
-          "ans": 1,
-          "explain": "الگوی توصیه: Why don’t you + فعل ساده?",
-          "lessonRef": "en8_l4_sb"
+          "ans": 2,
+          "skill": "درک مطلب",
+          "difficulty": "easy",
+          "lessonRef": "en8_l4_wb",
+          "solutionSteps": [
+            "طبق متن: \"he should drink warm tea and eat healthy soup.\""
+          ],
+          "explain": "پزشک سوپ سالم توصیه کرده است."
+        },
+        {
+          "q": "[Conversation] A: I have a sore throat and a cold.\nB: ______________________",
+          "opts": [
+            "I’m sorry to hear that. Drink some warm honey tea.",
+            "Congratulations! Happy birthday!",
+            "Nice to meet you too.",
+            "I am from Britain."
+          ],
+          "ans": 0,
+          "skill": "مکالمه",
+          "difficulty": "easy",
+          "lessonRef": "en8_l4_sb",
+          "solutionSteps": [
+            "در پاسخ به کسالت دوستمان همدردی می‌کنیم و توصیه مناسب می‌دهیم."
+          ],
+          "explain": "همدردی + توصیه پاسخ درست در مکالمه سلامت است."
+        },
+        {
+          "q": "[Grammar — Unscramble] (should / medicine / your / take / you)",
+          "opts": [
+            "You should take your medicine.",
+            "Should take you your medicine.",
+            "Your medicine you should take.",
+            "You take should your medicine."
+          ],
+          "ans": 0,
+          "skill": "مرتب‌سازی",
+          "difficulty": "easy",
+          "lessonRef": "en8_l4_wb",
+          "solutionSteps": [
+            "فاعل + should + فعل ساده (take) + مفعول (your medicine)."
+          ],
+          "explain": "You should take your medicine."
+        },
+        {
+          "q": "[Vocabulary] Choose the opposite of \"healthy\":",
+          "opts": [
+            "sick / ill",
+            "happy",
+            "fast",
+            "tall"
+          ],
+          "ans": 0,
+          "skill": "واژگان",
+          "difficulty": "easy",
+          "lessonRef": "en8_l4_wb",
+          "solutionSteps": [
+            "مقابل سالم (healthy)، بیمار (sick / ill) است."
+          ],
+          "explain": "healthy ≠ sick / ill."
         }
       ]
     },
@@ -1715,58 +2570,202 @@
                 "در کلمه ache و مشتقات آن (headache, toothache, backache, earache)، ترکیب ch صدای /k/ دارد."
               ],
               "explain": "toothache و backache با صدای /k/ تلفظ می‌شوند."
+            },
+            {
+              "id": "en8_rev2_pro1",
+              "type": "mcq",
+              "skill": "ترکیبی",
+              "difficulty": "medium",
+              "prompt": "My sister has a backache, so she ______ carry heavy boxes today.",
+              "options": [
+                "should",
+                "shouldn't",
+                "can",
+                "is"
+              ],
+              "acceptedAnswers": [
+                "shouldn't"
+              ],
+              "ansIndex": 1,
+              "hint": "کمردرد دارد؛ نباید وسایل سنگین بلند کند.",
+              "solutionSteps": [
+                "برای منع کردن و توصیه بهداشتی از shouldn’t استفاده می‌شود."
+              ],
+              "explain": "she shouldn’t carry heavy boxes."
             }
           ]
         }
       ],
       "quiz": [
         {
-          "q": "______ can fix this computer? — Sara can.",
+          "q": "[Grammar] Can Hamid ______ English? — Yes, he can speak it very well.",
           "opts": [
-            "What",
-            "Who",
-            "Where",
-            "Why"
+            "speaks",
+            "speak",
+            "speaking",
+            "to speak"
           ],
           "ans": 1,
-          "explain": "برای پرسیدن فاعل (چه کسی) از Who استفاده می‌شود.",
-          "lessonRef": "en8_rev2"
+          "skill": "گرامر",
+          "difficulty": "easy",
+          "lessonRef": "en8_rev2",
+          "solutionSteps": [
+            "بعد از Can در سؤال، فعل باید ساده باشد (speak)."
+          ],
+          "explain": "Can + فاعل + فعل ساده."
         },
         {
-          "q": "You ______ drink cold water when you have a sore throat.",
+          "q": "[Conversation] A: I have a terrible headache.\nB: You should ______ in a quiet room and rest.",
           "opts": [
-            "shouldn’t",
-            "can’t good",
-            "are",
-            "why"
+            "stay",
+            "stays",
+            "staying",
+            "to stay"
           ],
           "ans": 0,
-          "explain": "برای گلودرد نباید آب سرد نوشید (shouldn’t).",
-          "lessonRef": "en8_rev2"
-        },
-        {
-          "q": "My brother is very good at ______ photos.",
-          "opts": [
-            "take",
-            "takes",
-            "taking",
-            "took"
+          "skill": "مکالمه و گرامر",
+          "difficulty": "easy",
+          "lessonRef": "en8_rev2",
+          "solutionSteps": [
+            "بعد از should فعل ساده می‌آید: stay."
           ],
-          "ans": 2,
-          "explain": "پس از good at، فعل با پسوند -ing می‌آید.",
-          "lessonRef": "en8_rev2"
+          "explain": "You should stay in a quiet room."
         },
         {
-          "q": "Why don’t you ______ some rest?",
+          "q": "[Vocabulary — Odd One Out] Which word is different?",
           "opts": [
-            "getting",
-            "to get",
-            "gets",
-            "get"
+            "toothache",
+            "headache",
+            "backache",
+            "swim"
           ],
           "ans": 3,
-          "explain": "بعد از Why don’t you فعل به شکل ساده (get) می‌آید.",
-          "lessonRef": "en8_rev2"
+          "skill": "واژگان",
+          "difficulty": "easy",
+          "lessonRef": "en8_rev2",
+          "solutionSteps": [
+            "سه گزینه نام درد و بیماری هستند، اما swim یک فعل حرکتی است."
+          ],
+          "explain": "swim نام بیماری نیست."
+        },
+        {
+          "q": "[Vocabulary] Choose the correct pair: \"My cousin is weak at sports. He ______ run fast.\"",
+          "opts": [
+            "can",
+            "can't",
+            "should",
+            "does"
+          ],
+          "ans": 1,
+          "skill": "واژگان و گرامر",
+          "difficulty": "easy",
+          "lessonRef": "en8_rev2",
+          "solutionSteps": [
+            "عبارت weak at sports نشان‌دهنده ناتوانی است → can’t."
+          ],
+          "explain": "ناتوانی در دویدن سریع با can’t بیان می‌شود."
+        },
+        {
+          "q": "[Grammar] Choose the correct sentence:",
+          "opts": [
+            "She shouldn’t eat too many sweets.",
+            "She shouldn’t eats too many sweets.",
+            "She not should eat sweets.",
+            "Should she eats sweets?"
+          ],
+          "ans": 0,
+          "skill": "گرامر",
+          "difficulty": "medium",
+          "lessonRef": "en8_rev2",
+          "solutionSteps": [
+            "منفی should برابر shouldn’t است و بعد از آن فعل ساده می‌آید."
+          ],
+          "explain": "ساختار جمله اول کاملاً صحیح است."
+        },
+        {
+          "q": "[Spelling] Choose the correct spelling for «دندان‌پزشک»:",
+          "opts": [
+            "dentest",
+            "dentist",
+            "dintist",
+            "dentyst"
+          ],
+          "ans": 1,
+          "skill": "املا",
+          "difficulty": "easy",
+          "lessonRef": "en8_rev2",
+          "solutionSteps": [
+            "املای صحیح: d-e-n-t-i-s-t."
+          ],
+          "explain": "dentist املای درست است."
+        },
+        {
+          "q": "[Reading] Read: \"Leila can speak three languages: Persian, English, and Arabic. Today she has a sore throat, so she shouldn’t speak loudly.\"\nQuestion: Why shouldn’t Leila speak loudly today?",
+          "opts": [
+            "Because she is angry",
+            "Because she has a sore throat",
+            "Because she can’t speak English",
+            "Because she is at the library"
+          ],
+          "ans": 1,
+          "skill": "درک مطلب",
+          "difficulty": "easy",
+          "lessonRef": "en8_rev2",
+          "solutionSteps": [
+            "متن علت را دقیقاً بیان می‌کند: \"Today she has a sore throat, so she shouldn’t speak loudly.\""
+          ],
+          "explain": "به‌خاطر گلودرد نباید بلند صحبت کند."
+        },
+        {
+          "q": "[Grammar — Unscramble] (can / what / your / do / sister / ?)",
+          "opts": [
+            "What can your sister do?",
+            "What your sister can do?",
+            "Can what do your sister?",
+            "Your sister what can do?"
+          ],
+          "ans": 0,
+          "skill": "مرتب‌سازی",
+          "difficulty": "medium",
+          "lessonRef": "en8_rev2",
+          "solutionSteps": [
+            "What + can + subject + do?"
+          ],
+          "explain": "What can your sister do?"
+        },
+        {
+          "q": "[Pronunciation] Which word has the \"ay\" sound /eɪ/?",
+          "opts": [
+            "chair",
+            "fish",
+            "week",
+            "day"
+          ],
+          "ans": 3,
+          "skill": "تلفظ",
+          "difficulty": "medium",
+          "lessonRef": "en8_rev2",
+          "solutionSteps": [
+            "کلمه day دارای دیفتونگ /eɪ/ است (مثل play و say)."
+          ],
+          "explain": "day با صدای /eɪ/ تلفظ می‌شود."
+        },
+        {
+          "q": "[Conversation] A: Get well soon!\nB: ______________________",
+          "opts": [
+            "Thank you so much.",
+            "Yes, I can swim.",
+            "I’m from France.",
+            "It’s ten past five."
+          ],
+          "ans": 0,
+          "skill": "مکالمه",
+          "difficulty": "easy",
+          "lessonRef": "en8_rev2",
+          "solutionSteps": [
+            "در پاسخ به آرزوی بهبودی (Get well soon!) تشکر می‌کنیم."
+          ],
+          "explain": "Thank you so much پاسخ مودبانه و صحیح است."
         }
       ]
     },
@@ -2147,82 +3146,236 @@
                 "آمستردام پایتخت هلند در قاره Europe است."
               ],
               "explain": "پاسخ صحیح: Europe."
+            },
+            {
+              "id": "en8_l5_wb_pro1",
+              "type": "mcq",
+              "skill": "واژگان",
+              "difficulty": "easy",
+              "prompt": "You can borrow books and study quietly in a ______.",
+              "options": [
+                "bakery",
+                "library",
+                "bus stop",
+                "bridge"
+              ],
+              "acceptedAnswers": [
+                "library"
+              ],
+              "ansIndex": 1,
+              "hint": "مکان امانت گرفتن کتاب.",
+              "solutionSteps": [
+                "library به معنای کتابخانه است."
+              ],
+              "explain": "کتاب‌ها در library نگهداری می‌شوند."
             }
           ]
         }
       ],
       "quiz": [
         {
-          "q": "Is there a museum in your city? — Yes, ______.",
+          "q": "[Grammar] ______ there a large mosque near your house? — Yes, there ______.",
           "opts": [
-            "there are",
-            "it is",
-            "there is",
-            "they are"
-          ],
-          "ans": 2,
-          "explain": "پاسخ کوتاه مثبت برای Is there برابر Yes, there is است.",
-          "lessonRef": "en8_l5_sb"
-        },
-        {
-          "q": "Mashhad is in the ______ of Iran.",
-          "opts": [
-            "south-west",
-            "north-east",
-            "north-west",
-            "south-east"
+            "Are / are",
+            "Is / is",
+            "Is / are",
+            "Do / does"
           ],
           "ans": 1,
-          "explain": "مشهد در شمال شرقی (north-east) ایران قرار دارد.",
-          "lessonRef": "en8_l5_sb"
-        },
-        {
-          "q": "Manila is in ______.",
-          "opts": [
-            "Europe",
-            "Africa",
-            "Asia",
-            "South America"
+          "skill": "گرامر",
+          "difficulty": "easy",
+          "lessonRef": "en8_l5_sb",
+          "solutionSteps": [
+            "عبارت a large mosque مفرد است پس Is there ...? و پاسخ Yes, there is."
           ],
-          "ans": 2,
-          "explain": "مانیلا پایتخت فیلیپین در قاره آسیا است.",
-          "lessonRef": "en8_l5_wb"
+          "explain": "برای اسم مفرد از Is there استفاده می‌شود."
         },
         {
-          "q": "Which word has the \"ph\" sound /f/?",
+          "q": "[Grammar] There ______ many beautiful parks and museums in Isfahan.",
           "opts": [
-            "mosque",
-            "photo",
-            "north",
-            "church"
+            "is",
+            "are",
+            "am",
+            "has"
           ],
           "ans": 1,
-          "explain": "در photo ترکیب ph صدای /f/ می‌دهد.",
-          "lessonRef": "en8_l5_sb"
-        },
-        {
-          "q": "What is Isfahan famous ______?",
-          "opts": [
-            "at",
-            "to",
-            "in",
-            "for"
+          "skill": "گرامر",
+          "difficulty": "easy",
+          "lessonRef": "en8_l5_sb",
+          "solutionSteps": [
+            "parks and museums جمع هستند پس There are به کار می‌رود."
           ],
-          "ans": 3,
-          "explain": "حرف اضافه famous همیشه for است.",
-          "lessonRef": "en8_l5_sb"
+          "explain": "There are با اسم‌های جمع می‌آید."
         },
         {
-          "q": "Amsterdam is in the ______.",
+          "q": "[Conversation] A: Excuse me, how can I get to the city museum?\nB: ______________________",
           "opts": [
-            "Netherlands",
-            "Philippines",
-            "Australia",
-            "USA"
+            "Go straight and turn left at the second street.",
+            "I have a toothache.",
+            "Yes, I can drive a bus.",
+            "I am twelve years old."
           ],
           "ans": 0,
-          "explain": "آمستردام در کشور هلند (The Netherlands) واقع است.",
-          "lessonRef": "en8_l5_wb"
+          "skill": "مکالمه",
+          "difficulty": "easy",
+          "lessonRef": "en8_l5_sb",
+          "solutionSteps": [
+            "برای آدرس دادن از عباراتی مثل Go straight و turn left استفاده می‌کنیم."
+          ],
+          "explain": "مسیر‌دهی صحیح پاسخ سؤال How can I get to ...? است."
+        },
+        {
+          "q": "[Vocabulary] We can buy fresh bread at the ______ every morning.",
+          "opts": [
+            "pharmacy",
+            "bakery",
+            "stadium",
+            "museum"
+          ],
+          "ans": 1,
+          "skill": "واژگان",
+          "difficulty": "easy",
+          "lessonRef": "en8_l5_wb",
+          "solutionSteps": [
+            "bakery به معنای نانوایی است."
+          ],
+          "explain": "نان تازه از bakery خریداری می‌شود."
+        },
+        {
+          "q": "[Vocabulary — Odd One Out] Which word is NOT a place in a city?",
+          "opts": [
+            "mosque",
+            "hospital",
+            "bridge",
+            "fever"
+          ],
+          "ans": 3,
+          "skill": "واژگان",
+          "difficulty": "easy",
+          "lessonRef": "en8_l5_sb",
+          "solutionSteps": [
+            "سه گزینه نام مکان یا سازه شهری‌اند؛ fever (تب) نام بیماری است."
+          ],
+          "explain": "fever مکان شهری نیست."
+        },
+        {
+          "q": "[Spelling] Choose the correct spelling for «موزه»:",
+          "opts": [
+            "musem",
+            "museum",
+            "musium",
+            "meuseum"
+          ],
+          "ans": 1,
+          "skill": "املا",
+          "difficulty": "medium",
+          "lessonRef": "en8_l5_wb",
+          "solutionSteps": [
+            "املای صحیح موزه m-u-s-e-u-m است."
+          ],
+          "explain": "museum املای درست است."
+        },
+        {
+          "q": "[Grammar — Prepositions] The bank is ______ the post office and the pharmacy.",
+          "opts": [
+            "next",
+            "between",
+            "straight",
+            "front"
+          ],
+          "ans": 1,
+          "skill": "گرامر",
+          "difficulty": "medium",
+          "lessonRef": "en8_l5_sb",
+          "solutionSteps": [
+            "برای قرار گرفتن بین دو مکان از between A and B استفاده می‌کنیم."
+          ],
+          "explain": "ساختار between ... and ... صحیح است."
+        },
+        {
+          "q": "[Pronunciation] Notice the letter \"g\" in \"bridge\" vs. \"garden\". In \"garden\", it sounds like:",
+          "opts": [
+            "/dʒ/",
+            "/g/",
+            "/ʃ/",
+            "/t/"
+          ],
+          "ans": 1,
+          "skill": "تلفظ",
+          "difficulty": "medium",
+          "lessonRef": "en8_l5_sb",
+          "solutionSteps": [
+            "در garden حرف g قبل از a با صدای سخت /g/ تلفظ می‌شود."
+          ],
+          "explain": "garden با صدای /g/ آغاز می‌شود."
+        },
+        {
+          "q": "[Reading] Read: \"My city is famous for its clean parks, old bridges, and big library. There is a bus station across from the park.\"\nQuestion: Where is the bus station?",
+          "opts": [
+            "Behind the school",
+            "Across from the park",
+            "Inside the library",
+            "Next to the airport"
+          ],
+          "ans": 1,
+          "skill": "درک مطلب",
+          "difficulty": "easy",
+          "lessonRef": "en8_l5_wb",
+          "solutionSteps": [
+            "متن می‌گوید: \"There is a bus station across from the park.\""
+          ],
+          "explain": "ایستگاه اتوبوس روبه‌روی پارک است."
+        },
+        {
+          "q": "[Grammar — Unscramble] (there / any / near / are / hotels / here / ?)",
+          "opts": [
+            "Are there any hotels near here?",
+            "There are any hotels near here?",
+            "Any hotels are there near here?",
+            "Near here any hotels are there?"
+          ],
+          "ans": 0,
+          "skill": "مرتب‌سازی",
+          "difficulty": "medium",
+          "lessonRef": "en8_l5_wb",
+          "solutionSteps": [
+            "Are + there + any + اسم جمع + مکان?"
+          ],
+          "explain": "Are there any hotels near here?"
+        },
+        {
+          "q": "[Conversation] A: What is your city famous for?\nB: ______________________",
+          "opts": [
+            "It is famous for its historic bazaar and rugs.",
+            "Yes, there is.",
+            "I usually get up at 6.",
+            "I have a sore throat."
+          ],
+          "ans": 0,
+          "skill": "مکالمه",
+          "difficulty": "easy",
+          "lessonRef": "en8_l5_sb",
+          "solutionSteps": [
+            "پرسش درباره جاذبه‌ها و شهرت شهر است."
+          ],
+          "explain": "معرفی آثار تاریخی و صنایع‌دستی پاسخ دقیق است."
+        },
+        {
+          "q": "[Vocabulary] Choose the correct direction expression: \"Turn ______ at the corner.\"",
+          "opts": [
+            "right",
+            "tall",
+            "cold",
+            "sick"
+          ],
+          "ans": 0,
+          "skill": "واژگان",
+          "difficulty": "easy",
+          "lessonRef": "en8_l5_sb",
+          "solutionSteps": [
+            "ترکیب turn right / turn left برای تغییر مسیر به کار می‌رود."
+          ],
+          "explain": "Turn right به معنای به راست بپیچ است."
         }
       ]
     },
@@ -2596,82 +3749,236 @@
                 "souvenirs = سوغات · products = محصولات · population = جمعیت · martyr = شهید."
               ],
               "explain": "souvenirs یعنی سوغات."
+            },
+            {
+              "id": "en8_l6_wb_pro1",
+              "type": "mcq",
+              "skill": "واژگان",
+              "difficulty": "easy",
+              "prompt": "In ______, the weather is usually hot and sunny, and schools are closed.",
+              "options": [
+                "winter",
+                "summer",
+                "autumn",
+                "February"
+              ],
+              "acceptedAnswers": [
+                "summer"
+              ],
+              "ansIndex": 1,
+              "hint": "گرم‌ترین فصل سال.",
+              "solutionSteps": [
+                "summer (تابستان) گرم و آفتابی است."
+              ],
+              "explain": "تابستان فصل گرم سال است."
             }
           ]
         }
       ],
       "quiz": [
         {
-          "q": "What’s the weather ______ in spring?",
+          "q": "[Conversation] A: What’s the weather like in your village in winter?\nB: ______________________",
           "opts": [
-            "like",
-            "likes",
-            "good",
-            "cold"
+            "It is very cold and snowy.",
+            "It is in the north of Iran.",
+            "My uncle is a farmer.",
+            "Yes, I like tea."
           ],
           "ans": 0,
-          "explain": "الگوی پرسش آب‌وهوا: What’s the weather like?",
-          "lessonRef": "en8_l6_sb"
-        },
-        {
-          "q": "It’s ______ today. Take your umbrella.",
-          "opts": [
-            "sunny",
-            "dry",
-            "rainy",
-            "hot"
+          "skill": "مکالمه",
+          "difficulty": "easy",
+          "lessonRef": "en8_l6_sb",
+          "solutionSteps": [
+            "پرسش What’s the weather like? درباره وضعیت آب‌وهوا می‌پرسد."
           ],
-          "ans": 2,
-          "explain": "وقتی بارانی (rainy) است چتر می‌بریم.",
-          "lessonRef": "en8_l6_sb"
+          "explain": "توصیف سرما و برف پاسخ درست آب‌وهواست."
         },
         {
-          "q": "Which word has the voiceless \"th\" sound /θ/?",
+          "q": "[Vocabulary] Many people in villages are ______; they grow rice and vegetables.",
           "opts": [
-            "they",
-            "this",
-            "there",
-            "north"
-          ],
-          "ans": 3,
-          "explain": "north با صدای بی‌واک /θ/ پایان می‌یابد.",
-          "lessonRef": "en8_l6_sb"
-        },
-        {
-          "q": "Farmers use a ______ to plow the farm.",
-          "opts": [
-            "tractor",
-            "museum",
-            "church",
-            "souvenir"
-          ],
-          "ans": 0,
-          "explain": "تراکتور ابزار شخم زدن مزرعه است.",
-          "lessonRef": "en8_l6_sb"
-        },
-        {
-          "q": "Kooshk is in the south of Iran in ______ province.",
-          "opts": [
-            "Ilam",
-            "Isfahan",
-            "Hormozgan",
-            "Mazandaran"
-          ],
-          "ans": 2,
-          "explain": "کوشک در استان هرمزگان (جنوب ایران) قرار دارد.",
-          "lessonRef": "en8_l6_wb"
-        },
-        {
-          "q": "Which word means \"جمعیت\" in English?",
-          "opts": [
-            "products",
-            "population",
-            "martyrs",
-            "fields"
+            "pilots",
+            "farmers",
+            "dentists",
+            "drivers"
           ],
           "ans": 1,
-          "explain": "population به معنی جمعیت است.",
-          "lessonRef": "en8_l6_wb"
+          "skill": "واژگان",
+          "difficulty": "easy",
+          "lessonRef": "en8_l6_sb",
+          "solutionSteps": [
+            "کاشت برنج و سبزیجات کار کشاورزان (farmers) است."
+          ],
+          "explain": "farmers به معنای کشاورزان است."
+        },
+        {
+          "q": "[Grammar] Listen! The birds ______ in the trees right now.",
+          "opts": [
+            "sing",
+            "sings",
+            "are singing",
+            "is singing"
+          ],
+          "ans": 2,
+          "skill": "گرامر",
+          "difficulty": "easy",
+          "lessonRef": "en8_l6_sb",
+          "solutionSteps": [
+            "قید right now و Listen! نشانه زمان حال استمراری‌اند؛ فاعل birds جمع است → are singing."
+          ],
+          "explain": "حال استمراری برای فاعل جمع: are + verb-ing."
+        },
+        {
+          "q": "[Vocabulary — Odd One Out] Which word is NOT a season?",
+          "opts": [
+            "spring",
+            "summer",
+            "cloudy",
+            "autumn"
+          ],
+          "ans": 2,
+          "skill": "واژگان",
+          "difficulty": "easy",
+          "lessonRef": "en8_l6_sb",
+          "solutionSteps": [
+            "spring, summer و autumn فصل‌های سال‌اند؛ cloudy صفت آب‌وهوا (ابری) است."
+          ],
+          "explain": "cloudy فصل نیست."
+        },
+        {
+          "q": "[Spelling] Choose the correctly spelled word for «روستا»:",
+          "opts": [
+            "vilage",
+            "village",
+            "vellage",
+            "villaje"
+          ],
+          "ans": 1,
+          "skill": "املا",
+          "difficulty": "easy",
+          "lessonRef": "en8_l6_wb",
+          "solutionSteps": [
+            "کلمه village دو حرف l دارد: v-i-l-l-a-g-e."
+          ],
+          "explain": "village املای صحیح است."
+        },
+        {
+          "q": "[Grammar] What ______ your grandfather doing in the garden? — He ______ watering the flowers.",
+          "opts": [
+            "is / is",
+            "are / is",
+            "does / is",
+            "is / does"
+          ],
+          "ans": 0,
+          "skill": "گرامر",
+          "difficulty": "medium",
+          "lessonRef": "en8_l6_sb",
+          "solutionSteps": [
+            "زمان حال استمراری با فاعل مفرد (grandfather / He) از is استفاده می‌کند."
+          ],
+          "explain": "What is he doing? → He is watering..."
+        },
+        {
+          "q": "[Vocabulary] Choose the best weather word: \"Take your umbrella! It’s ______ outside.\"",
+          "opts": [
+            "sunny",
+            "rainy",
+            "dry",
+            "warm"
+          ],
+          "ans": 1,
+          "skill": "واژگان",
+          "difficulty": "easy",
+          "lessonRef": "en8_l6_wb",
+          "solutionSteps": [
+            "وقتی چتر لازم داریم هوا بارانی (rainy) است."
+          ],
+          "explain": "rainy با umbrella تناسب دارد."
+        },
+        {
+          "q": "[Reading] Read: \"Karim lives in a quiet village in Gilan. It is usually green and rainy in spring. His family grows tea and raises sheep.\"\nQuestion: What is the weather usually like in spring?",
+          "opts": [
+            "Hot and dry",
+            "Snowy and freezing",
+            "Rainy",
+            "Windy and dusty"
+          ],
+          "ans": 2,
+          "skill": "درک مطلب",
+          "difficulty": "easy",
+          "lessonRef": "en8_l6_wb",
+          "solutionSteps": [
+            "در متن آمده: \"It is usually green and rainy in spring.\""
+          ],
+          "explain": "هوای بهار در این روستا بارانی است."
+        },
+        {
+          "q": "[Pronunciation] The final \"-ing\" sound in \"farming\" and \"planting\" is pronounced:",
+          "opts": [
+            "/ɪŋ/",
+            "/ɪnɡə/",
+            "/æŋ/",
+            "/eɪn/"
+          ],
+          "ans": 0,
+          "skill": "تلفظ",
+          "difficulty": "medium",
+          "lessonRef": "en8_l6_sb",
+          "solutionSteps": [
+            "پسوند -ing با صدای خیشومی /ɪŋ/ تلفظ می‌شود."
+          ],
+          "explain": "پایان -ing صدای /ɪŋ/ دارد."
+        },
+        {
+          "q": "[Grammar — Unscramble] (there / a / is / river / village / the / in / ?)",
+          "opts": [
+            "Is there a river in the village?",
+            "There is a river in the village?",
+            "A river is there in the village?",
+            "In the village is a river there?"
+          ],
+          "ans": 0,
+          "skill": "مرتب‌سازی",
+          "difficulty": "medium",
+          "lessonRef": "en8_l6_wb",
+          "solutionSteps": [
+            "Is + there + a river + in the village?"
+          ],
+          "explain": "سؤال وجودی درست با Is there ساخته می‌شود."
+        },
+        {
+          "q": "[Conversation] A: Is the air clean in the countryside?\nB: ______________________",
+          "opts": [
+            "Yes, it is very fresh and clean.",
+            "No, I don’t play football.",
+            "I’m going to bed.",
+            "It’s half past four."
+          ],
+          "ans": 0,
+          "skill": "مکالمه",
+          "difficulty": "easy",
+          "lessonRef": "en8_l6_sb",
+          "solutionSteps": [
+            "پرسش درباره تمیزی هوای روستا با Is پرسیده شده و پاسخ مناسب با Yes, it is است."
+          ],
+          "explain": "هوای روستا معمولاً تازه و تمیز است."
+        },
+        {
+          "q": "[Vocabulary] Choose the correct farm animal group:",
+          "opts": [
+            "cows, sheep, and hens",
+            "buses, taxis, and trains",
+            "museums, banks, and bridges",
+            "books, pens, and bags"
+          ],
+          "ans": 0,
+          "skill": "واژگان",
+          "difficulty": "easy",
+          "lessonRef": "en8_l6_wb",
+          "solutionSteps": [
+            "گاو، گوسفند و مرغ حیوانات مزرعه و روستا هستند."
+          ],
+          "explain": "cows, sheep, hens حیوانات مزرعه‌اند."
         }
       ]
     },
@@ -3040,82 +4347,236 @@
                 "reading = خواندن، poems = شعرها."
               ],
               "explain": "reading poems یعنی شعر خواندن."
+            },
+            {
+              "id": "en8_l7_wb_pro1",
+              "type": "mcq",
+              "skill": "گرامر",
+              "difficulty": "easy",
+              "prompt": "I enjoy ______ comic books and ______ to music in my free time.",
+              "options": [
+                "read / listen",
+                "reading / listening",
+                "to read / to listen",
+                "reads / listens"
+              ],
+              "acceptedAnswers": [
+                "reading / listening"
+              ],
+              "ansIndex": 1,
+              "hint": "بعد از enjoy فعل به شکل -ing می‌آید.",
+              "solutionSteps": [
+                "فعل‌هایی مثل enjoy, like و love برای بیان سرگرمی اغلب با -ing می‌آیند."
+              ],
+              "explain": "enjoy + verb-ing: reading / listening."
             }
           ]
         }
       ],
       "quiz": [
         {
-          "q": "What do you do ______ your free time?",
+          "q": "[Conversation] A: What do you do in your free time?\nB: ______________________",
           "opts": [
-            "at",
-            "on",
-            "in",
-            "to"
-          ],
-          "ans": 2,
-          "explain": "عبارت ثابت: in your free time.",
-          "lessonRef": "en8_l7_sb"
-        },
-        {
-          "q": "Do you have any hobbies? — Yes, ______ tennis.",
-          "opts": [
-            "play",
-            "plays",
-            "playing",
-            "played"
-          ],
-          "ans": 2,
-          "explain": "برای نام بردن از یک سرگرمی، شکل ing‌دار فعل به کار می‌رود.",
-          "lessonRef": "en8_l7_sb"
-        },
-        {
-          "q": "He likes ______ the radio in the morning.",
-          "opts": [
-            "listening to",
-            "watching",
-            "browsing",
-            "climbing"
+            "I love reading magazines and playing chess.",
+            "I have a bad stomachache.",
+            "It’s across from the bank.",
+            "I’m from China."
           ],
           "ans": 0,
-          "explain": "حرف اضافه listen همیشه to است: listening to the radio.",
-          "lessonRef": "en8_l7_sb"
+          "skill": "مکالمه",
+          "difficulty": "easy",
+          "lessonRef": "en8_l7_sb",
+          "solutionSteps": [
+            "پرسش درباره فعالیت‌های اوقات فراغت و سرگرمی است."
+          ],
+          "explain": "بیان سرگرمی‌های مورد علاقه پاسخ درست است."
         },
         {
-          "q": "Which word has the \"ou\" vowel pattern?",
+          "q": "[Grammar] Does your cousin like ______ in the mountains?",
           "opts": [
-            "snow",
-            "mountain",
-            "window",
-            "yellow"
+            "hike",
+            "hikes",
+            "hiking",
+            "to hiking"
+          ],
+          "ans": 2,
+          "skill": "گرامر",
+          "difficulty": "easy",
+          "lessonRef": "en8_l7_sb",
+          "solutionSteps": [
+            "بعد از like در بیان سرگرمی معمولاً شکل -ing فعل می‌آید: hiking."
+          ],
+          "explain": "like + hiking ساختار رایج سرگرمی است."
+        },
+        {
+          "q": "[Vocabulary] My hobby is ______ . I have a great camera and love taking nature shots.",
+          "opts": [
+            "cooking",
+            "photography",
+            "cycling",
+            "gardening"
           ],
           "ans": 1,
-          "explain": "mountain با ترکیب ou نوشته می‌شود.",
-          "lessonRef": "en8_l7_sb"
-        },
-        {
-          "q": "In a registration form, \"First name\" means ______.",
-          "opts": [
-            "نام خانوادگی",
-            "نشانی",
-            "نام کوچک",
-            "شماره تماس"
+          "skill": "واژگان",
+          "difficulty": "easy",
+          "lessonRef": "en8_l7_sb",
+          "solutionSteps": [
+            "کلمه camera (دوربین) مستقیماً به عکاسی (photography) اشاره دارد."
           ],
-          "ans": 2,
-          "explain": "First name به معنی نام کوچک است.",
-          "lessonRef": "en8_l7_wb"
+          "explain": "photography به معنای عکاسی است."
         },
         {
-          "q": "______ is a common hobby in winter mountains.",
+          "q": "[Vocabulary — Odd One Out] Which word is NOT a hobby?",
           "opts": [
-            "Skiing",
-            "Swimming outside",
-            "Browsing",
-            "Shopping"
+            "swimming",
+            "painting",
+            "collecting stamps",
+            "toothache"
+          ],
+          "ans": 3,
+          "skill": "واژگان",
+          "difficulty": "easy",
+          "lessonRef": "en8_l7_sb",
+          "solutionSteps": [
+            "سه گزینه سرگرمی هستند، ولی toothache نام درد است."
+          ],
+          "explain": "toothache سرگرمی نیست."
+        },
+        {
+          "q": "[Spelling] Choose the correctly spelled plural word for «سرگرمی‌ها»:",
+          "opts": [
+            "hobbys",
+            "hobbies",
+            "hobies",
+            "hobbyes"
+          ],
+          "ans": 1,
+          "skill": "املا",
+          "difficulty": "medium",
+          "lessonRef": "en8_l7_wb",
+          "solutionSteps": [
+            "وقتی کلمه به حرف بی‌صدا + y ختم شود (hobby)، در جمع y به ies تبدیل می‌شود: hobbies."
+          ],
+          "explain": "جمع hobby برابر hobbies است."
+        },
+        {
+          "q": "[Pronunciation] The letters \"ph\" in \"photography\" and \"phone\" sound like:",
+          "opts": [
+            "/p/",
+            "/f/",
+            "/h/",
+            "/v/"
+          ],
+          "ans": 1,
+          "skill": "تلفظ",
+          "difficulty": "easy",
+          "lessonRef": "en8_l7_sb",
+          "solutionSteps": [
+            "ترکیب ph در انگلیسی با صدای /f/ خوانده می‌شود."
+          ],
+          "explain": "ph → /f/."
+        },
+        {
+          "q": "[Grammar] Sina doesn’t like ______ TV; he prefers ______ outside with his friends.",
+          "opts": [
+            "watching / playing",
+            "watch / play",
+            "watches / plays",
+            "watched / played"
           ],
           "ans": 0,
-          "explain": "اسکی (skiing) سرگرمی محبوب زمستانی است.",
-          "lessonRef": "en8_l7_sb"
+          "skill": "گرامر",
+          "difficulty": "medium",
+          "lessonRef": "en8_l7_sb",
+          "solutionSteps": [
+            "بعد از don’t/doesn’t like و prefers شکل -ing فعل می‌آید."
+          ],
+          "explain": "watching و playing شکل صحیح‌اند."
+        },
+        {
+          "q": "[Reading] Read: \"On weekends, Farid goes cycling in the park with his dad. In the evening, he enjoys solving puzzles and reading storybooks.\"\nQuestion: What does Farid do with his dad?",
+          "opts": [
+            "Solves puzzles",
+            "Reads storybooks",
+            "Goes cycling",
+            "Watches TV"
+          ],
+          "ans": 2,
+          "skill": "درک مطلب",
+          "difficulty": "easy",
+          "lessonRef": "en8_l7_wb",
+          "solutionSteps": [
+            "متن می‌گوید: \"Farid goes cycling in the park with his dad.\""
+          ],
+          "explain": "او همراه پدرش دوچرخه‌سواری می‌کند."
+        },
+        {
+          "q": "[Vocabulary] Choose the correct collocation: \"I enjoy ______ computer games for a short time.\"",
+          "opts": [
+            "playing",
+            "cooking",
+            "driving",
+            "reading"
+          ],
+          "ans": 0,
+          "skill": "واژگان",
+          "difficulty": "easy",
+          "lessonRef": "en8_l7_wb",
+          "solutionSteps": [
+            "برای بازی‌های رایانه‌ای از فعل play (playing) استفاده می‌شود."
+          ],
+          "explain": "playing computer games ترکیب درست است."
+        },
+        {
+          "q": "[Grammar — Unscramble] (favorite / is / hobby / my / gardening)",
+          "opts": [
+            "My favorite hobby is gardening.",
+            "Favorite my hobby gardening is.",
+            "Gardening my hobby favorite is.",
+            "Is gardening my hobby favorite."
+          ],
+          "ans": 0,
+          "skill": "مرتب‌سازی",
+          "difficulty": "easy",
+          "lessonRef": "en8_l7_wb",
+          "solutionSteps": [
+            "فاعل (My favorite hobby) + فعل (is) + تکمیل‌کننده (gardening)."
+          ],
+          "explain": "My favorite hobby is gardening."
+        },
+        {
+          "q": "[Conversation] A: Do you enjoy painting?\nB: ______________________",
+          "opts": [
+            "Yes, I do. It is very relaxing!",
+            "No, I am not.",
+            "Yes, I have a fever.",
+            "It’s next to the hospital."
+          ],
+          "ans": 0,
+          "skill": "مکالمه",
+          "difficulty": "easy",
+          "lessonRef": "en8_l7_sb",
+          "solutionSteps": [
+            "سؤال با Do شروع شده پس پاسخ کوتاه باید Yes, I do باشد."
+          ],
+          "explain": "Yes, I do پاسخ صحیح پرسش با Do است."
+        },
+        {
+          "q": "[Vocabulary] \"Doing exercise and riding a bike\" are ______ hobbies.",
+          "opts": [
+            "healthy and active",
+            "sick",
+            "cloudy",
+            "rainy"
+          ],
+          "ans": 0,
+          "skill": "واژگان",
+          "difficulty": "easy",
+          "lessonRef": "en8_l7_sb",
+          "solutionSteps": [
+            "ورزش و دوچرخه‌سواری سرگرمی‌های سالم و پرتحرک (healthy and active) هستند."
+          ],
+          "explain": "ورزش سرگرمی سالم و فعال است."
         }
       ]
     },
@@ -3253,70 +4714,202 @@
                 "I like + V-ing مناسب‌ترین پاسخ برای پرسش اوقات فراغت است."
               ],
               "explain": "I like reading magazines پاسخ درست است."
+            },
+            {
+              "id": "en8_rev3_pro1",
+              "type": "mcq",
+              "skill": "ترکیبی",
+              "difficulty": "medium",
+              "prompt": "There ______ a clean park in our village, and many children enjoy ______ there in spring.",
+              "options": [
+                "is / playing",
+                "are / play",
+                "is / play",
+                "are / playing"
+              ],
+              "acceptedAnswers": [
+                "is / playing"
+              ],
+              "ansIndex": 0,
+              "hint": "park مفرد است و بعد از enjoy فعل -ing دار می‌آید.",
+              "solutionSteps": [
+                "a clean park مفرد → is؛ بعد از enjoy → playing."
+              ],
+              "explain": "There is ... enjoy playing."
             }
           ]
         }
       ],
       "quiz": [
         {
-          "q": "Are there ______ old bridges in your town?",
+          "q": "[Conversation] A: Excuse me, is there a post office near here?\nB: Yes, ______ straight and turn right at the bakery.",
           "opts": [
-            "a",
-            "an",
-            "any",
-            "is"
-          ],
-          "ans": 2,
-          "explain": "در جملات پرسشی و جمع، از any استفاده می‌کنیم.",
-          "lessonRef": "en8_rev3"
-        },
-        {
-          "q": "In which word does \"ph\" make the /f/ sound?",
-          "opts": [
-            "elephant",
-            "where",
-            "flower",
-            "mosque"
+            "go",
+            "goes",
+            "going",
+            "to go"
           ],
           "ans": 0,
-          "explain": "در elephant ترکیب ph صدای /f/ دارد.",
-          "lessonRef": "en8_rev3"
+          "skill": "مکالمه و گرامر",
+          "difficulty": "easy",
+          "lessonRef": "en8_rev3",
+          "solutionSteps": [
+            "در جملات امری آدرس‌دهی از شکل ساده فعل در ابتدای جمله استفاده می‌کنیم: go straight."
+          ],
+          "explain": "جمله امری مسیر‌دهی با فعل ساده شروع می‌شود."
         },
         {
-          "q": "What’s the weather like in summer? — It’s ______.",
+          "q": "[Vocabulary] Choose the correct weather sentence for autumn:",
           "opts": [
-            "hot and sunny",
-            "cold and snowy",
-            "icy and wet",
-            "reading"
+            "It is cool and windy, and the leaves change color.",
+            "It is a famous hospital.",
+            "Farmers are museums.",
+            "He has a toothache."
           ],
           "ans": 0,
-          "explain": "تابستان معمولاً گرم و آفتابی است.",
-          "lessonRef": "en8_rev3"
-        },
-        {
-          "q": "What’s your hobby? — ______ in the park.",
-          "opts": [
-            "Walking",
-            "Walks",
-            "Walked",
-            "Bridge"
+          "skill": "واژگان",
+          "difficulty": "easy",
+          "lessonRef": "en8_rev3",
+          "solutionSteps": [
+            "خنک و بادی بودن و تغییر رنگ برگ‌ها ویژگی فصل پاییز (autumn) است."
           ],
-          "ans": 0,
-          "explain": "پاسخ سرگرمی با فعل ing‌دار (Walking) بیان می‌شود.",
-          "lessonRef": "en8_rev3"
+          "explain": "autumn هوای خنک و بادی دارد."
         },
         {
-          "q": "Farmers live in a ______ and work on farms.",
+          "q": "[Grammar] Listen! It ______ outside right now, so we can’t go hiking.",
           "opts": [
-            "metro",
-            "village",
-            "airport",
-            "museum"
+            "rains",
+            "is raining",
+            "rain",
+            "are raining"
           ],
           "ans": 1,
-          "explain": "کشاورزان در روستا (village) زندگی و کار می‌کنند.",
-          "lessonRef": "en8_rev3"
+          "skill": "گرامر",
+          "difficulty": "easy",
+          "lessonRef": "en8_rev3",
+          "solutionSteps": [
+            "Listen! و right now زمان حال استمراری را نشان می‌دهند → It is raining."
+          ],
+          "explain": "حال استمراری مفرد: is raining."
+        },
+        {
+          "q": "[Vocabulary — Odd One Out] Choose the odd word out:",
+          "opts": [
+            "library",
+            "museum",
+            "photography",
+            "bakery"
+          ],
+          "ans": 2,
+          "skill": "واژگان",
+          "difficulty": "medium",
+          "lessonRef": "en8_rev3",
+          "solutionSteps": [
+            "library, museum و bakery مکان‌های شهری هستند؛ photography یک سرگرمی است."
+          ],
+          "explain": "photography نام مکان نیست."
+        },
+        {
+          "q": "[Grammar] There ______ two old bridges and a big mosque in my hometown.",
+          "opts": [
+            "is",
+            "are",
+            "does",
+            "am"
+          ],
+          "ans": 1,
+          "skill": "گرامر",
+          "difficulty": "medium",
+          "lessonRef": "en8_rev3",
+          "solutionSteps": [
+            "اولین اسم پس از There برابر two old bridges (جمع) است، پس are صحیح است."
+          ],
+          "explain": "برای two old bridges از There are استفاده می‌شود."
+        },
+        {
+          "q": "[Spelling] Choose the correctly spelled word for «مزرعه» / «کشاورز»:",
+          "opts": [
+            "formar",
+            "farmer",
+            "fermer",
+            "farmar"
+          ],
+          "ans": 1,
+          "skill": "املا",
+          "difficulty": "easy",
+          "lessonRef": "en8_rev3",
+          "solutionSteps": [
+            "farm + er → farmer (کشاورز)."
+          ],
+          "explain": "farmer املای صحیح است."
+        },
+        {
+          "q": "[Reading] Read: \"Amir lives in Shiraz. His grandparents live in a green village. In summer, Amir goes there. He enjoys swimming in the river and helping his grandpa on the farm.\"\nQuestion: Where do Amir’s grandparents live?",
+          "opts": [
+            "In Tehran",
+            "In a green village",
+            "Next to the airport",
+            "In Spain"
+          ],
+          "ans": 1,
+          "skill": "درک مطلب",
+          "difficulty": "easy",
+          "lessonRef": "en8_rev3",
+          "solutionSteps": [
+            "متن می‌گوید: \"His grandparents live in a green village.\""
+          ],
+          "explain": "پدربزرگ و مادربزرگ امیر در روستایی سرسبز زندگی می‌کنند."
+        },
+        {
+          "q": "[Pronunciation] In which word is \"ph\" pronounced /f/?",
+          "opts": [
+            "park",
+            "photo",
+            "spring",
+            "bridge"
+          ],
+          "ans": 1,
+          "skill": "تلفظ",
+          "difficulty": "easy",
+          "lessonRef": "en8_rev3",
+          "solutionSteps": [
+            "در کلمه photo ترکیب ph صدای /f/ می‌دهد."
+          ],
+          "explain": "photo با صدای /f/ شروع می‌شود."
+        },
+        {
+          "q": "[Grammar — Unscramble] (enjoy / do / free / in / time / what / you / your / ?)",
+          "opts": [
+            "What do you enjoy in your free time?",
+            "What enjoy you do in free your time?",
+            "Do what you enjoy in your free time?",
+            "In your free time what enjoy you do?"
+          ],
+          "ans": 0,
+          "skill": "مرتب‌سازی",
+          "difficulty": "hard",
+          "lessonRef": "en8_rev3",
+          "solutionSteps": [
+            "What + do + you + enjoy + in your free time?"
+          ],
+          "explain": "ساختار صحیح پرسش سرگرمی رعایت شده است."
+        },
+        {
+          "q": "[Conversation] A: What’s your favorite season, and why?\nB: ______________________",
+          "opts": [
+            "Spring! Because the weather is mild and nice.",
+            "I’m going to the pharmacy.",
+            "I can’t drive.",
+            "Turn left at the corner."
+          ],
+          "ans": 0,
+          "skill": "مکالمه",
+          "difficulty": "easy",
+          "lessonRef": "en8_rev3",
+          "solutionSteps": [
+            "پرسش شامل چه فصلی و چرا (because) است."
+          ],
+          "explain": "معرفی فصل همراه با دلیل پاسخ کامل است."
         }
       ]
     }

@@ -396,8 +396,16 @@ export function splitBidiSegments(text: string): BidiSegment[] {
         continue;
       }
 
-      // Digits, spaces, blanks, and neutral ASCII/English connectors inside an LTR run
-      if (/[0-9۰-۹ \t'"’‘“”\-–—:=+&→←·…,.?!;_~]/.test(cur)) {
+      // ASCII digits belonging to the active LTR run (e.g. "Lesson 1", "Review 2", "Prospect 2", "x = 12")
+      if (/[0-9]/.test(cur)) {
+        end++;
+        lastStrongEnd = end;
+        lastStrongWasIpa = false;
+        continue;
+      }
+
+      // Persian digits, spaces, blanks, and neutral ASCII/English connectors inside an LTR run
+      if (/[۰-۹ \t'"’‘“”\-–—:=+&→←·…,.?!;_~]/.test(cur)) {
         end++;
         continue;
       }

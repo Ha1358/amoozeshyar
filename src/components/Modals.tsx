@@ -33,20 +33,66 @@ function injectEmbeddedStateIntoOfflineHtml(
   html: string,
   backupBundle?: AppBackupBundle
 ): string {
-  const cleaned = html.replace(
-    /<script\s+id=["']amoozeshyar-embedded-state["'][^>]*>[\s\S]*?<\/script>/gi,
-    ''
-  );
+  // Decode tag delimiters via runtime array map so Rolldown/Oxc cannot constant-fold them
+  // into literal closing HTML tags inside the singlefile JS bundle.
+  const makeTag = (name: string, closing: boolean) => {
+    const ch = (n: number) => String.fromCharCode(n);
+    const open = (closing ? [60, 47] : [60]).map(ch).join('');
+    return open + name + ch(62);
+  };
+  const closeHead = makeTag('head', true);
+  const closeBody = makeTag('body', true);
+  const stateOpenPrefix =
+    [60].map((n) => String.fromCharCode(n)).join('') +
+    'script id="amoozeshyar-embedded-state"';
+  const closeScript = makeTag('script', true);
+
+  // Strip any previously injected embedded-state tag (only real JSON payload tags, never JS code)
+  let cleaned = html;
+  let searchFrom = cleaned.length;
+  while (searchFrom > 0) {
+    const startIdx = cleaned.lastIndexOf(stateOpenPrefix, searchFrom - 1);
+    if (startIdx === -1) break;
+    const tagEnd = cleaned.indexOf('>', startIdx);
+    const scriptCloseIdx = tagEnd !== -1 ? cleaned.indexOf(closeScript, tagEnd + 1) : -1;
+    if (tagEnd !== -1 && scriptCloseIdx !== -1) {
+      const payload = cleaned.slice(tagEnd + 1, scriptCloseIdx).trim();
+      if (payload.startsWith('{') && payload.endsWith('}')) {
+        cleaned =
+          cleaned.slice(0, startIdx) +
+          cleaned.slice(scriptCloseIdx + closeScript.length);
+      }
+    }
+    searchFrom = startIdx;
+  }
+
   if (!backupBundle) return cleaned;
   const serialized = JSON.stringify(backupBundle).replace(/<\//g, '<\\/');
-  const tag = `<script id="amoozeshyar-embedded-state" type="application/json">${serialized}</script>`;
-  if (cleaned.includes('</head>')) {
-    return cleaned.replace('</head>', `${tag}\n</head>`);
+  const tag =
+    stateOpenPrefix + ' type="application/json">' + serialized + closeScript;
+
+  // Always locate the REAL document closing </head> / </body> using lastIndexOf
+  // so strings inside the inlined JS bundle are never matched.
+  const lower = cleaned.toLowerCase();
+  const headCloseIdx = lower.lastIndexOf(closeHead);
+  if (headCloseIdx !== -1) {
+    return (
+      cleaned.slice(0, headCloseIdx) +
+      tag +
+      '\n' +
+      cleaned.slice(headCloseIdx)
+    );
   }
-  if (cleaned.includes('</body>')) {
-    return cleaned.replace('</body>', `${tag}\n</body>`);
+  const bodyCloseIdx = lower.lastIndexOf(closeBody);
+  if (bodyCloseIdx !== -1) {
+    return (
+      cleaned.slice(0, bodyCloseIdx) +
+      tag +
+      '\n' +
+      cleaned.slice(bodyCloseIdx)
+    );
   }
-  return `${cleaned}\n${tag}`;
+  return cleaned + '\n' + tag;
 }
 
 export async function triggerOfflineHtmlDownload(options?: {

@@ -249,9 +249,9 @@ export function LessonBookReader({
       <div className="px-4 sm:px-6 py-3 border-b border-stone-200/90 dark:border-slate-800 bg-stone-50/90 dark:bg-slate-950/60 flex flex-wrap items-center justify-between gap-2 relative">
         <div className="min-w-0 space-y-0.5">
           <div className="flex flex-wrap items-center gap-1.5 text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-            <span className="font-bold text-slate-700 dark:text-slate-200">{chapterShort}</span>
+            <span className="font-bold text-slate-700 dark:text-slate-200"><BidiText text={chapterShort} /></span>
             <span aria-hidden="true">·</span>
-            <span className="truncate max-w-[220px] sm:max-w-md">{lessonTitle}</span>
+            <span className="truncate max-w-[220px] sm:max-w-md"><BidiText text={lessonTitle} /></span>
             <span aria-hidden="true">·</span>
             <span className="font-bold text-blue-700 dark:text-blue-300">
               {currentPage.categoryLabel}
@@ -313,7 +313,7 @@ export function LessonBookReader({
                 }`}
               >
                 <span className="truncate">
-                  {toPersianDigits(idx + 1)}. {pg.title}
+                  {toPersianDigits(idx + 1)}. <BidiText text={pg.title} />
                 </span>
                 {pg.tracks.length > 0 && (
                   <span
@@ -347,11 +347,16 @@ export function LessonBookReader({
                 <BookOpen className="w-3.5 h-3.5 shrink-0" />
                 <span>
                   صفحه {toPersianDigits(pageIdx + 1)}
-                  {excerpt?.bookPageLabel
-                    ? ` · ${excerpt.bookPageLabel}`
-                    : currentPage.bookPageRef !== undefined
-                    ? ` (صفحه ${toPersianDigits(currentPage.bookPageRef)} کتاب درسی)`
-                    : ''}
+                  {excerpt?.bookPageLabel ? (
+                    <>
+                      {' · '}
+                      <BidiText text={excerpt.bookPageLabel} />
+                    </>
+                  ) : currentPage.bookPageRef !== undefined ? (
+                    ` (صفحه ${toPersianDigits(currentPage.bookPageRef)} کتاب درسی)`
+                  ) : (
+                    ''
+                  )}
                 </span>
               </span>
               <span className="text-slate-500 dark:text-slate-400 font-semibold">
@@ -360,12 +365,12 @@ export function LessonBookReader({
             </div>
 
             <h2 className="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-slate-50 leading-snug text-balance">
-              {currentPage.title}
+              <BidiText text={currentPage.title} highlightMath={isMathCourse} />
             </h2>
 
             {currentPage.subtitle && (
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                {currentPage.subtitle}
+                <BidiText text={currentPage.subtitle} highlightMath={isMathCourse} />
               </p>
             )}
 
@@ -416,22 +421,32 @@ export function LessonBookReader({
             <div className="rounded-2xl border border-orange-200/90 dark:border-slate-700 bg-white dark:bg-slate-900/90 shadow-2xs overflow-hidden">
               {(excerpt.sectionLabel || excerpt.prompt) && (
                 <div className="px-4 py-3 bg-gradient-to-l from-orange-50/80 to-amber-50/40 dark:from-slate-800 dark:to-slate-800/80 border-b border-orange-200/80 dark:border-slate-700 space-y-1">
-                  {excerpt.sectionLabel && (
-                    <div
-                      dir="ltr"
-                      className="text-left text-xs sm:text-sm font-black tracking-wide text-orange-700 dark:text-orange-300 uppercase"
-                    >
-                      {excerpt.sectionLabel}
-                    </div>
-                  )}
-                  {excerpt.prompt && (
-                    <div
-                      dir="ltr"
-                      className="text-left text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200"
-                    >
-                      {excerpt.prompt}
-                    </div>
-                  )}
+                  {excerpt.sectionLabel && (() => {
+                    const isFa = HAS_PERSIAN_CHARS_RE.test(excerpt.sectionLabel);
+                    return (
+                      <div
+                        dir={isFa ? 'rtl' : 'ltr'}
+                        className={`${
+                          isFa ? 'text-right' : 'text-left uppercase tracking-wide'
+                        } text-xs sm:text-sm font-black text-orange-700 dark:text-orange-300`}
+                      >
+                        <BidiText text={excerpt.sectionLabel} />
+                      </div>
+                    );
+                  })()}
+                  {excerpt.prompt && (() => {
+                    const isFa = HAS_PERSIAN_CHARS_RE.test(excerpt.prompt);
+                    return (
+                      <div
+                        dir={isFa ? 'rtl' : 'ltr'}
+                        className={`${
+                          isFa ? 'text-right' : 'text-left'
+                        } text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200`}
+                      >
+                        <BidiText text={excerpt.prompt} />
+                      </div>
+                    );
+                  })()}
                 </div>
               )}
 
@@ -453,7 +468,7 @@ export function LessonBookReader({
                                 }`}
                                 dir={HAS_PERSIAN_CHARS_RE.test(h) ? 'rtl' : 'ltr'}
                               >
-                                {h}
+                                <BidiText text={h} />
                               </th>
                             ))}
                           </tr>
@@ -480,7 +495,7 @@ export function LessonBookReader({
                                         : 'text-left font-semibold text-slate-900 dark:text-slate-100'
                                     }`}
                                   >
-                                    {cell}
+                                    <BidiText text={cell} />
                                   </td>
                                 );
                               })}
@@ -512,7 +527,7 @@ export function LessonBookReader({
                         </div>
                         {item.fa && (
                           <div className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed pr-1">
-                            {item.fa}
+                            <BidiText text={item.fa} />
                           </div>
                         )}
                       </div>
@@ -558,7 +573,7 @@ export function LessonBookReader({
                   {blk.group && (
                     <div className="px-3.5 py-2 bg-orange-50/90 dark:bg-slate-800/90 border-b border-orange-200/75 dark:border-slate-700 flex items-center justify-between gap-2">
                       <span className="text-xs font-extrabold text-orange-900 dark:text-orange-200">
-                        {blk.group}
+                        <BidiText text={blk.group} />
                       </span>
                     </div>
                   )}
@@ -578,7 +593,7 @@ export function LessonBookReader({
                         </div>
                         {ln.fa && (
                           <div className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                            {ln.fa}
+                            <BidiText text={ln.fa} />
                           </div>
                         )}
                       </div>
@@ -640,7 +655,7 @@ export function LessonBookReader({
                         )}
                       </div>
                       <div className="text-xs sm:text-sm text-slate-700 dark:text-slate-200">
-                        {v.meaningFa}
+                        <BidiText text={v.meaningFa} />
                       </div>
                       {v.example && (
                         <div
@@ -684,7 +699,7 @@ export function LessonBookReader({
                 <div className="rounded-2xl border border-indigo-200 dark:border-indigo-800/80 bg-indigo-50/55 dark:bg-indigo-950/25 overflow-hidden">
                   <div className="px-4 sm:px-5 py-3 bg-indigo-100/80 dark:bg-indigo-900/45 border-b border-indigo-200 dark:border-indigo-800/70 flex items-center gap-2 font-extrabold text-sm sm:text-base text-indigo-950 dark:text-indigo-100">
                     <Sigma className="w-4 h-4 text-indigo-600 dark:text-indigo-300 shrink-0" />
-                    <span>فرمول‌ها و قوانین کلیدی — {currentPage.formulasTitle}</span>
+                    <span>فرمول‌ها و قوانین کلیدی — <BidiText text={currentPage.formulasTitle || ''} /></span>
                   </div>
                   <ul className="p-4 sm:p-5 space-y-2.5">
                     {currentPage.formulas.map((item, fi) => (

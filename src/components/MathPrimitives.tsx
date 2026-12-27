@@ -228,8 +228,244 @@ function renderMathNode(expr: string, keyPrefix: string): ReactNode {
 }
 
 const HAS_PERSIAN_RE = /[\u0600-\u06FF]/;
-const LATIN_RUN_RE =
-  /(?:\/[a-zA-Zɛɪæɑɔʊʌəɜʃʒθðŋˈˌː.\s]+\/|(?:[a-zA-Z0-9]+(?:['’][a-zA-Z]+)*)(?:(?:[ \t]*[-–—/:=+&->]+[ \t]*|[ \t]+|,[ \t]+|[.?!;][ \t]+)(?:[a-zA-Z0-9’']+|\([a-zA-Z0-9\s'’+/.,-]+\)|\/[a-zA-Zɛɪæɑɔʊʌəɜʃʒθðŋˈˌː.\s]+\/))*(?:[?!.])?)/g;
+const LATIN_OR_IPA_CHAR_RE = /[a-zA-Zɛɪæɑɔʊʌəɜʃʒθðŋˈˌː]/;
+const LATIN_EXT_STOP_RE = /[\u0600-\u06FF«»،؛؟\n\r]/;
+const URL_RE = /^https?:\/\/[^\s\u0600-\u06FF«»،؛؟)]+/i;
+const MAILTO_RE = /^mailto:[^\s\u0600-\u06FF«»،؛؟)]+/i;
+
+export function hasPersianChars(text: string): boolean {
+  return HAS_PERSIAN_RE.test(text);
+}
+
+/**
+ * Checks whether a balanced (...) or [...] span starting at `start`
+ * contains no Persian letters so it can safely stay inside an LTR English run.
+ */
+function findBalancedLatinGroupEnd(text: string, start: number): number {
+  const open = text[start];
+  const close = open === '(' ? ')' : open === '[' ? ']' : '';
+  if (!close) return -1;
+  let depth = 1;
+  let i = start + 1;
+  while (i < text.length && depth > 0) {
+    const ch = text[i];
+    if (LATIN_EXT_STOP_RE.test(ch)) return -1;
+    if (ch === open) depth++;
+    else if (ch === close) depth--;
+    i++;
+  }
+  return depth === 0 ? i : -1;
+}
+
+/**
+ * Checks whether a `/.../` IPA span starting at `start` is valid and closed.
+ */
+function findIpaSpanEnd(text: string, start: number): number {
+  if (text[start] !== '/') return -1;
+  let i = start + 1;
+  let hasPhoneme = false;
+  while (i < text.length) {
+    const ch = text[i];
+    if (ch === '/') {
+      return hasPhoneme ? i + 1 : -1;
+    }
+    if (!/[a-zA-Zɛɪæɑɔʊʌəɜʃʒθðŋˈˌː.\s]/.test(ch)) return -1;
+    if (/[a-zA-Zɛɪæɑɔʊʌəɜʃʒθðŋ]/.test(ch)) hasPhoneme = true;
+    if (i - start > 48) return -1;
+    i++;
+  }
+  return -1;
+}
+
+export interface BidiSegment {
+  text: string;
+  ltr: boolean;
+}
+
+/**
+ * Deterministic bidi splitter for mixed Persian (RTL) and English/IPA (LTR) text.
+ * - Keeps contiguous English phrases, blanks (`______`), contractions, arrows (`→`),
+ *   slashes, and balanced non-Persian parentheses inside a single LTR isolate.
+ * - Never swallows unbalanced `(` or `[` from surrounding Persian text.
+ * - Trims trailing whitespace and Persian-facing connectors (`:`, `,`, `→`, etc.).
+ */
+export function splitBidiSegments(text: string): BidiSegment[] {
+  if (!text) return [];
+  if (!HAS_PERSIAN_RE.test(text) && LATIN_OR_IPA_CHAR_RE.test(text)) {
+    return [{ text, ltr: true }];
+  }
+  if (!LATIN_OR_IPA_CHAR_RE.test(text)) {
+    return [{ text, ltr: false }];
+  }
+
+  const segments: BidiSegment[] = [];
+  const push = (segText: string, ltr: boolean) => {
+    if (!segText) return;
+    const last = segments[segments.length - 1];
+    if (last && last.ltr === ltr) {
+      last.text += segText;
+    } else {
+      segments.push({ text: segText, ltr });
+    }
+  };
+
+  let i = 0;
+  let rtlStart = 0;
+
+  while (i < text.length) {
+    const ch = text[i];
+
+    // 1. Check URL / mailto first
+    if ((ch === 'h' || ch === 'H' || ch === 'm' || ch === 'M') && (text.startsWith('http', i) || text.startsWith('HTTP', i) || text.startsWith('mailto:', i))) {
+      const slice = text.slice(i);
+      const urlMatch = slice.match(URL_RE) || slice.match(MAILTO_RE);
+      if (urlMatch) {
+        if (i > rtlStart) push(text.slice(rtlStart, i), false);
+        push(urlMatch[0], true);
+        i += urlMatch[0].length;
+        rtlStart = i;
+        continue;
+      }
+    }
+
+    // 2. Determine if a new LTR run starts here
+    let startAt = -1;
+    if (ch === '/') {
+      const ipaEnd = findIpaSpanEnd(text, i);
+      if (ipaEnd !== -1) startAt = i;
+    } else if (LATIN_OR_IPA_CHAR_RE.test(ch)) {
+      startAt = i;
+    } else if (ch === '-' && i + 1 < text.length && /[a-zA-Z]/.test(text[i + 1])) {
+      const prev = i > 0 ? text[i - 1] : ' ';
+      if (/[\s\u0600-\u06FF«»(,:;]/.test(prev)) {
+        startAt = i;
+      }
+    }
+
+    if (startAt === -1) {
+      i++;
+      continue;
+    }
+
+    // 3. Extend LTR run greedily while keeping parentheses balanced and stopping at Persian
+    let end = startAt;
+    let lastStrongEnd = startAt;
+    let lastStrongWasIpa = false;
+
+    while (end < text.length) {
+      const cur = text[end];
+
+      if (LATIN_EXT_STOP_RE.test(cur)) {
+        break;
+      }
+
+      if (cur === '(' || cur === '[') {
+        const grpEnd = findBalancedLatinGroupEnd(text, end);
+        if (grpEnd !== -1) {
+          end = grpEnd;
+          lastStrongEnd = end;
+          lastStrongWasIpa = false;
+          continue;
+        }
+        // Unbalanced or contains Persian -> stop right before the opener
+        break;
+      }
+
+      if (cur === ')' || cur === ']') {
+        // Closing delimiter belongs to outer RTL context
+        break;
+      }
+
+      if (cur === '/') {
+        const ipaEnd = findIpaSpanEnd(text, end);
+        if (ipaEnd !== -1) {
+          end = ipaEnd;
+          lastStrongEnd = end;
+          lastStrongWasIpa = true;
+          continue;
+        }
+        // Otherwise allow slash as connector between English items (e.g. am/is/are, Yes. / No.)
+        end++;
+        continue;
+      }
+
+      if (LATIN_OR_IPA_CHAR_RE.test(cur)) {
+        end++;
+        lastStrongEnd = end;
+        lastStrongWasIpa = false;
+        continue;
+      }
+
+      // Digits, spaces, blanks, and neutral ASCII/English connectors inside an LTR run
+      if (/[0-9۰-۹ \t'"’‘“”\-–—:=+&→←·…,.?!;_~]/.test(cur)) {
+        end++;
+        continue;
+      }
+
+      break;
+    }
+
+    // 4. Trim trailing whitespace/connectors, while keeping natural English sentence-ending punctuation
+    let trimmedEnd = lastStrongEnd;
+    // Allow trailing sentence-ending punctuation (?, !, .) and closing quote/ellipsis right after last strong char
+    let scan = lastStrongEnd;
+    while (scan < end && /[?!."’'”…]/.test(text[scan])) {
+      scan++;
+    }
+    if (scan > lastStrongEnd) {
+      const trailing = text.slice(lastStrongEnd, scan);
+      // Keep trailing `.` / `?` / `!` if the run ends right at Persian quote/arrow/end/whitespace+Persian
+      // (only drop standalone `:` / `,` / `;` / `→` / `-`)
+      if (/[?!.…]/.test(trailing)) {
+        trimmedEnd = scan;
+      }
+    }
+
+    // Special case: keep trailing `______` blank if followed by optional punctuation inside an English sentence
+    // e.g. "A: Is your friend from China?  B: Yes, he is ______."
+    const afterStrong = text.slice(lastStrongEnd, end);
+    const blankMatch = afterStrong.match(/^([ \t]*_{2,}[?!.]*)/);
+    if (blankMatch) {
+      trimmedEnd = Math.max(trimmedEnd, lastStrongEnd + blankMatch[1].length);
+    }
+
+    // Special case: keep trailing `...` (ellipsis) with optional `?`/`!` if right after an English word
+    const ellipsisMatch = afterStrong.match(/^([ \t]*\.{3}[?!]?)/);
+    if (ellipsisMatch && trimmedEnd === lastStrongEnd) {
+      trimmedEnd = lastStrongEnd + ellipsisMatch[1].length;
+    }
+
+    // Special case: keep trailing `:` ONLY if followed by more Latin/IPA (already handled in loop), never right before Persian
+    // Preserve the closing `/` on a closed IPA span like `/g/`, `/ɪŋ/`, or `ph → /f/`.
+    const preserveTrailingSlash = lastStrongWasIpa && trimmedEnd === lastStrongEnd;
+    while (
+      trimmedEnd > startAt &&
+      (preserveTrailingSlash ? /[ \t:;,–—→←·+\-]/ : /[ \t:;,–—→←·+\-/]/).test(text[trimmedEnd - 1])
+    ) {
+      trimmedEnd--;
+    }
+
+    // Avoid empty or punctuation-only matches
+    const candidate = text.slice(startAt, trimmedEnd);
+    if (!candidate || !LATIN_OR_IPA_CHAR_RE.test(candidate)) {
+      i = startAt + 1;
+      continue;
+    }
+
+    if (startAt > rtlStart) {
+      push(text.slice(rtlStart, startAt), false);
+    }
+    push(candidate, true);
+    i = trimmedEnd;
+    rtlStart = trimmedEnd;
+  }
+
+  if (rtlStart < text.length) {
+    push(text.slice(rtlStart), false);
+  }
+
+  return segments;
+}
 
 export function BidiText({
   text,
@@ -240,50 +476,37 @@ export function BidiText({
 }) {
   const normalizedText = text.replace(LEGACY_MIXED_VA_RE, '$1 $2');
 
-  // For non-math texts (e.g. English lessons), keep whole contiguous English runs (including ', ’, IPA, spaces, punctuation) in a single LTR isolate
+  // For non-math texts (e.g. English lessons, titles, bullets, quizzes), isolate English/IPA runs
+  // with semantic inline <bdi dir="ltr"> so long sentences wrap naturally and never scramble RTL text.
   if (!highlightMath) {
-    if (!HAS_PERSIAN_RE.test(normalizedText) && /[a-zA-Z]/.test(normalizedText)) {
+    const segments = splitBidiSegments(normalizedText);
+    if (segments.length === 1 && !segments[0].ltr) {
+      return <>{segments[0].text}</>;
+    }
+    if (segments.length === 1 && segments[0].ltr) {
       return (
-        <span dir="ltr" className="inline-block [direction:ltr] [unicode-bidi:isolate] text-left">
-          {normalizedText}
-        </span>
+        <bdi dir="ltr" className="[direction:ltr] [unicode-bidi:isolate] text-left">
+          {segments[0].text}
+        </bdi>
       );
     }
-
-    const parts: ReactNode[] = [];
-    let lastIndex = 0;
-    let match: RegExpExecArray | null;
-    LATIN_RUN_RE.lastIndex = 0;
-
-    while ((match = LATIN_RUN_RE.exec(normalizedText)) !== null) {
-      const token = match[0];
-      const start = match.index;
-      if (!/[a-zA-Zɛɪæɑɔʊʌəɜʃʒθðŋ]/.test(token)) continue;
-
-      // Avoid breaking URLs
-      const prevContext = normalizedText.slice(Math.max(0, start - 8), start);
-      if (/https?:\/\/$|mailto:$/.test(prevContext)) continue;
-
-      if (start > lastIndex) {
-        parts.push(normalizedText.slice(lastIndex, start));
-      }
-      parts.push(
-        <span
-          key={start}
-          dir="ltr"
-          className="inline-block [direction:ltr] [unicode-bidi:isolate] font-semibold text-left align-baseline"
-        >
-          {token}
-        </span>
-      );
-      lastIndex = start + token.length;
-    }
-
-    if (lastIndex < normalizedText.length) {
-      parts.push(normalizedText.slice(lastIndex));
-    }
-
-    return <>{parts}</>;
+    return (
+      <>
+        {segments.map((seg, idx) =>
+          seg.ltr ? (
+            <bdi
+              key={idx}
+              dir="ltr"
+              className="[direction:ltr] [unicode-bidi:isolate] font-semibold text-left"
+            >
+              {seg.text}
+            </bdi>
+          ) : (
+            <span key={idx}>{seg.text}</span>
+          )
+        )}
+      </>
+    );
   }
 
   const parts: ReactNode[] = [];

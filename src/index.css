@@ -28,6 +28,10 @@
   button, a, label {
     touch-action: manipulation;
   }
+
+  bdi {
+    unicode-bidi: isolate;
+  }
 }
 
 @media print {

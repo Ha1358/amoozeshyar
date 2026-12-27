@@ -1,0 +1,3324 @@
+{
+  "schemaVersion": 1,
+  "id": "english_grade8_prospect2",
+  "title": "زبان انگلیسی پایه هشتم (Prospect 2)",
+  "subtitle": "کد کتاب دانش‌آموز ۸۱۰ و کتاب کار ۸۱۱ (چاپ ۱۴۰۵-۱۴۰۶) · ۷ درس اصلی + ۳ مرور کامل با الگوهای مکالمه، املا و تلفظ، واژگان مصور، تمرین‌های هم‌سطح کتاب کار و آزمون پایان فصل",
+  "category": "english",
+  "educationLevels": [
+    "middle"
+  ],
+  "grades": [
+    "پایه هشتم"
+  ],
+  "isExtracurricular": false,
+  "enableCalculator": false,
+  "enableAudio": false,
+  "dir": "rtl",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-27",
+  "formulas": [
+    {
+      "title": "درس ۱ و ۲ — ملیت‌ها و برنامه هفتگی",
+      "items": [
+        "سؤال بله/خیر کشور: Are you from Iran? → Yes, I am. / No, I’m not.",
+        "سؤال بله/خیر ملیت: Is she British? → Yes, she is. / No, she isn’t.",
+        "پرسیدن محل زندگی/کشور: Where are you from? → I’m from Iran.",
+        "روزهای هفته در ایران: Weekdays (Saturday–Wednesday) · Weekend (Thursday–Friday)",
+        "حروف اضافه زمان: in the morning / afternoon / evening · on Monday mornings · on weekdays · on the weekend"
+      ]
+    },
+    {
+      "title": "درس ۳ و ۴ — توانایی‌ها و سلامت",
+      "items": [
+        "توانایی با good at: Are you good at drawing? → Yes, I am. (بعد از good at فعل با ing می‌آید)",
+        "توانایی با can: Can you ride a bicycle? → Yes, I can. / No, I can’t. (بعد از can فعل ساده می‌آید)",
+        "پرسیدن فاعل توانایی: Who can play tennis? → Ali can.",
+        "پرسیدن وضعیت سلامت: Are you OK? / What’s wrong? / What’s the matter?",
+        "توصیه درمانی: You should rest. / Why don’t you see a doctor? / Go to the dentist."
+      ]
+    },
+    {
+      "title": "درس ۵ تا ۷ — شهر، روستا، آب‌وهوا و سرگرمی‌ها",
+      "items": [
+        "معرفی مکان: Where is it? It’s in the center/north/south/east/west of Iran.",
+        "توصیف مکان: What is it like? It’s big and clean. · What is it famous for? It’s famous for its mosques.",
+        "وجود داشتن: Is there a metro? (مفرد) · Are there any museums? (جمع)",
+        "آب‌وهوا و فصل‌ها: What’s the weather like? It’s sunny/rainy/snowy/windy/cloudy/hot/cold/warm/wet/dry.",
+        "سرگرمی و اوقات فراغت: What’s your hobby? Reading. · What do you do in your free time? I usually go shopping."
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": 1,
+      "short": "Lesson 1",
+      "title": "Lesson 1: My Nationality (ملیت من)",
+      "lessons": [
+        {
+          "id": "en8_l1_sb",
+          "title": "مکالمه، ساختارها و تلفظ (Student Book pp. 12–17)",
+          "summary": "آشنایی با معرفی مهمان و پرسش و پاسخ درباره کشور و ملیت، اسم قاره‌ها و کشورها، و تلفظ خوشه‌های ch, sh, fr, sp, br.",
+          "prerequisite": "در پایه هفتم با ضمایر فاعلی (I, you, he, she, we, they) و فعل‌های am/is/are آشنا شده‌اید.",
+          "sections": [
+            {
+              "heading": "Practice 1–3 · Talking about Nationalities",
+              "pageNumber": "12–14",
+              "body": "برای پرسیدن کشور از حرف اضافه from و برای پرسیدن ملیت به‌طور مستقیم از صفت ملیتی (Iranian, British, Chinese, French, Spanish, Brazilian) استفاده می‌کنیم.",
+              "bullets": [
+                "سؤال درباره کشور: Are you from Spain? → Yes, I am. / No, I’m not.",
+                "سؤال درباره ملیت: Is he French? → Yes, he is. / No, he isn’t.",
+                "پرسش با Where: Where is she from? → She’s from China.",
+                "توجه: در انگلیسی نام کشورها، ملیت‌ها و زبان‌ها همیشه با حرف بزرگ (Capital letter) شروع می‌شوند."
+              ],
+              "bookExcerpt": {
+                "sectionLabel": "Country vs Nationality (مطابق موضوع درس ۱ و دیکشنری مصور ص ۶۷–۶۸)",
+                "bookPageLabel": "Student Book pp. 13–14 & 67–68",
+                "tableHeaders": [
+                  "کشور / قاره",
+                  "ملیت (Nationality)",
+                  "ترجمه فارسی"
+                ],
+                "tableRows": [
+                  [
+                    "Iran",
+                    "Iranian",
+                    "ایران / ایرانی"
+                  ],
+                  [
+                    "France",
+                    "French",
+                    "فرانسه / فرانسوی"
+                  ],
+                  [
+                    "England / Britain",
+                    "British / English",
+                    "انگلستان / بریتانیایی"
+                  ],
+                  [
+                    "China",
+                    "Chinese",
+                    "چین / چینی"
+                  ],
+                  [
+                    "Spain",
+                    "Spanish",
+                    "اسپانیا / اسپانیایی"
+                  ],
+                  [
+                    "Brazil",
+                    "Brazilian",
+                    "برزیل / برزیلی"
+                  ],
+                  [
+                    "Asia / Europe / Africa",
+                    "Asian / European / African",
+                    "آسیا / اروپا / آفریقا"
+                  ],
+                  [
+                    "Australia",
+                    "Australian",
+                    "استرالیا / استرالیایی"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "Spelling & Pronunciation (ch, sh, fr, sp, br)",
+              "pageNumber": "15–17",
+              "body": "در این درس روی دونویسه‌های ch (مثل chair, China) و sh (مثل shoes, fish) و ترکیب‌های آغازین fr (French)، sp (Spain, Spanish) و br (Brazil, British) تمرین می‌شود. برای پرسیدن املای درست در کلاس از جمله «Which is correct?» و «How do you spell ...?» استفاده کنید.",
+              "bullets": [
+                "ch: chair (صندلی)، peach (هلو)، China (چین)، chick (جوجه).",
+                "sh: shoes (کفش)، fish (ماهی)، Spanish (اسپانیایی).",
+                "نکته تلفظی خوشه‌های صامت (blends): میان f-r، s-p و b-r صدای اضافه /e/ تلفظ نکنید."
+              ]
+            }
+          ],
+          "vocab": [
+            {
+              "word": "country",
+              "ipa": "/ˈkʌntri/",
+              "meaningFa": "کشور",
+              "example": "Iran is a big country."
+            },
+            {
+              "word": "nationality",
+              "ipa": "/ˌnæʃəˈnæləti/",
+              "meaningFa": "ملیت",
+              "example": "What is your nationality?"
+            },
+            {
+              "word": "cousin",
+              "ipa": "/ˈkʌzn/",
+              "meaningFa": "پسرعمو/دخترعمو/خاله‌/دایی/عمه",
+              "example": "This is my cousin, Reza."
+            },
+            {
+              "word": "continent",
+              "ipa": "/ˈkɒntɪnənt/",
+              "meaningFa": "قاره",
+              "example": "Asia is the largest continent."
+            },
+            {
+              "word": "originally",
+              "ipa": "/əˈrɪdʒənəli/",
+              "meaningFa": "اصالتاً",
+              "example": "He is originally from Shiraz."
+            },
+            {
+              "word": "chair",
+              "ipa": "/tʃeər/",
+              "meaningFa": "صندلی",
+              "example": "Sit on this chair, please."
+            },
+            {
+              "word": "shoes",
+              "ipa": "/ʃuːz/",
+              "meaningFa": "کفش‌ها",
+              "example": "My new shoes are black."
+            },
+            {
+              "word": "guest",
+              "ipa": "/ɡest/",
+              "meaningFa": "مهمان",
+              "example": "Our guest is from Japan."
+            }
+          ],
+          "dialogue": {
+            "title": "مکالمه تمرینی هم‌موضوع با درس ۱: معرفی مهمان جدید",
+            "bookPageRef": 12,
+            "lines": [
+              {
+                "speaker": "Amir",
+                "en": "Hello, Mr. Karimi. This is my cousin, Parsa. He lives in Italy.",
+                "fa": "سلام آقای کریمی. این پسرعموی من پارسا است. او در ایتالیا زندگی می‌کند."
+              },
+              {
+                "speaker": "Teacher",
+                "en": "Nice to meet you, Parsa. Are you from Iran?",
+                "fa": "از آشنایی با تو خوشبختم پارسا. آیا اهل ایران هستی؟"
+              },
+              {
+                "speaker": "Parsa",
+                "en": "Yes, I’m Iranian, and I can speak Persian, English, and Italian.",
+                "fa": "بله، من ایرانی هستم و فارسی، انگلیسی و ایتالیایی صحبت می‌کنم."
+              },
+              {
+                "speaker": "Teacher",
+                "en": "Welcome to our school! How do you like this city?",
+                "fa": "به مدرسه ما خوش آمدی! این شهر را چطور می‌بینی؟"
+              },
+              {
+                "speaker": "Parsa",
+                "en": "It’s wonderful and the people are very kind.",
+                "fa": "فوق‌العاده است و مردم بسیار مهربان هستند."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "id": "en8_l1_e1",
+              "type": "mcq",
+              "prompt": "A: Is your friend from China?  B: Yes, he is ______.",
+              "options": [
+                "Chinese",
+                "China",
+                "France",
+                "Spanish"
+              ],
+              "acceptedAnswers": [
+                "Chinese"
+              ],
+              "ansIndex": 0,
+              "hint": "وقتی کلمه from نیامده باشد باید صفت ملیت بیاید.",
+              "solutionSteps": [
+                "جمله فاقد حرف اضافه from است، پس شکل ملیتی کشور چین (Chinese) صحیح است."
+              ],
+              "explain": "ملیت کشور China برابر Chinese است.",
+              "variants": [
+                {
+                  "prompt": "A: Are they from Spain?  B: Yes, they are ______.",
+                  "options": [
+                    "Spain",
+                    "Spanish",
+                    "British",
+                    "Brazilian"
+                  ],
+                  "acceptedAnswers": [
+                    "Spanish"
+                  ],
+                  "ansIndex": 1,
+                  "hint": "ملیت کشور Spain را انتخاب کنید.",
+                  "explain": "صفت ملیت برای Spain برابر Spanish است."
+                }
+              ]
+            },
+            {
+              "id": "en8_l1_e2",
+              "type": "fill",
+              "prompt": "ملیت مربوط به کشور France را به انگلیسی بنویسید:",
+              "acceptedAnswers": [
+                "French",
+                "french"
+              ],
+              "hint": "با حرف F شروع می‌شود و ۶ حرف دارد.",
+              "solutionSteps": [
+                "کشور France → ملیت و زبان French."
+              ],
+              "explain": "ملیت کشور فرانسه French است.",
+              "variants": [
+                {
+                  "prompt": "ملیت مربوط به کشور Brazil را به انگلیسی بنویسید:",
+                  "acceptedAnswers": [
+                    "Brazilian",
+                    "brazilian"
+                  ],
+                  "hint": "به پسوند -ian ختم می‌شود.",
+                  "explain": "ملیت کشور برزیل Brazilian است."
+                }
+              ]
+            },
+            {
+              "id": "en8_l1_e3",
+              "type": "mcq",
+              "prompt": "کدام پرسش برای فهمیدن کشور محل تولد یا زندگی یک نفر درست است؟",
+              "options": [
+                "Who are you from?",
+                "Where are you from?",
+                "What are you from?",
+                "Which is she from?"
+              ],
+              "acceptedAnswers": [
+                "Where are you from?"
+              ],
+              "ansIndex": 1,
+              "hint": "برای مکان و کشور از کلمه پرسشی Where استفاده می‌شود.",
+              "solutionSteps": [
+                "الگوی استاندارد پرسیدن کشور: Where + am/is/are + subject + from?"
+              ],
+              "explain": "«Where are you from?» یعنی اهل کجا هستی؟"
+            },
+            {
+              "id": "en8_l1_e4",
+              "type": "mcq",
+              "prompt": "کدام املای کلمه «کفش» صحیح است؟",
+              "options": [
+                "shoos",
+                "shose",
+                "shoes",
+                "choes"
+              ],
+              "acceptedAnswers": [
+                "shoes"
+              ],
+              "ansIndex": 2,
+              "hint": "با sh شروع می‌شود و به -oes ختم می‌شود.",
+              "solutionSteps": [
+                "در بخش Spelling & Pronunciation درس ۱، املای درست shoes تمرین شده است."
+              ],
+              "explain": "shoes املای صحیح واژه کفش (جمع) است."
+            }
+          ]
+        },
+        {
+          "id": "en8_l1_wb",
+          "title": "تمرین‌های خواندن و نوشتن (Workbook pp. 2–7)",
+          "summary": "مرور مهارت‌های هم‌سطح کتاب کار درس ۱: تشخیص همسایگان ایران، یافتن شهرهای دارای ch/sh، شهرها و کشورها و ملیت شخصیت‌های علمی و تاریخی.",
+          "prerequisite": "تسلط بر اسامی کشورها و ملیت‌های درس ۱ کتاب دانش‌آموز.",
+          "sections": [
+            {
+              "heading": "Workbook Reading (WB pp. 2–5)",
+              "pageNumber": "2–5",
+              "body": "در صفحات ۲ تا ۵ کتاب کار، دانش‌آموز با نقشه ایران و همسایگان (Iraq, Oman, Yemen, Saudi Arabia, Afghanistan, Pakistan, Turkey)، نام شهرهای دارای ch/sh در نقشه چین، رتبه‌بندی تیم‌های ورزشی کشورها و تشخیص واژگان کشور، ملیت و زبان در متن زندگی‌نامه دانشمندان ایرانی تمرین می‌کند.",
+              "bullets": [
+                "کشورهای همسایه و منطقه به انگلیسی: Iran, Iraq, Turkey, Afghanistan, Pakistan, Oman, Yemen, Saudi Arabia.",
+                "شهرهای مهم در تمرین ۵ کتاب کار: Najaf (Iraq), Paris (France), London (England), Barcelona (Spain), Shanghai (China), Sao Paulo (Brazil)."
+              ]
+            },
+            {
+              "heading": "Workbook Writing (WB pp. 5–7)",
+              "pageNumber": "5–7",
+              "body": "در صفحات نوشتاری کتاب کار، تطبیق شهر با کشور، نوشتن مسیر سفر با حروف بزرگ انگلیسی، شناسایی کشور از روی نمادهای فرهنگی (فرش ایران، برج ایفل فرانسه، قهوه برزیل، برج پیزای ایتالیا، دیوار چین) و نوشتن ملیت مشاهیر تاریخ (ایرانی، پاکستانی، فرانسوی، آلمانی، انگلیسی) تمرین می‌شود.",
+              "note": "اسامی مشاهیر در تمرین ۸ کتاب کار: امیرکبیر (Iranian)، اقبال لاهوری (Pakistani)، لویی پاستور (French)، ابوریحان بیرونی (Iranian)، رابرت کخ (German)، ایزاک نیوتن (British / English)."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "en8_l1_wb_e1",
+              "type": "mcq",
+              "prompt": "شهر Barcelona در کدام کشور قرار دارد؟",
+              "options": [
+                "France",
+                "Spain",
+                "Italy",
+                "China"
+              ],
+              "acceptedAnswers": [
+                "Spain"
+              ],
+              "ansIndex": 1,
+              "hint": "در تمرین ۵ کتاب کار آمده است.",
+              "solutionSteps": [
+                "Barcelona یکی از شهرهای معروف کشور Spain (اسپانیا) است."
+              ],
+              "explain": "Barcelona در کشور Spain واقع شده است."
+            },
+            {
+              "id": "en8_l1_wb_e2",
+              "type": "fill",
+              "prompt": "ملیت دانشمند مشهور Isaac Newton را به انگلیسی بنویسید:",
+              "acceptedAnswers": [
+                "British",
+                "English",
+                "british",
+                "english"
+              ],
+              "hint": "اهل انگلستان است.",
+              "solutionSteps": [
+                "نیوتن اهل انگلستان است پس British یا English پذیرفته می‌شود."
+              ],
+              "explain": "ملیت ایزاک نیوتن British / English است."
+            },
+            {
+              "id": "en8_l1_wb_e3",
+              "type": "mcq",
+              "prompt": "کدام نماد معرف کشور Italy است؟",
+              "options": [
+                "دیوار بزرگ",
+                "برج ایفل",
+                "برج کج پیزا",
+                "فرش دستباف"
+              ],
+              "acceptedAnswers": [
+                "برج کج پیزا"
+              ],
+              "ansIndex": 2,
+              "hint": "تمرین ۷ کتاب کار صفحه ۶ را مرور کنید.",
+              "solutionSteps": [
+                "برج پیزا (Leaning Tower of Pisa) در ایتالیا، برج ایفل در فرانسه، دیوار بزرگ در چین و فرش در ایران قرار دارند."
+              ],
+              "explain": "برج پیزا نماد معروف کشور ایتالیا است."
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Where ______ your cousins from?",
+          "opts": [
+            "is",
+            "am",
+            "are",
+            "be"
+          ],
+          "ans": 2,
+          "explain": "فاعل جمع (cousins) فعل are می‌گیرد.",
+          "lessonRef": "en8_l1_sb"
+        },
+        {
+          "q": "He is from Japan. He is ______.",
+          "opts": [
+            "Japanese",
+            "Japanian",
+            "Japenese",
+            "Asiany"
+          ],
+          "ans": 0,
+          "explain": "صفت ملیت کشور Japan برابر Japanese است.",
+          "lessonRef": "en8_l1_sb"
+        },
+        {
+          "q": "Which word has the \"ch\" sound?",
+          "opts": [
+            "shoes",
+            "fish",
+            "chair",
+            "Spanish"
+          ],
+          "ans": 2,
+          "explain": "chair با دونویسه ch و صدای /tʃ/ شروع می‌شود.",
+          "lessonRef": "en8_l1_sb"
+        },
+        {
+          "q": "Shanghai is a big city in ______.",
+          "opts": [
+            "Brazil",
+            "China",
+            "France",
+            "Iraq"
+          ],
+          "ans": 1,
+          "explain": "شانگهای در کشور چین قرار دارد.",
+          "lessonRef": "en8_l1_wb"
+        },
+        {
+          "q": "Louis Pasteur was a ______ scientist.",
+          "opts": [
+            "German",
+            "French",
+            "Iranian",
+            "Spanish"
+          ],
+          "ans": 1,
+          "explain": "لویی پاستور دانشمند فرانسوی (French) بود.",
+          "lessonRef": "en8_l1_wb"
+        },
+        {
+          "q": "Are you from England? — No, ______.",
+          "opts": [
+            "I aren’t",
+            "I’m not",
+            "he isn’t",
+            "we isn’t"
+          ],
+          "ans": 1,
+          "explain": "پاسخ کوتاه منفی برای you مفرد، No, I’m not است.",
+          "lessonRef": "en8_l1_sb"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "short": "Lesson 2",
+      "title": "Lesson 2: My Week (هفته من)",
+      "lessons": [
+        {
+          "id": "en8_l2_sb",
+          "title": "مکالمه، فعالیت‌های روزانه و زمان (Student Book pp. 18–23)",
+          "summary": "پرسش و پاسخ درباره کارهای روزمره در طول هفته، نام روزهای هفته، بخش‌های شبانه‌روز، a.m./p.m. و تلفظ st, ee, ay.",
+          "prerequisite": "آشنایی با فعل‌های ساده روزمره و ساختار جمله حال ساده.",
+          "sections": [
+            {
+              "heading": "Talking about Daily Activities & Time Expressions",
+              "pageNumber": "18–20",
+              "body": "برای پرسیدن درباره برنامه هفتگی از پرسش‌های «What do you do ...?» و «When / What days do you ...?» استفاده می‌کنیم.",
+              "bullets": [
+                "روزهای کاری هفته (Weekdays): Saturday, Sunday, Monday, Tuesday, Wednesday.",
+                "آخر هفته در ایران (The Weekend): Thursday, Friday.",
+                "حرف اضافه in برای بخش‌های روز: in the morning, in the afternoon, in the evening.",
+                "حرف اضافه on برای نام روزها: on Monday mornings, on Friday afternoons, on weekdays, on the weekend.",
+                "مفهوم a.m. (قبل از ظهر: بامداد تا ۱۲ ظهر) و p.m. (بعد از ظهر تا ۱۲ شب)."
+              ],
+              "bookExcerpt": {
+                "sectionLabel": "Time Patterns (مطابق صفحات ۱۹–۲۰ کتاب درسی)",
+                "bookPageLabel": "Student Book pp. 19–20",
+                "tableHeaders": [
+                  "پرسش (Question)",
+                  "نمونه پاسخ (Answer)"
+                ],
+                "tableRows": [
+                  [
+                    "What do you do in the mornings?",
+                    "I go to school."
+                  ],
+                  [
+                    "What do you do on Friday evenings?",
+                    "I visit my relatives."
+                  ],
+                  [
+                    "When do you study English?",
+                    "On Monday afternoons."
+                  ],
+                  [
+                    "What days do you go shopping?",
+                    "Every Wednesday afternoon."
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "Spelling & Pronunciation (st, ee, ay)",
+              "pageNumber": "21–23",
+              "body": "در انگلیسی واژه‌هایی که با st شروع می‌شوند (مثل study, stay, sport, student) بدون صدای /e/ در ابتدا تلفظ می‌شوند. همچنین ترکیب ee صدای /iː/ (week, weekend) و ay صدای /eɪ/ (day, stay, Monday) تولید می‌کند."
+            }
+          ],
+          "vocab": [
+            {
+              "word": "weekdays",
+              "ipa": "/ˈwiːkdeɪz/",
+              "meaningFa": "روزهای کاری هفته",
+              "example": "I go to school on weekdays."
+            },
+            {
+              "word": "weekend",
+              "ipa": "/ˌwiːkˈend/",
+              "meaningFa": "آخر هفته (پنج‌شنبه و جمعه)",
+              "example": "We relax on the weekend."
+            },
+            {
+              "word": "morning",
+              "ipa": "/ˈmɔːrnɪŋ/",
+              "meaningFa": "صبح",
+              "example": "I study in the morning."
+            },
+            {
+              "word": "afternoon",
+              "ipa": "/ˌæftərˈnuːn/",
+              "meaningFa": "بعدازظهر",
+              "example": "They play sports in the afternoon."
+            },
+            {
+              "word": "evening",
+              "ipa": "/ˈiːvnɪŋ/",
+              "meaningFa": "غروب / سر شب",
+              "example": "We watch TV in the evening."
+            },
+            {
+              "word": "visit relatives",
+              "ipa": "/ˈvɪzɪt ˈrelətɪvz/",
+              "meaningFa": "دیدن اقوام / صله رحم",
+              "example": "We visit relatives on Fridays."
+            },
+            {
+              "word": "go shopping",
+              "ipa": "/ɡoʊ ˈʃɒpɪŋ/",
+              "meaningFa": "به خرید رفتن",
+              "example": "She goes shopping on Tuesdays."
+            },
+            {
+              "word": "go to the gym",
+              "ipa": "/ɡoʊ tə ðə dʒɪm/",
+              "meaningFa": "به باشگاه ورزشی رفتن",
+              "example": "I go to the gym every Sunday."
+            }
+          ],
+          "dialogue": {
+            "title": "مکالمه تمرینی هم‌موضوع با درس ۲: هماهنگی برای کمک درسی",
+            "bookPageRef": 18,
+            "lines": [
+              {
+                "speaker": "Teacher",
+                "en": "What do you do on Thursday mornings, Zahra?",
+                "fa": "پنج‌شنبه‌ها صبح چکار می‌کنی زهرا؟"
+              },
+              {
+                "speaker": "Zahra",
+                "en": "I usually stay home and review my lessons.",
+                "fa": "معمولاً در خانه می‌مانم و درس‌هایم را مرور می‌کنم."
+              },
+              {
+                "speaker": "Teacher",
+                "en": "Can you help Mina with her English homework?",
+                "fa": "آیا می‌توانی در تکالیف انگلیسی به مینا کمک کنی؟"
+              },
+              {
+                "speaker": "Zahra",
+                "en": "Sure! When can we start?",
+                "fa": "حتماً! کی می‌توانیم شروع کنیم؟"
+              },
+              {
+                "speaker": "Teacher",
+                "en": "How about this Tuesday afternoon at the library?",
+                "fa": "این سه‌شنبه بعدازظهر در کتابخانه چطور است؟"
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "id": "en8_l2_e1",
+              "type": "mcq",
+              "prompt": "We watch TV ______ the evenings.",
+              "options": [
+                "on",
+                "in",
+                "at",
+                "to"
+              ],
+              "acceptedAnswers": [
+                "in"
+              ],
+              "ansIndex": 1,
+              "hint": "برای بخش‌های شبانه‌روز (morning/afternoon/evening) از کدام حرف اضافه استفاده می‌کنیم؟",
+              "solutionSteps": [
+                "همراه با the morning / the afternoon / the evening از حرف اضافه in استفاده می‌شود."
+              ],
+              "explain": "in the evenings ترکیب صحیح زمانی است.",
+              "variants": [
+                {
+                  "prompt": "I go to the library ______ Sunday afternoons.",
+                  "options": [
+                    "in",
+                    "on",
+                    "at",
+                    "by"
+                  ],
+                  "acceptedAnswers": [
+                    "on"
+                  ],
+                  "ansIndex": 1,
+                  "hint": "وقتی نام روز هفته بیاید، حرف اضافه تغییر می‌کند.",
+                  "explain": "چون نام روز (Sunday) آمده، حرف اضافه on صحیح است."
+                }
+              ]
+            },
+            {
+              "id": "en8_l2_e2",
+              "type": "fill",
+              "prompt": "نام انگلیسی روز «چهارشنبه» را بنویسید:",
+              "acceptedAnswers": [
+                "Wednesday",
+                "wednesday"
+              ],
+              "hint": "با W شروع می‌شود و حرف d وسط آن خوانده نمی‌شود.",
+              "solutionSteps": [
+                "Saturday, Sunday, Monday, Tuesday, Wednesday."
+              ],
+              "explain": "Wednesday به معنای چهارشنبه است.",
+              "variants": [
+                {
+                  "prompt": "نام انگلیسی روز «پنج‌شنبه» را بنویسید:",
+                  "acceptedAnswers": [
+                    "Thursday",
+                    "thursday"
+                  ],
+                  "hint": "با Th شروع می‌شود.",
+                  "explain": "Thursday به معنای پنج‌شنبه است."
+                }
+              ]
+            },
+            {
+              "id": "en8_l2_e3",
+              "type": "mcq",
+              "prompt": "ساعت 3:30 بعدازظهر با کدام نشانه زمانی نمایش داده می‌شود؟",
+              "options": [
+                "a.m.",
+                "p.m.",
+                "midnight",
+                "noon"
+              ],
+              "acceptedAnswers": [
+                "p.m."
+              ],
+              "ansIndex": 1,
+              "hint": "بعد از ظهر تا نیمه‌شب با p.m. نشان داده می‌شود.",
+              "solutionSteps": [
+                "در انگلیسی: a.m. = morning (قبل از ۱۲ ظهر) · p.m. = afternoon/evening (بعد از ۱۲ ظهر)."
+              ],
+              "explain": "برای ساعات بعدازظهر از p.m. استفاده می‌شود."
+            }
+          ]
+        },
+        {
+          "id": "en8_l2_wb",
+          "title": "تمرین‌های خواندن و نوشتن (Workbook pp. 8–11)",
+          "summary": "مرور برنامه هفتگی، عبارات ترکیبی صبح/بعدازظهر/غروب/شب، کاربرد a.m./p.m. و جمله‌سازی درباره فعالیت‌های هفتگی.",
+          "prerequisite": "آشنایی با روزهای هفته و عبارات زمانی درس ۲.",
+          "sections": [
+            {
+              "heading": "Workbook Skills (WB pp. 8–11)",
+              "pageNumber": "8–11",
+              "body": "کتاب کار درس ۲ بر تفکیک فعالیت‌های روزهای هفته و آخر هفته، ترجمه عبارت‌های کاربردی زمانی (morning prayers, afternoon paper, evening class, night shift)، برنامه‌ریزی ساعتی با a.m./p.m. و نوشتن جمله‌های کامل درباره برنامه هفتگی خود تمرکز دارد.",
+              "bullets": [
+                "به مدرسه رفتن: go to school · در خانه ماندن: stay home.",
+                "به خرید رفتن: go shopping · به کتابخانه رفتن: go to the library.",
+                "هر بعدازظهر: every afternoon · شنبه‌ها صبح: on Saturday mornings."
+              ]
+            }
+          ],
+          "exercises": [
+            {
+              "id": "en8_l2_wb_e1",
+              "type": "mcq",
+              "prompt": "معادل انگلیسی عبارت «در خانه ماندن و استراحت کردن» کدام است؟",
+              "options": [
+                "go to the gym",
+                "stay home and relax",
+                "visit relatives",
+                "go shopping"
+              ],
+              "acceptedAnswers": [
+                "stay home and relax"
+              ],
+              "ansIndex": 1,
+              "hint": "فعل stay یعنی ماندن.",
+              "solutionSteps": [
+                "stay home = در خانه ماندن · relax = استراحت کردن."
+              ],
+              "explain": "stay home and relax معادل دقیق است."
+            },
+            {
+              "id": "en8_l2_wb_e2",
+              "type": "fill",
+              "prompt": "معادل انگلیسی «هر روز صبح» چیست؟",
+              "acceptedAnswers": [
+                "every morning",
+                "Every morning"
+              ],
+              "hint": "دو کلمه: every + ...",
+              "solutionSteps": [
+                "every یعنی هر، و morning یعنی صبح."
+              ],
+              "explain": "every morning به معنای هر روز صبح است."
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "q": "______ do you study English? — On Mondays.",
+          "opts": [
+            "Where",
+            "What",
+            "When",
+            "Who"
+          ],
+          "ans": 2,
+          "explain": "برای پرسیدن زمان از When استفاده می‌شود.",
+          "lessonRef": "en8_l2_sb"
+        },
+        {
+          "q": "In Iran, Thursday and Friday are ______.",
+          "opts": [
+            "weekdays",
+            "the weekend",
+            "mornings",
+            "midnight"
+          ],
+          "ans": 1,
+          "explain": "در تقویم ایران پنج‌شنبه و جمعه آخر هفته هستند.",
+          "lessonRef": "en8_l2_sb"
+        },
+        {
+          "q": "7:30 in the morning is 7:30 ______.",
+          "opts": [
+            "p.m.",
+            "a.m.",
+            "noon",
+            "night"
+          ],
+          "ans": 1,
+          "explain": "ساعات صبح با a.m. مشخص می‌شوند.",
+          "lessonRef": "en8_l2_sb"
+        },
+        {
+          "q": "Which word starts with the \"st\" blend without an /e/ sound?",
+          "opts": [
+            "stay",
+            "chair",
+            "shoe",
+            "day"
+          ],
+          "ans": 0,
+          "explain": "در study و stay صدای /e/ در ابتدا تلفظ نمی‌شود.",
+          "lessonRef": "en8_l2_sb"
+        },
+        {
+          "q": "I go to the library ______ Tuesdays.",
+          "opts": [
+            "in",
+            "on",
+            "at",
+            "of"
+          ],
+          "ans": 1,
+          "explain": "قبل از نام روز هفته حرف اضافه on می‌آید.",
+          "lessonRef": "en8_l2_sb"
+        },
+        {
+          "q": "What does \"evening class\" mean?",
+          "opts": [
+            "شیفت شب",
+            "کلاس عصر/غروب",
+            "روزنامه بعدازظهر",
+            "نماز صبح"
+          ],
+          "ans": 1,
+          "explain": "evening یعنی غروب/عصر و class یعنی کلاس.",
+          "lessonRef": "en8_l2_wb"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "short": "Review 1",
+      "title": "Review 1: Lessons 1–2 (مرور درس‌های ۱ و ۲)",
+      "lessons": [
+        {
+          "id": "en8_rev1",
+          "title": "خودارزیابی و مرور جامع درس‌های ۱ و ۲ (SB pp. 24–25)",
+          "summary": "مرور الگوهای پرسش و پاسخ درباره ملیت، فعالیت‌های هفتگی، نوشتن ۵ کشور/ملیت، روزهای هفته و تلفظ‌های ch, sh, fr, sp, br, st, ee, ay.",
+          "sections": [
+            {
+              "heading": "Check Your Progress (Lessons 1–2)",
+              "pageNumber": "24–25",
+              "body": "مطمئن شوید که می‌توانید موارد زیر را بدون مکث بگویید و بنویسید:",
+              "bullets": [
+                "گفتن و پرسیدن ملیت: I’m ... / I am from ... / Where are ...? / Are you ...?",
+                "گفتن و پرسیدن برنامه هفته: I ... in the ... / I ... on ... / What do you ...? / When do you ...?",
+                "دیکته حداقل ۵ کشور و ملیت و هر ۷ روز هفته به ترتیب.",
+                "ارائه یک نمونه واژه برای هر ترکیب: ch, sh, fr, sp, br, st, ee, ay."
+              ]
+            }
+          ],
+          "exercises": [
+            {
+              "id": "en8_r1_e1",
+              "type": "mcq",
+              "prompt": "Which sentence is grammatically correct?",
+              "options": [
+                "I am from Iranian.",
+                "She is from France.",
+                "They are on the morning.",
+                "We study in Fridays."
+              ],
+              "acceptedAnswers": [
+                "She is from France."
+              ],
+              "ansIndex": 1,
+              "hint": "بعد از from نام کشور می‌آید، و before بخش‌های روز از in استفاده می‌شود.",
+              "solutionSteps": [
+                "گزینه دوم هم نام کشور بعد از from و هم فعل is برای فاعل she را درست آورده است."
+              ],
+              "explain": "She is from France کاملاً صحیح است."
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Are you from Brazil? — Yes, I’m ______.",
+          "opts": [
+            "Brazil",
+            "Brazilian",
+            "Spain",
+            "Britain"
+          ],
+          "ans": 1,
+          "explain": "ملیت برزیل Brazilian است.",
+          "lessonRef": "en8_rev1"
+        },
+        {
+          "q": "Which word has the \"ay\" sound /eɪ/?",
+          "opts": [
+            "week",
+            "day",
+            "chair",
+            "fish"
+          ],
+          "ans": 1,
+          "explain": "day و stay دارای صدای /eɪ/ هستند.",
+          "lessonRef": "en8_rev1"
+        },
+        {
+          "q": "When do you visit relatives? — ______ Fridays.",
+          "opts": [
+            "In",
+            "At",
+            "On",
+            "To"
+          ],
+          "ans": 2,
+          "explain": "برای نام روزها حرف اضافه on به کار می‌رود.",
+          "lessonRef": "en8_rev1"
+        },
+        {
+          "q": "Which word contains \"sh\"?",
+          "opts": [
+            "Spanish",
+            "France",
+            "China",
+            "Monday"
+          ],
+          "ans": 0,
+          "explain": "Spanish به sh ختم می‌شود.",
+          "lessonRef": "en8_rev1"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "short": "Lesson 3",
+      "title": "Lesson 3: My Abilities (توانایی‌های من)",
+      "lessons": [
+        {
+          "id": "en8_l3_sb",
+          "title": "مکالمه، ساختارهای توانایی و تلفظ (Student Book pp. 26–33)",
+          "summary": "بیان و پرسش درباره توانایی‌ها با ساختارهای be good at + V-ing و can + V، پرسش با Who و تلفظ oo, ll, pl, sw.",
+          "prerequisite": "آشنایی با فعل‌های رایج ورزشی و هنری و شکل پایه افعال.",
+          "sections": [
+            {
+              "heading": "Practice 1–3 · Talking about Abilities",
+              "pageNumber": "26–28",
+              "body": "دو الگوی اصلی برای بیان توانایی در درس ۳ آموزش داده می‌شود:",
+              "bullets": [
+                "الگوی ۱ (be good at): Are you good at drawing? → Yes, I am. / No, I’m not. (فعل بعد از at همیشه ing می‌گیرد).",
+                "الگوی ۲ (can / can’t): Can he ride a bicycle? → Yes, he can. / No, he can’t. (فعل بعد از can ساده می‌آید).",
+                "الگوی ۳ (پرسش با Who): Who can play tennis? → Ali can. / Who is good at telling stories? → Me."
+              ],
+              "bookExcerpt": {
+                "sectionLabel": "تفاوت ساختاری be good at و can",
+                "bookPageLabel": "Student Book p. 27",
+                "tableHeaders": [
+                  "با can (فعل ساده)",
+                  "با good at (فعل + ing)",
+                  "معنی"
+                ],
+                "tableRows": [
+                  [
+                    "I can draw.",
+                    "I am good at drawing.",
+                    "نقاشی کشیدن"
+                  ],
+                  [
+                    "She can cook.",
+                    "She is good at cooking.",
+                    "آشپزی کردن"
+                  ],
+                  [
+                    "He can swim.",
+                    "He is good at swimming.",
+                    "شنا کردن"
+                  ],
+                  [
+                    "They can play football.",
+                    "They are good at playing football.",
+                    "فوتبال بازی کردن"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "Spelling & Pronunciation (oo, ll, pl, sw)",
+              "pageNumber": "29–33",
+              "body": "ترکیب oo دو تلفظ اصلی دارد: صدای کوتاه /ʊ/ در football, book, cook و صدای بلند /uː/ در afternoon, too, school. همچنین بین حروف ترکیب pl (play) و sw (swim, swimming) هیچ صدای مصوت اضافه /e/ تلفظ نکنید."
+            }
+          ],
+          "vocab": [
+            {
+              "word": "draw",
+              "ipa": "/drɔː/",
+              "meaningFa": "نقاشی/طراحی کردن",
+              "example": "Are you good at drawing?"
+            },
+            {
+              "word": "take photos",
+              "ipa": "/teɪk ˈfoʊtoʊz/",
+              "meaningFa": "عکس گرفتن",
+              "example": "She can take good photos."
+            },
+            {
+              "word": "search the Web",
+              "ipa": "/sɜːrtʃ ðə web/",
+              "meaningFa": "جستجو در اینترنت",
+              "example": "I can search the Web quickly."
+            },
+            {
+              "word": "ride a bicycle",
+              "ipa": "/raɪd ə ˈbaɪsɪkl/",
+              "meaningFa": "دوچرخه‌سواری کردن",
+              "example": "He can ride a bicycle well."
+            },
+            {
+              "word": "do a puzzle",
+              "ipa": "/duː ə ˈpʌzl/",
+              "meaningFa": "جدول/پازل حل کردن",
+              "example": "Can your brother do a puzzle?"
+            },
+            {
+              "word": "make a cake",
+              "ipa": "/meɪk ə keɪk/",
+              "meaningFa": "کیک درست کردن",
+              "example": "My mom is good at making a cake."
+            },
+            {
+              "word": "swim",
+              "ipa": "/swɪm/",
+              "meaningFa": "شنا کردن",
+              "example": "They are good at swimming."
+            },
+            {
+              "word": "tell a story",
+              "ipa": "/tel ə ˈstɔːri/",
+              "meaningFa": "داستان تعریف کردن",
+              "example": "Who is good at telling stories?"
+            }
+          ],
+          "dialogue": {
+            "title": "مکالمه تمرینی هم‌موضوع با درس ۳: صحبت درباره مهارت‌های هنری",
+            "bookPageRef": 26,
+            "lines": [
+              {
+                "speaker": "Sara",
+                "en": "Your photos of nature are amazing! Can you draw, too?",
+                "fa": "عکس‌هایت از طبیعت عالی هستند! می‌توانی نقاشی هم بکشی؟"
+              },
+              {
+                "speaker": "Nima",
+                "en": "Thanks! No, I’m not good at drawing, but I can play ping-pong well.",
+                "fa": "ممنون! نه، در نقاشی خوب نیستم، اما می‌توانم خوب پینگ‌پنگ بازی کنم."
+              },
+              {
+                "speaker": "Sara",
+                "en": "Really? I can’t play ping-pong today, maybe on Thursday afternoon?",
+                "fa": "واقعاً؟ امروز نمی‌توانم بازی کنم، پنج‌شنبه بعدازظهر چطور است؟"
+              },
+              {
+                "speaker": "Nima",
+                "en": "Great idea! Bring your camera too so we can take photos.",
+                "fa": "فکر عالی‌ای است! دوربینت را هم بیاور تا عکس بگیریم."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "id": "en8_l3_e1",
+              "type": "mcq",
+              "prompt": "My sister is very good at ______ photos.",
+              "options": [
+                "take",
+                "takes",
+                "taking",
+                "took"
+              ],
+              "acceptedAnswers": [
+                "taking"
+              ],
+              "ansIndex": 2,
+              "hint": "بعد از حرف اضافه at چه شکلی از فعل می‌آید؟",
+              "solutionSteps": [
+                "ساختار: be good at + Verb-ing."
+              ],
+              "explain": "بعد از good at باید فعل با ing (taking) به کار رود.",
+              "variants": [
+                {
+                  "prompt": "Can your little brother ______ a bicycle?",
+                  "options": [
+                    "riding",
+                    "ride",
+                    "rides",
+                    "rode"
+                  ],
+                  "acceptedAnswers": [
+                    "ride"
+                  ],
+                  "ansIndex": 1,
+                  "hint": "بعد از can شکل ساده فعل می‌آید.",
+                  "explain": "بعد از can همیشه فعل ساده (ride) می‌آید."
+                }
+              ]
+            },
+            {
+              "id": "en8_l3_e2",
+              "type": "mcq",
+              "prompt": "در کدام واژه ترکیب «oo» صدای کوتاه /ʊ/ دارد؟",
+              "options": [
+                "afternoon",
+                "school",
+                "football",
+                "too"
+              ],
+              "acceptedAnswers": [
+                "football"
+              ],
+              "ansIndex": 2,
+              "hint": "در صفحه ۲۹ کتاب درسی با afternoon مقایسه شده است.",
+              "solutionSteps": [
+                "football صدای کوتاه /ʊ/ و afternoon صدای بلند /uː/ دارد."
+              ],
+              "explain": "oo در football کوتاه و در afternoon بلند تلفظ می‌شود."
+            },
+            {
+              "id": "en8_l3_e3",
+              "type": "fill",
+              "prompt": "کلمه پرسشی مناسب برای جای خالی را بنویسید: ______ can work with a computer? — All students can.",
+              "acceptedAnswers": [
+                "Who",
+                "who"
+              ],
+              "hint": "پاسخ یک شخص یا گروهی از افراد است.",
+              "solutionSteps": [
+                "برای پرسیدن اینکه چه کسی توانایی انجام کاری را دارد از Who استفاده می‌کنیم."
+              ],
+              "explain": "Who یعنی چه کسی."
+            }
+          ]
+        },
+        {
+          "id": "en8_l3_wb",
+          "title": "تمرین‌های خواندن و نوشتن (Workbook pp. 12–18)",
+          "summary": "شناسایی توانایی‌های هم‌کلاسی‌ها و مشاغل مختلف، توصیف تصویر با He/She/They is/are good at ... و مهارت‌های رایانه‌ای و زبانی.",
+          "prerequisite": "تفاوت good at + V-ing و can + V.",
+          "sections": [
+            {
+              "heading": "Workbook Skills (WB pp. 12–18)",
+              "pageNumber": "12–18",
+              "body": "کتاب کار درس ۳ شامل دسته‌بندی توانایی‌های شغلی (housewife, journalist, sportsman)، پرسش‌نامه خودارزیابی مهارت‌ها، توصیف تصاویر با «He/She is good at ...» و نوشتن جمله درباره مهارت‌های کار با رایانه و زبان انگلیسی است.",
+              "note": "هنگام توصیف تصاویر دقت کنید اگر فاعل جمع باشد (They) باید از are و اگر مفرد باشد (He/She) از is استفاده شود."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "en8_l3_wb_e1",
+              "type": "mcq",
+              "prompt": "کدام مهارت بیشتر مربوط به شغل journalist (روزنامه‌نگار) است؟",
+              "options": [
+                "write for a newspaper",
+                "make a cake",
+                "play football",
+                "cook food"
+              ],
+              "acceptedAnswers": [
+                "write for a newspaper"
+              ],
+              "ansIndex": 0,
+              "hint": "تمرین ۳ صفحه ۱۴ کتاب کار را به یاد بیاورید.",
+              "solutionSteps": [
+                "روزنامه‌نگار برای روزنامه می‌نویسد و گزارش تهیه می‌کند."
+              ],
+              "explain": "write for a newspaper یعنی نوشتن برای روزنامه."
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Are you good at ______ chess?",
+          "opts": [
+            "play",
+            "playing",
+            "plays",
+            "played"
+          ],
+          "ans": 1,
+          "explain": "بعد از good at فعل با ing می‌آید.",
+          "lessonRef": "en8_l3_sb"
+        },
+        {
+          "q": "Can she swim? — No, she ______.",
+          "opts": [
+            "isn’t",
+            "doesn’t",
+            "can’t",
+            "aren’t"
+          ],
+          "ans": 2,
+          "explain": "پاسخ کوتاه به سؤال با can، با can/can’t داده می‌شود.",
+          "lessonRef": "en8_l3_sb"
+        },
+        {
+          "q": "______ can speak English well? — Parham can.",
+          "opts": [
+            "Where",
+            "When",
+            "Who",
+            "What"
+          ],
+          "ans": 2,
+          "explain": "برای پرسیدن شخص از Who استفاده می‌کنیم.",
+          "lessonRef": "en8_l3_sb"
+        },
+        {
+          "q": "In which word does \"oo\" sound LONG /uː/?",
+          "opts": [
+            "football",
+            "book",
+            "cook",
+            "afternoon"
+          ],
+          "ans": 3,
+          "explain": "oo در afternoon صدای بلند /uː/ دارد.",
+          "lessonRef": "en8_l3_sb"
+        },
+        {
+          "q": "They can ______ a puzzle very fast.",
+          "opts": [
+            "do",
+            "make",
+            "ride",
+            "go"
+          ],
+          "ans": 0,
+          "explain": "فعل همراه puzzle برابر do است (do a puzzle).",
+          "lessonRef": "en8_l3_sb"
+        },
+        {
+          "q": "My father is good at ______ a horse.",
+          "opts": [
+            "ride",
+            "riding",
+            "play",
+            "playing"
+          ],
+          "ans": 1,
+          "explain": "اسب‌سواری: ride a horse → بعد از good at: riding.",
+          "lessonRef": "en8_l3_wb"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "short": "Lesson 4",
+      "title": "Lesson 4: My Health (سلامت من)",
+      "lessons": [
+        {
+          "id": "en8_l4_sb",
+          "title": "مکالمه، مشکلات سلامتی و توصیه پزشکی (Student Book pp. 34–39)",
+          "summary": "پرسش و پاسخ درباره بیماری‌ها و دردها، دادن توصیه درمانی با should و Why don’t you و تلفظ ch (/k/) در ache و ea (/e/) در health.",
+          "prerequisite": "آشنایی با افعال ساده و کاربرد have / has.",
+          "sections": [
+            {
+              "heading": "Practice 1–2 · Health Problems & Advice",
+              "pageNumber": "34–36",
+              "body": "برای جویا شدن از حال دیگران و دادن توصیه بهداشتی از الگوهای کاربردی زیر استفاده می‌کنیم:",
+              "bullets": [
+                "پرسش از وضعیت: Are you OK? / Is she all right? / What’s wrong? / What’s the matter? / What’s the problem?",
+                "بیان مشکل: I have a headache / a toothache / a backache / a sore throat / a running nose / a cold / the flu / sore eyes.",
+                "دادن توصیه: You should rest. / You should see a doctor. / Why don’t you go to the dentist? / Get some rest.",
+                "توجه: بعد از should و Why don’t you همیشه شکل ساده فعل می‌آید."
+              ],
+              "bookExcerpt": {
+                "sectionLabel": "نام بیماری‌ها و توصیه مناسب",
+                "bookPageLabel": "Student Book pp. 35–36",
+                "tableHeaders": [
+                  "مشکل سلامتی",
+                  "معنی فارسی",
+                  "توصیه مناسب"
+                ],
+                "tableRows": [
+                  [
+                    "headache",
+                    "سردرد",
+                    "Get some rest."
+                  ],
+                  [
+                    "toothache",
+                    "دندان‌درد",
+                    "Go to the dentist."
+                  ],
+                  [
+                    "sore throat",
+                    "گلودرد",
+                    "You should see a doctor."
+                  ],
+                  [
+                    "backache",
+                    "کمردرد",
+                    "You should rest."
+                  ],
+                  [
+                    "running nose",
+                    "آبریزش بینی",
+                    "Drink hot tea / see a doctor."
+                  ],
+                  [
+                    "the flu",
+                    "آنفلوآنزا",
+                    "Stay home and rest."
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "Spelling & Pronunciation (ch & ea)",
+              "pageNumber": "36–39",
+              "body": "پسوند -ache (به معنای درد) به‌صورت /eɪk/ تلفظ می‌شود؛ بنابراین ch در headache, toothache, backache, earache, stomachache صدای /k/ می‌دهد. همچنین ترکیب ea در واژه‌های headache و health صدای کوتاه /e/ دارد."
+            }
+          ],
+          "vocab": [
+            {
+              "word": "headache",
+              "ipa": "/ˈhedeɪk/",
+              "meaningFa": "سردرد",
+              "example": "I have a bad headache."
+            },
+            {
+              "word": "toothache",
+              "ipa": "/ˈtuːθeɪk/",
+              "meaningFa": "دندان‌درد",
+              "example": "You should go to the dentist for a toothache."
+            },
+            {
+              "word": "sore throat",
+              "ipa": "/sɔːr θroʊt/",
+              "meaningFa": "گلودرد",
+              "example": "She has a sore throat."
+            },
+            {
+              "word": "backache",
+              "ipa": "/ˈbækeɪk/",
+              "meaningFa": "کمردرد",
+              "example": "He has a backache today."
+            },
+            {
+              "word": "stomachache",
+              "ipa": "/ˈstʌməkeɪk/",
+              "meaningFa": "دل‌درد / معده‌درد",
+              "example": "Don’t eat fast food if you have a stomachache."
+            },
+            {
+              "word": "running nose",
+              "ipa": "/ˈrʌnɪŋ noʊz/",
+              "meaningFa": "آبریزش بینی",
+              "example": "He has a cold and a running nose."
+            },
+            {
+              "word": "fever / temperature",
+              "ipa": "/ˈfiːvər/",
+              "meaningFa": "تب",
+              "example": "The patient has a high fever."
+            },
+            {
+              "word": "drugstore",
+              "ipa": "/ˈdrʌɡstɔːr/",
+              "meaningFa": "داروخانه",
+              "example": "Let’s go to the drugstore."
+            }
+          ],
+          "dialogue": {
+            "title": "مکالمه تمرینی هم‌موضوع با درس ۴: احوالپرسی در مدرسه",
+            "bookPageRef": 34,
+            "lines": [
+              {
+                "speaker": "Teacher",
+                "en": "What’s the matter, Ali? You don’t look well.",
+                "fa": "موضوع چیست علی؟ حال خوبی به نظر نمی‌رسی."
+              },
+              {
+                "speaker": "Ali",
+                "en": "I have a sore throat and a headache.",
+                "fa": "گلودرد و سردرد دارم."
+              },
+              {
+                "speaker": "Teacher",
+                "en": "Why don’t you go home and get some rest?",
+                "fa": "چرا به خانه نمی‌روی و کمی استراحت نمی‌کنی؟"
+              },
+              {
+                "speaker": "Ali",
+                "en": "Thank you. I should also see a doctor this afternoon.",
+                "fa": "متشکرم. امروز بعدازظهر هم باید به دکتر مراجعه کنم."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "id": "en8_l4_e1",
+              "type": "mcq",
+              "prompt": "A: I have a toothache.  B: Why don’t you go to the ______?",
+              "options": [
+                "dentist",
+                "park",
+                "library",
+                "stadium"
+              ],
+              "acceptedAnswers": [
+                "dentist"
+              ],
+              "ansIndex": 0,
+              "hint": "برای درمان دندان به چه پزشکی مراجعه می‌کنیم؟",
+              "solutionSteps": [
+                "toothache = دندان‌درد → dentist = دندان‌پزشک."
+              ],
+              "explain": "برای دندان‌درد باید به دندان‌پزشک (dentist) مراجعه کرد.",
+              "variants": [
+                {
+                  "prompt": "You should ______ some rest when you have the flu.",
+                  "options": [
+                    "getting",
+                    "get",
+                    "gets",
+                    "got"
+                  ],
+                  "acceptedAnswers": [
+                    "get"
+                  ],
+                  "ansIndex": 1,
+                  "hint": "بعد از should شکل ساده فعل می‌آید.",
+                  "explain": "You should get some rest جمله صحیح است."
+                }
+              ]
+            },
+            {
+              "id": "en8_l4_e2",
+              "type": "mcq",
+              "prompt": "ترکیب «ch» در پسوند «-ache» چگونه تلفظ می‌شود؟",
+              "options": [
+                "/tʃ/",
+                "/ʃ/",
+                "/k/",
+                "/s/"
+              ],
+              "acceptedAnswers": [
+                "/k/"
+              ],
+              "ansIndex": 2,
+              "hint": "واژه headache مانند «hed-eik» خوانده می‌شود.",
+              "solutionSteps": [
+                "در کلماتی مانند headache, toothache و backache، پسوند ache به صورت /eɪk/ تلفظ می‌شود."
+              ],
+              "explain": "ch در واژه ache صدای /k/ دارد."
+            },
+            {
+              "id": "en8_l4_e3",
+              "type": "fill",
+              "prompt": "معادل انگلیسی «سردرد» را بنویسید:",
+              "acceptedAnswers": [
+                "headache",
+                "Headache"
+              ],
+              "hint": "ترکیب head + ache.",
+              "solutionSteps": [
+                "head (سر) + ache (درد) = headache."
+              ],
+              "explain": "headache به معنای سردرد است."
+            }
+          ]
+        },
+        {
+          "id": "en8_l4_wb",
+          "title": "تمرین‌های خواندن و نوشتن (Workbook pp. 19–24)",
+          "summary": "مرور املای صحیح بیماری‌ها، غذاها و فعالیت‌های مفید در سرماخوردگی و آنفلوآنزا و جمله توصیه دادن.",
+          "prerequisite": "واژگان و الگوهای توصیه درمانی درس ۴.",
+          "sections": [
+            {
+              "heading": "Workbook Skills (WB pp. 19–24)",
+              "pageNumber": "19–24",
+              "body": "کتاب کار درس ۴ شامل تشخیص املای صحیح نام بیماری‌ها (backache, earache, the flu, headache)، جدول تغذیه و فعالیت‌های مفید (chicken soup, vitamin C, hot tea, rest, water)، ضرب‌المثل‌های سلامتی و نوشتن توصیه درمانی برای مشکلات مختلف است.",
+              "note": "معادل انگلیسی عبارت‌های رایج تمرین ۷ کتاب کار: سوزش چشم (sore eyes)، دل‌درد (stomachache)، دندان‌درد (toothache)، گلودرد (sore throat)، سرماخوردگی (a cold)."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "en8_l4_wb_e1",
+              "type": "mcq",
+              "prompt": "کدام مورد در هنگام سرماخوردگی و آنفلوآنزا توصیه مفیدی است؟",
+              "options": [
+                "eating hamburger",
+                "getting some rest",
+                "running in the cold",
+                "going to the gym"
+              ],
+              "acceptedAnswers": [
+                "getting some rest"
+              ],
+              "ansIndex": 1,
+              "hint": "تمرین ۲ صفحه ۲۰ کتاب کار را ببینید.",
+              "solutionSteps": [
+                "استراحت کردن، سوپ مرغ، ویتامین C و نوشیدن آب برای بهبود مفیدند."
+              ],
+              "explain": "getting some rest (استراحت کردن) به بهبود کمک می‌کند."
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "q": "What’s ______? — I have a backache.",
+          "opts": [
+            "old",
+            "wrong",
+            "well",
+            "fine"
+          ],
+          "ans": 1,
+          "explain": "What’s wrong? یکی از راه‌های پرسیدن مشکل سلامت است.",
+          "lessonRef": "en8_l4_sb"
+        },
+        {
+          "q": "She ______ see a doctor.",
+          "opts": [
+            "should",
+            "shoulds",
+            "should to",
+            "shoulding"
+          ],
+          "ans": 0,
+          "explain": "بعد از should بدون to، فعل ساده می‌آید.",
+          "lessonRef": "en8_l4_sb"
+        },
+        {
+          "q": "Which word means \"آبریزش بینی\"?",
+          "opts": [
+            "sore eyes",
+            "running nose",
+            "earache",
+            "cough"
+          ],
+          "ans": 1,
+          "explain": "running nose به معنای آبریزش بینی است.",
+          "lessonRef": "en8_l4_sb"
+        },
+        {
+          "q": "In \"headache\", the letters \"ea\" sound like ______.",
+          "opts": [
+            "/iː/",
+            "/e/",
+            "/aɪ/",
+            "/oʊ/"
+          ],
+          "ans": 1,
+          "explain": "ea در headache و health صدای کوتاه /e/ دارد.",
+          "lessonRef": "en8_l4_sb"
+        },
+        {
+          "q": "Where do you buy medicine?",
+          "opts": [
+            "drugstore",
+            "stadium",
+            "zoo",
+            "bridge"
+          ],
+          "ans": 0,
+          "explain": "drugstore به معنای داروخانه است.",
+          "lessonRef": "en8_l4_sb"
+        },
+        {
+          "q": "Why ______ you drink some hot tea?",
+          "opts": [
+            "do",
+            "don’t",
+            "isn’t",
+            "aren’t"
+          ],
+          "ans": 1,
+          "explain": "الگوی توصیه: Why don’t you + فعل ساده?",
+          "lessonRef": "en8_l4_sb"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "short": "Review 2",
+      "title": "Review 2: Lessons 3–4 (مرور درس‌های ۳ و ۴)",
+      "lessons": [
+        {
+          "id": "en8_rev2",
+          "title": "مرور جامع توانایی‌ها و سلامت (Student Book pp. 40–41)",
+          "summary": "جمع‌بندی و خودارزیابی مهارت‌های گفتاری، املا و تلفظ درس‌های ۳ و ۴ (My Abilities & My Health).",
+          "prerequisite": "مطالعه کامل درس ۳ (My Abilities) و درس ۴ (My Health).",
+          "sections": [
+            {
+              "heading": "Self-Check: Abilities (درس ۳)",
+              "pageNumber": "40",
+              "body": "بررسی کنید آیا می‌توانید درباره مهارت‌ها و توانایی‌های خود و دیگران به‌راحتی پرسش و پاسخ بسازید.",
+              "bullets": [
+                "توانایی با صفت: I’m good at painting / swimming / cooking. (فعل پس از at با ing می‌آید)",
+                "سؤال بله/خیر: Are you good at playing chess? · Can you speak English?",
+                "پرسیدن فاعل: Who can draw well? → Mina can.",
+                "توانایی با فعل کمکی: I can type fast. / She can’t ride a horse."
+              ],
+              "bookExcerpt": {
+                "sectionLabel": "تفاوت ساختاری can و good at",
+                "bookPageLabel": "Student Book pp. 40–41",
+                "tableHeaders": [
+                  "الگو",
+                  "شکل فعل بعدی",
+                  "نمونه درست"
+                ],
+                "tableRows": [
+                  [
+                    "can / can’t",
+                    "فعل ساده (Base form)",
+                    "I can swim well."
+                  ],
+                  [
+                    "be good at",
+                    "فعل با -ing (Gerund)",
+                    "I am good at swimming."
+                  ],
+                  [
+                    "Who can ...?",
+                    "فعل ساده",
+                    "Who can cook? — Ali can."
+                  ],
+                  [
+                    "Are you good at ...?",
+                    "فعل با -ing",
+                    "Are you good at drawing?"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "Self-Check: Health & Advice (درس ۴)",
+              "pageNumber": "40–41",
+              "body": "بررسی کنید آیا می‌توانید نام پنج مشکل سلامتی رایج را بنویسید و برای هر کدام توصیه مناسب بدهید.",
+              "bullets": [
+                "بیان مشکل: I have a headache / toothache / backache / sore throat / cold / the flu.",
+                "پرسیدن حال بیمار: Are you OK? / What’s wrong? / What’s the matter?",
+                "پیشنهاد با Why don’t you: Why don’t you drink warm tea? (فعل ساده)",
+                "توصیه با should: You should get some rest. / You should see a dentist.",
+                "تلفظ و املای کلیدی درس ۳ و ۴: oo (cook/book), ll (well/football), pl (play/plane), sw (swim/sweet), ch (ache/toothache), ea (head/health)."
+              ]
+            }
+          ],
+          "exercises": [
+            {
+              "id": "en8_rev2_e1",
+              "type": "mcq",
+              "prompt": "کدام جمله از نظر دستوری کاملاً درست است؟",
+              "options": [
+                "He is good at draw maps.",
+                "He can drawing maps.",
+                "He is good at drawing maps.",
+                "He good at draws maps."
+              ],
+              "acceptedAnswers": [
+                "He is good at drawing maps."
+              ],
+              "ansIndex": 2,
+              "hint": "بعد از good at همیشه فعل به شکل ing‌دار می‌آید و فعل be لازم است.",
+              "solutionSteps": [
+                "ساختار درست: Subject + am/is/are + good at + V-ing."
+              ],
+              "explain": "در جمله سوم هم فعل کمکی is وجود دارد و هم فعل با -ing آمده است."
+            },
+            {
+              "id": "en8_rev2_e2",
+              "type": "mcq",
+              "prompt": "A: I have a bad toothache.  B: ______",
+              "options": [
+                "Why don’t you see a dentist?",
+                "You should eating more candy.",
+                "Are you good at cold?",
+                "Who can backache?"
+              ],
+              "acceptedAnswers": [
+                "Why don’t you see a dentist?"
+              ],
+              "ansIndex": 0,
+              "hint": "برای دندان‌درد باید مراجعه به دندانپزشک (dentist) توصیه شود.",
+              "solutionSteps": [
+                "Why don’t you + فعل ساده، الگوی درست پیشنهاد درمانی است."
+              ],
+              "explain": "پاسخ درست: چرا به دندانپزشک مراجعه نمی‌کنی؟"
+            },
+            {
+              "id": "en8_rev2_e3",
+              "type": "fill",
+              "prompt": "کلمه «سردرد» را به انگلیسی بنویسید:",
+              "acceptedAnswers": [
+                "headache",
+                "a headache"
+              ],
+              "hint": "ترکیب head و ache است.",
+              "solutionSteps": [
+                "head (سر) + ache (درد) = headache."
+              ],
+              "explain": "headache یعنی سردرد."
+            },
+            {
+              "id": "en8_rev2_e4",
+              "type": "mcq",
+              "prompt": "در کدام گروه از کلمات ترکیب حروف \"ch\" صدای /k/ (مثل ک) می‌دهد؟",
+              "options": [
+                "chair, China",
+                "toothache, backache",
+                "peach, chick",
+                "watch, lunch"
+              ],
+              "acceptedAnswers": [
+                "toothache, backache"
+              ],
+              "ansIndex": 1,
+              "hint": "کلمات ترکیبی با پسوند -ache در درس سلامت را بررسی کنید.",
+              "solutionSteps": [
+                "در کلمه ache و مشتقات آن (headache, toothache, backache, earache)، ترکیب ch صدای /k/ دارد."
+              ],
+              "explain": "toothache و backache با صدای /k/ تلفظ می‌شوند."
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "q": "______ can fix this computer? — Sara can.",
+          "opts": [
+            "What",
+            "Who",
+            "Where",
+            "Why"
+          ],
+          "ans": 1,
+          "explain": "برای پرسیدن فاعل (چه کسی) از Who استفاده می‌شود.",
+          "lessonRef": "en8_rev2"
+        },
+        {
+          "q": "You ______ drink cold water when you have a sore throat.",
+          "opts": [
+            "shouldn’t",
+            "can’t good",
+            "are",
+            "why"
+          ],
+          "ans": 0,
+          "explain": "برای گلودرد نباید آب سرد نوشید (shouldn’t).",
+          "lessonRef": "en8_rev2"
+        },
+        {
+          "q": "My brother is very good at ______ photos.",
+          "opts": [
+            "take",
+            "takes",
+            "taking",
+            "took"
+          ],
+          "ans": 2,
+          "explain": "پس از good at، فعل با پسوند -ing می‌آید.",
+          "lessonRef": "en8_rev2"
+        },
+        {
+          "q": "Why don’t you ______ some rest?",
+          "opts": [
+            "getting",
+            "to get",
+            "gets",
+            "get"
+          ],
+          "ans": 3,
+          "explain": "بعد از Why don’t you فعل به شکل ساده (get) می‌آید.",
+          "lessonRef": "en8_rev2"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "short": "Lesson 5",
+      "title": "Lesson 5: My City (شهر من)",
+      "lessons": [
+        {
+          "id": "en8_l5_sb",
+          "title": "معرفی شهر، جهات و اماکن شهری (Student Book pp. 42–47)",
+          "summary": "پرسش و پاسخ درباره موقعیت جغرافیایی، ویژگی‌ها، معروفیت و وجود یا نبود اماکن شهری همراه با تلفظ th, ph, que, wh.",
+          "prerequisite": "آشنایی با صفات ساده، جملات با is/are و اسامی شهرها و کشورها.",
+          "sections": [
+            {
+              "heading": "Practice 1–3 · Talking about a Place",
+              "pageNumber": "42–44",
+              "body": "برای معرفی یک شهر از چهار الگوی اصلی استفاده می‌کنیم: موقعیت جغرافیایی، توصیف کلی، علت شهرت و پرسش درباره امکانات شهری با there is / there are.",
+              "bullets": [
+                "موقعیت: Where is Mashhad? → It’s in the north-east of Iran.",
+                "توصیف: What’s it like? → It’s a big, clean, and modern city.",
+                "شهرت: What’s it famous for? → It’s famous for its holy shrine / old bridges / history.",
+                "وجود امکانات (مفرد): Is there a metro system? → Yes, there is. / No, there isn’t.",
+                "وجود امکانات (جمع): Are there any old museums? → Yes, there are. / No, there aren’t."
+              ],
+              "bookExcerpt": {
+                "sectionLabel": "جهات جغرافیایی (مطابق دیکشنری مصور و صفحات درس ۵)",
+                "bookPageLabel": "Student Book pp. 42–44 & 79–84",
+                "tableHeaders": [
+                  "اختصار",
+                  "انگلیسی",
+                  "معادل فارسی"
+                ],
+                "tableRows": [
+                  [
+                    "N / S",
+                    "north / south",
+                    "شمال / جنوب"
+                  ],
+                  [
+                    "E / W",
+                    "east / west",
+                    "شرق / غرب"
+                  ],
+                  [
+                    "NE / NW",
+                    "north-east / north-west",
+                    "شمال شرقی / شمال غربی"
+                  ],
+                  [
+                    "SE / SW",
+                    "south-east / south-west",
+                    "جنوب شرقی / جنوب غربی"
+                  ],
+                  [
+                    "Center",
+                    "in the center of",
+                    "در مرکزِ ..."
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "Spelling & Pronunciation (th, ph, que, wh)",
+              "pageNumber": "45–47",
+              "body": "در درس ۵ چهار الگوی املایی و تلفظی مهم آموزش داده می‌شود: ترکیب th (مثل south, north)، ph با صدای /f/ (مثل photo, elephant, phone)، que با صدای /k/ (مثل mosque, unique) و wh (مثل where, what, white).",
+              "bullets": [
+                "ph → /f/: photo (عکس)، phone (تلفن)، elephant (فیل).",
+                "que → /k/: mosque (مسجد).",
+                "wh: where (کجا)، what (چه)، white (سفید).",
+                "در south-west و north-east دو جهت با خط تیره به هم متصل می‌شوند."
+              ]
+            }
+          ],
+          "vocab": [
+            {
+              "word": "shrine",
+              "ipa": "/ʃraɪn/",
+              "meaningFa": "حرم / زیارتگاه",
+              "example": "Many tourists visit the holy shrine."
+            },
+            {
+              "word": "museum",
+              "ipa": "/mjuːˈziːəm/",
+              "meaningFa": "موزه",
+              "example": "There is a famous museum downtown."
+            },
+            {
+              "word": "bridge",
+              "ipa": "/brɪdʒ/",
+              "meaningFa": "پل",
+              "example": "That old bridge is very beautiful."
+            },
+            {
+              "word": "mosque",
+              "ipa": "/mɒsk/",
+              "meaningFa": "مسجد",
+              "example": "Isfahan has great old mosques."
+            },
+            {
+              "word": "palace",
+              "ipa": "/ˈpæləs/",
+              "meaningFa": "کاخ",
+              "example": "Tourists love visiting the old palace."
+            },
+            {
+              "word": "airport",
+              "ipa": "/ˈeəpɔːrt/",
+              "meaningFa": "فرودگاه",
+              "example": "Our city has a modern airport."
+            },
+            {
+              "word": "stadium",
+              "ipa": "/ˈsteɪdiəm/",
+              "meaningFa": "ورزشگاه",
+              "example": "The football match is at the stadium."
+            },
+            {
+              "word": "tourist",
+              "ipa": "/ˈtʊərɪst/",
+              "meaningFa": "گردشگر",
+              "example": "Tourists come from many countries."
+            },
+            {
+              "word": "boulevard",
+              "ipa": "/ˈbuːləvɑːrd/",
+              "meaningFa": "بلوار",
+              "example": "We walked along the green boulevard."
+            },
+            {
+              "word": "minaret",
+              "ipa": "/ˌmɪnəˈret/",
+              "meaningFa": "مناره",
+              "example": "The mosque has two tall minarets."
+            }
+          ],
+          "dialogue": {
+            "title": "مکالمه تمرینی هم‌موضوع با درس ۵: معرفی شهر میزبان",
+            "bookPageRef": 42,
+            "lines": [
+              {
+                "speaker": "Guest",
+                "en": "Excuse me, where is Yazd located?",
+                "fa": "ببخشید، شهر یزد در کجا قرار دارد؟"
+              },
+              {
+                "speaker": "Guide",
+                "en": "It’s in the center of Iran. It’s an old and quiet city.",
+                "fa": "در مرکز ایران است. شهری قدیمی و آرام است."
+              },
+              {
+                "speaker": "Guest",
+                "en": "What is it famous for?",
+                "fa": "به چه چیزی معروف است؟"
+              },
+              {
+                "speaker": "Guide",
+                "en": "It’s very famous for its wind towers, historic houses, and sweets.",
+                "fa": "بسیار به بادگیرها، خانه‌های تاریخی و شیرینی‌هایش معروف است."
+              },
+              {
+                "speaker": "Guest",
+                "en": "Are there any museums near the old bazaar?",
+                "fa": "آیا موزه‌ای نزدیک بازار قدیمی هست؟"
+              },
+              {
+                "speaker": "Guide",
+                "en": "Yes, there are two interesting museums right across from the square.",
+                "fa": "بله، دو موزه جالب درست روبه‌روی میدان وجود دارد."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "id": "en8_l5_e1",
+              "type": "mcq",
+              "prompt": "A: ______ any parks near your house?  B: Yes, there are two.",
+              "options": [
+                "Is there",
+                "Are there",
+                "There is",
+                "There are"
+              ],
+              "acceptedAnswers": [
+                "Are there"
+              ],
+              "ansIndex": 1,
+              "hint": "کلمه parks جمع است و جمله پرسشی است.",
+              "solutionSteps": [
+                "برای پرسش از وجود اسم جمع (parks) از Are there استفاده می‌شود."
+              ],
+              "explain": "«Are there any parks...?» درست است.",
+              "variants": [
+                {
+                  "prompt": "A: ______ a train station in your town?  B: No, there isn’t.",
+                  "options": [
+                    "Are there",
+                    "Is there",
+                    "There is",
+                    "Where is"
+                  ],
+                  "acceptedAnswers": [
+                    "Is there"
+                  ],
+                  "ansIndex": 1,
+                  "hint": "train station مفرد است.",
+                  "explain": "برای اسم مفرد، سؤال با Is there ساخته می‌شود."
+                }
+              ]
+            },
+            {
+              "id": "en8_l5_e2",
+              "type": "mcq",
+              "prompt": "کدام واژه به معنای «مشهور به / معروف برای» تکمیل‌کننده جمله «Shiraz is ______ its poets.» است؟",
+              "options": [
+                "good at",
+                "famous for",
+                "from in",
+                "close by"
+              ],
+              "acceptedAnswers": [
+                "famous for"
+              ],
+              "ansIndex": 1,
+              "hint": "صفت famous همراه حرف اضافه for می‌آید.",
+              "solutionSteps": [
+                "الگوی توصیف شهرت شهر: be + famous for + noun."
+              ],
+              "explain": "famous for یعنی «معروف به»."
+            },
+            {
+              "id": "en8_l5_e3",
+              "type": "fill",
+              "prompt": "جهت جغرافیایی «شمال غربی» را به انگلیسی (با خط تیره) بنویسید:",
+              "acceptedAnswers": [
+                "north-west",
+                "northwest",
+                "NW"
+              ],
+              "hint": "ترکیب north و west است.",
+              "solutionSteps": [
+                "شمال = north، غرب = west → north-west."
+              ],
+              "explain": "شمال غربی برابر north-west است."
+            },
+            {
+              "id": "en8_l5_e4",
+              "type": "mcq",
+              "prompt": "در کدام کلمه ترکیب حروف پایانی صدای /k/ می‌دهد؟",
+              "options": [
+                "phone",
+                "mosque",
+                "south",
+                "where"
+              ],
+              "acceptedAnswers": [
+                "mosque"
+              ],
+              "ansIndex": 1,
+              "hint": "املای کلمه «مسجد» را مرور کنید.",
+              "solutionSteps": [
+                "در mosque، ترکیب que صدای /k/ دارد."
+              ],
+              "explain": "mosque (/mɒsk/) تنها گزینه با صدای /k/ پایانی است."
+            }
+          ]
+        },
+        {
+          "id": "en8_l5_wb",
+          "title": "تمرین‌های خواندن و نوشتن (Workbook pp. 25–30)",
+          "summary": "مرور فعالیت‌های کتاب کار درس ۵: برنامه‌ریزی بازدید دو روزه، امکانات شهرهای ایران، تطبیق شهر و کشور و قاره، و توصیف زادگاه.",
+          "prerequisite": "تسلط بر واژگان اماکن شهری و جهات جغرافیایی درس ۵.",
+          "sections": [
+            {
+              "heading": "Workbook Reading (WB pp. 25–28)",
+              "pageNumber": "25–28",
+              "body": "در کتاب کار، دانش‌آموز بروشورهای بازدید از اماکن شهری را به دو روز سفر (روز اول: mosque, library, bridge, palace؛ روز دوم: museum, zoo, stadium, park) دسته‌بندی می‌کند و جدول امکانات شهرهای ایران (بجنورد، کیش، شیراز، سنندج، کرمان، کرمانشاه) را بررسی می‌نماید.",
+              "bookExcerpt": {
+                "sectionLabel": "تطبیق شهر / ایالت، کشور و قاره (تمرین ۴ کتاب کار ص ۲۸)",
+                "bookPageLabel": "Workbook p. 28",
+                "tableHeaders": [
+                  "City / State",
+                  "Country",
+                  "Continent"
+                ],
+                "tableRows": [
+                  [
+                    "Queensland",
+                    "Australia",
+                    "Australia"
+                  ],
+                  [
+                    "Philadelphia",
+                    "The USA",
+                    "North America"
+                  ],
+                  [
+                    "Manila",
+                    "The Philippines",
+                    "Asia"
+                  ],
+                  [
+                    "Rio de Janeiro",
+                    "Brazil",
+                    "South America"
+                  ],
+                  [
+                    "Johannesburg",
+                    "South Africa",
+                    "Africa"
+                  ],
+                  [
+                    "Amsterdam",
+                    "The Netherlands",
+                    "Europe"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "Workbook Writing (WB pp. 28–30)",
+              "pageNumber": "28–30",
+              "body": "در بخش نوشتاری، سه شهر مشهور ایران و جهان همراه با اماکن مهم آن‌ها معرفی می‌شوند، معادل‌های انگلیسی واژه‌های معرفی خرمشهر تمرین شده و در پایان دانش‌آموز شهر خود را با الگوهای It’s a ... city / There is/are ... / It’s famous for ... توصیف می‌کند.",
+              "note": "الگوی توصیف شهر: It’s a big and historic city. There are old mosques and parks in my city. There isn’t a zoo in my city. It’s famous for its souvenirs."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "en8_l5_wb_e1",
+              "type": "mcq",
+              "prompt": "شهر Rio de Janeiro در کدام کشور و قاره قرار دارد؟",
+              "options": [
+                "Brazil — South America",
+                "The USA — North America",
+                "The Netherlands — Europe",
+                "South Africa — Africa"
+              ],
+              "acceptedAnswers": [
+                "Brazil — South America"
+              ],
+              "ansIndex": 0,
+              "hint": "تمرین ۴ صفحه ۲۸ کتاب کار را ببینید.",
+              "solutionSteps": [
+                "Rio de Janeiro در برزیل (Brazil) و قاره آمریکای جنوبی (South America) است."
+              ],
+              "explain": "Brazil — South America صحیح است."
+            },
+            {
+              "id": "en8_l5_wb_e2",
+              "type": "mcq",
+              "prompt": "کدام گزینه معادل انگلیسی «پل» و «شجاعت» است؟",
+              "options": [
+                "bridge / bravery",
+                "park / tourism",
+                "shrine / history",
+                "zoo / boulevard"
+              ],
+              "acceptedAnswers": [
+                "bridge / bravery"
+              ],
+              "ansIndex": 0,
+              "hint": "تمرین ۷ صفحه ۲۹ کتاب کار درباره خرمشهر.",
+              "solutionSteps": [
+                "پل = bridge، شجاعت = bravery، شهادت = martyrdom."
+              ],
+              "explain": "bridge / bravery درست است."
+            },
+            {
+              "id": "en8_l5_wb_e3",
+              "type": "fill",
+              "prompt": "شهر Amsterdam در کشور هلند (The Netherlands) در کدام قاره قرار دارد؟ (به انگلیسی)",
+              "acceptedAnswers": [
+                "Europe",
+                "europe"
+              ],
+              "hint": "قاره اروپا.",
+              "solutionSteps": [
+                "آمستردام پایتخت هلند در قاره Europe است."
+              ],
+              "explain": "پاسخ صحیح: Europe."
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Is there a museum in your city? — Yes, ______.",
+          "opts": [
+            "there are",
+            "it is",
+            "there is",
+            "they are"
+          ],
+          "ans": 2,
+          "explain": "پاسخ کوتاه مثبت برای Is there برابر Yes, there is است.",
+          "lessonRef": "en8_l5_sb"
+        },
+        {
+          "q": "Mashhad is in the ______ of Iran.",
+          "opts": [
+            "south-west",
+            "north-east",
+            "north-west",
+            "south-east"
+          ],
+          "ans": 1,
+          "explain": "مشهد در شمال شرقی (north-east) ایران قرار دارد.",
+          "lessonRef": "en8_l5_sb"
+        },
+        {
+          "q": "Manila is in ______.",
+          "opts": [
+            "Europe",
+            "Africa",
+            "Asia",
+            "South America"
+          ],
+          "ans": 2,
+          "explain": "مانیلا پایتخت فیلیپین در قاره آسیا است.",
+          "lessonRef": "en8_l5_wb"
+        },
+        {
+          "q": "Which word has the \"ph\" sound /f/?",
+          "opts": [
+            "mosque",
+            "photo",
+            "north",
+            "church"
+          ],
+          "ans": 1,
+          "explain": "در photo ترکیب ph صدای /f/ می‌دهد.",
+          "lessonRef": "en8_l5_sb"
+        },
+        {
+          "q": "What is Isfahan famous ______?",
+          "opts": [
+            "at",
+            "to",
+            "in",
+            "for"
+          ],
+          "ans": 3,
+          "explain": "حرف اضافه famous همیشه for است.",
+          "lessonRef": "en8_l5_sb"
+        },
+        {
+          "q": "Amsterdam is in the ______.",
+          "opts": [
+            "Netherlands",
+            "Philippines",
+            "Australia",
+            "USA"
+          ],
+          "ans": 0,
+          "explain": "آمستردام در کشور هلند (The Netherlands) واقع است.",
+          "lessonRef": "en8_l5_wb"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "short": "Lesson 6",
+      "title": "Lesson 6: My Village (روستای من)",
+      "lessons": [
+        {
+          "id": "en8_l6_sb",
+          "title": "روستا، شغل مردم، فصل‌ها و آب‌وهوا (Student Book pp. 48–53)",
+          "summary": "صحبت درباره زندگی روستایی، مشاغل کشاورزی، معرفی فصل‌های سال و پرسش و پاسخ درباره آب‌وهوا همراه با تلفظ th و خوشه‌های fl, tr.",
+          "prerequisite": "تسلط بر توصیف مکان و ساختار Is there / Are there از درس ۵.",
+          "sections": [
+            {
+              "heading": "Practice 1–3 · Describing a Village & Weather",
+              "pageNumber": "48–50",
+              "body": "برای معرفی یک روستا علاوه بر موقعیت و علت شهرت، درباره شغل مردم (کشاورزی و دامداری) و آب‌وهوای فصل‌های مختلف می‌پرسیم.",
+              "bullets": [
+                "توصیف روستا: What’s it like? → It’s a small mountain village.",
+                "شغل مردم: What’s the people’s job? → They work on farms and raise animals.",
+                "سؤال درباره آب‌وهوا: What’s the weather like in winter? → It’s cold and snowy.",
+                "پرسش بله/خیر: Is it warm in spring? → Yes, it is. / No, it isn’t.",
+                "پرسش درباره بارش: Is there much rain in spring? → Yes, there is a lot of rain."
+              ],
+              "bookExcerpt": {
+                "sectionLabel": "فصل‌ها و صفت‌های آب‌وهوا (مطابق دیکشنری مصور ص ۸۵–۸۹)",
+                "bookPageLabel": "Student Book pp. 49–50 & 85–89",
+                "tableHeaders": [
+                  "دسته",
+                  "واژگان انگلیسی",
+                  "ترجمه فارسی"
+                ],
+                "tableRows": [
+                  [
+                    "Seasons",
+                    "spring, summer, fall, winter",
+                    "بهار، تابستان، پاییز، زمستان"
+                  ],
+                  [
+                    "Sky / Rain",
+                    "sunny, cloudy, rainy, snowy, windy, icy",
+                    "آفتابی، ابری، بارانی، برفی، بادی، یخ‌بندان"
+                  ],
+                  [
+                    "Temperature",
+                    "hot, warm, cold",
+                    "داغ/گرم، معتدل/گرم، سرد"
+                  ],
+                  [
+                    "Moisture",
+                    "wet, dry",
+                    "مرطوب/بارانی، خشک"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "Spelling & Pronunciation (th /ð/ vs /θ/, fl, tr)",
+              "pageNumber": "51–53",
+              "body": "ترکیب th در انگلیسی دو صدای متمایز دارد: صدای نرم/واک‌دار /ð/ (مثل there, this, they, weather) و صدای تیز/بی‌واک /θ/ (مثل north, south, thank, three). همچنین خوشه‌های صامت fl (flower, field) و tr (tree, tractor) در آغاز واژگان روستایی تمرین می‌شوند.",
+              "bullets": [
+                "th واک‌دار /ð/: there, this, they, weather.",
+                "th بی‌واک /θ/: north, south, thank, three.",
+                "fl: flower (گل)، field (مزرعه/کشتزار) · tr: tree (درخت)، tractor (تراکتور)."
+              ]
+            }
+          ],
+          "vocab": [
+            {
+              "word": "field",
+              "ipa": "/fiːld/",
+              "meaningFa": "مزرعه / کشتزار",
+              "example": "Green fields surround the village."
+            },
+            {
+              "word": "sunflower",
+              "ipa": "/ˈsʌnflaʊər/",
+              "meaningFa": "آفتابگردان",
+              "example": "It is famous for its sunflower fields."
+            },
+            {
+              "word": "mountain",
+              "ipa": "/ˈmaʊntən/",
+              "meaningFa": "کوه",
+              "example": "There is a tall mountain behind the houses."
+            },
+            {
+              "word": "river",
+              "ipa": "/ˈrɪvər/",
+              "meaningFa": "رودخانه",
+              "example": "We sat beside the cold river."
+            },
+            {
+              "word": "tractor",
+              "ipa": "/ˈtræktər/",
+              "meaningFa": "تراکتور",
+              "example": "The farmer uses a tractor to plow the field."
+            },
+            {
+              "word": "plow",
+              "ipa": "/plaʊ/",
+              "meaningFa": "شخم زدن / گاوآهن",
+              "example": "Farmers plow their land in spring."
+            },
+            {
+              "word": "cattle",
+              "ipa": "/ˈkætl/",
+              "meaningFa": "گاو و گله دام",
+              "example": "They raise cattle on the hills."
+            },
+            {
+              "word": "sunny",
+              "ipa": "/ˈsʌni/",
+              "meaningFa": "آفتابی",
+              "example": "It is usually sunny in summer."
+            },
+            {
+              "word": "windy",
+              "ipa": "/ˈwɪndi/",
+              "meaningFa": "بادی / طوفانی",
+              "example": "It is cool and windy in fall."
+            },
+            {
+              "word": "thermometer",
+              "ipa": "/θərˈmɒmɪtər/",
+              "meaningFa": "دماسنج",
+              "example": "The thermometer shows thirty degrees."
+            }
+          ],
+          "dialogue": {
+            "title": "مکالمه تمرینی هم‌موضوع با درس ۶: آب‌وهوای روستا",
+            "bookPageRef": 48,
+            "lines": [
+              {
+                "speaker": "Hamed",
+                "en": "Where is your grandparents’ village?",
+                "fa": "روستای پدربزرگ و مادربزرگت کجا قرار دارد؟"
+              },
+              {
+                "speaker": "Navid",
+                "en": "It’s in West Azarbaijan. It’s a green mountain village.",
+                "fa": "در آذربایجان غربی است. یک روستای کوهستانی سرسبز است."
+              },
+              {
+                "speaker": "Hamed",
+                "en": "What do the people do there?",
+                "fa": "مردم آنجا چه شغلی دارند؟"
+              },
+              {
+                "speaker": "Navid",
+                "en": "They mostly work on farms and raise cows and sheep.",
+                "fa": "بیشتر در مزرعه‌ها کار می‌کنند و گاو و گوسفند پرورش می‌دهند."
+              },
+              {
+                "speaker": "Hamed",
+                "en": "What’s the weather like in winter?",
+                "fa": "آب‌وهوا در زمستان چطور است؟"
+              },
+              {
+                "speaker": "Navid",
+                "en": "It’s very cold and snowy, but spring is warm and rainy.",
+                "fa": "بسیار سرد و برفی است، اما بهار معتدل و بارانی است."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "id": "en8_l6_e1",
+              "type": "mcq",
+              "prompt": "A: What’s the weather ______ in Ahvaz in summer?  B: It’s very hot and sunny.",
+              "options": [
+                "likes",
+                "like",
+                "look",
+                "is"
+              ],
+              "acceptedAnswers": [
+                "like"
+              ],
+              "ansIndex": 1,
+              "hint": "در پرسش توصیفی از آب‌وهوا، like بعد از فاعل می‌آید.",
+              "solutionSteps": [
+                "الگوی استاندارد: What is the weather like in [place/season]?"
+              ],
+              "explain": "«What’s the weather like?» یعنی آب‌وهوا چطور است؟",
+              "variants": [
+                {
+                  "prompt": "A: Is it snowy in Tabriz in winter?  B: Yes, ______.",
+                  "options": [
+                    "there is",
+                    "it does",
+                    "it is",
+                    "it has"
+                  ],
+                  "acceptedAnswers": [
+                    "it is"
+                  ],
+                  "ansIndex": 2,
+                  "hint": "پرسش با Is it آغاز شده است.",
+                  "explain": "پاسخ کوتاه مثبت برای Is it برابر Yes, it is است."
+                }
+              ]
+            },
+            {
+              "id": "en8_l6_e2",
+              "type": "fill",
+              "prompt": "صفت «بارانی» را به انگلیسی بنویسید:",
+              "acceptedAnswers": [
+                "rainy",
+                "Rainy"
+              ],
+              "hint": "با افزودن y به rain ساخته می‌شود.",
+              "solutionSteps": [
+                "rain (باران) + y → rainy (بارانی)."
+              ],
+              "explain": "rainy یعنی بارانی."
+            },
+            {
+              "id": "en8_l6_e3",
+              "type": "mcq",
+              "prompt": "در کدام کلمه صدای \"th\" مانند کلمه \"there\" (واک‌دار /ð/) است؟",
+              "options": [
+                "north",
+                "south",
+                "three",
+                "they"
+              ],
+              "acceptedAnswers": [
+                "they"
+              ],
+              "ansIndex": 3,
+              "hint": "ضمایر اشاره و فاعلی دارای th را بررسی کنید.",
+              "solutionSteps": [
+                "در they، this، there و weather، ترکیب th واک‌دار (/ð/) است."
+              ],
+              "explain": "they هم‌صدای there است."
+            },
+            {
+              "id": "en8_l6_e4",
+              "type": "mcq",
+              "prompt": "Which tool do farmers often use to plow their fields?",
+              "options": [
+                "thermometer",
+                "tractor",
+                "boulevard",
+                "stadium"
+              ],
+              "acceptedAnswers": [
+                "tractor"
+              ],
+              "ansIndex": 1,
+              "hint": "ماشین کشاورزی برای شخم زدن زمین.",
+              "solutionSteps": [
+                "plow = شخم زدن، tractor = تراکتور."
+              ],
+              "explain": "کشاورزان از tractor برای شخم زدن مزرعه استفاده می‌کنند."
+            }
+          ]
+        },
+        {
+          "id": "en8_l6_wb",
+          "title": "تمرین‌های خواندن و نوشتن (Workbook pp. 31–40)",
+          "summary": "مرور مهارت‌های کتاب کار درس ۶: مقایسه زندگی شهری و روستایی، مقایسه تبریز و کندوان، فصل‌های کشاورزی، فلش‌کارت آب‌وهوا و روستاهای ایران.",
+          "prerequisite": "تسلط بر واژگان روستا، فصل‌ها و آب‌وهوا.",
+          "sections": [
+            {
+              "heading": "Workbook Reading (WB pp. 31–35)",
+              "pageNumber": "31–35",
+              "body": "کتاب کار در این درس تفاوت‌های زندگی شهری (امکانات زیاد مانند دانشگاه، کتابخانه، سینما، فرودگاه اما ترافیک و آلودگی) و زندگی روستایی (هوای پاک، آرامش، کار روی زمین و دامداری) را مقایسه می‌کند. همچنین ویژگی‌های شهر تبریز (T) و روستای کندوان (K) و فعالیت‌های کشاورزی چهار فصل بررسی می‌شوند.",
+              "bullets": [
+                "تبریز (T): great mosques, big stadiums, old palaces, nice boulevards, old museums, modern buildings.",
+                "کندوان (K): tall mountains, beautiful farms, stone houses, a small river.",
+                "نشانه شهر و روستا: C = City · V = Village · CV = مشترک در هر دو."
+              ]
+            },
+            {
+              "heading": "Workbook Writing (WB pp. 36–40)",
+              "pageNumber": "36–40",
+              "body": "بخش نوشتاری شامل تکمیل فلش‌کارت‌های آب‌وهوا (cloudy, windy, sunny, hot, rainy, snowy, dry, wet, cold)، یافتن موقعیت روستاهای ایران روی نقشه و تکمیل فرم وبلاگ معرفی روستا (شامل location, martyrs, products, population, souvenirs, weather) است.",
+              "bookExcerpt": {
+                "sectionLabel": "موقعیت ۵ روستای معرفی‌شده در تمرین ۶ کتاب کار (ص ۳۸)",
+                "bookPageLabel": "Workbook p. 38",
+                "tableHeaders": [
+                  "روستا",
+                  "جهت در نقشه ایران",
+                  "استان"
+                ],
+                "tableRows": [
+                  [
+                    "Abyaneh (ابیانه)",
+                    "center of Iran",
+                    "Isfahan"
+                  ],
+                  [
+                    "Veresk (ورسک)",
+                    "north of Iran",
+                    "Mazandaran"
+                  ],
+                  [
+                    "Sarbisheh (سربیشه)",
+                    "west of Iran",
+                    "Ilam"
+                  ],
+                  [
+                    "Kooshk (کوشک)",
+                    "south of Iran",
+                    "Hormozgan"
+                  ],
+                  [
+                    "Dahmardeh (دهمرده)",
+                    "south-east of Iran",
+                    "Sistan and Baluchestan"
+                  ]
+                ]
+              }
+            }
+          ],
+          "exercises": [
+            {
+              "id": "en8_l6_wb_e1",
+              "type": "mcq",
+              "prompt": "کدام ویژگی مربوط به روستای کندوان (K) است؟",
+              "options": [
+                "modern buildings",
+                "stone houses",
+                "big stadiums",
+                "nice boulevards"
+              ],
+              "acceptedAnswers": [
+                "stone houses"
+              ],
+              "ansIndex": 1,
+              "hint": "کندوان به خانه‌های سنگی صخره‌ای معروف است.",
+              "solutionSteps": [
+                "در مقایسه تبریز و کندوان، stone houses و tall mountains مربوط به کندوان است."
+              ],
+              "explain": "stone houses (خانه‌های سنگی) ویژگی کندوان است."
+            },
+            {
+              "id": "en8_l6_wb_e2",
+              "type": "mcq",
+              "prompt": "روستای Veresk در کدام استان و جهت جغرافیایی قرار دارد؟",
+              "options": [
+                "Mazandaran — north of Iran",
+                "Hormozgan — south of Iran",
+                "Ilam — west of Iran",
+                "Isfahan — center of Iran"
+              ],
+              "acceptedAnswers": [
+                "Mazandaran — north of Iran"
+              ],
+              "ansIndex": 0,
+              "hint": "تمرین ۶ صفحه ۳۸ کتاب کار.",
+              "solutionSteps": [
+                "Veresk در شمال ایران و در استان مازندران قرار دارد."
+              ],
+              "explain": "Mazandaran — north of Iran صحیح است."
+            },
+            {
+              "id": "en8_l6_wb_e3",
+              "type": "fill",
+              "prompt": "معادل انگلیسی واژه «سوغات» (در صفحه وبلاگ کتاب کار ص ۴۰) را بنویسید:",
+              "acceptedAnswers": [
+                "souvenirs",
+                "souvenir",
+                "Souvenirs"
+              ],
+              "hint": "با s شروع می‌شود و از کلمات تمرین ۸ است.",
+              "solutionSteps": [
+                "souvenirs = سوغات · products = محصولات · population = جمعیت · martyr = شهید."
+              ],
+              "explain": "souvenirs یعنی سوغات."
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "q": "What’s the weather ______ in spring?",
+          "opts": [
+            "like",
+            "likes",
+            "good",
+            "cold"
+          ],
+          "ans": 0,
+          "explain": "الگوی پرسش آب‌وهوا: What’s the weather like?",
+          "lessonRef": "en8_l6_sb"
+        },
+        {
+          "q": "It’s ______ today. Take your umbrella.",
+          "opts": [
+            "sunny",
+            "dry",
+            "rainy",
+            "hot"
+          ],
+          "ans": 2,
+          "explain": "وقتی بارانی (rainy) است چتر می‌بریم.",
+          "lessonRef": "en8_l6_sb"
+        },
+        {
+          "q": "Which word has the voiceless \"th\" sound /θ/?",
+          "opts": [
+            "they",
+            "this",
+            "there",
+            "north"
+          ],
+          "ans": 3,
+          "explain": "north با صدای بی‌واک /θ/ پایان می‌یابد.",
+          "lessonRef": "en8_l6_sb"
+        },
+        {
+          "q": "Farmers use a ______ to plow the farm.",
+          "opts": [
+            "tractor",
+            "museum",
+            "church",
+            "souvenir"
+          ],
+          "ans": 0,
+          "explain": "تراکتور ابزار شخم زدن مزرعه است.",
+          "lessonRef": "en8_l6_sb"
+        },
+        {
+          "q": "Kooshk is in the south of Iran in ______ province.",
+          "opts": [
+            "Ilam",
+            "Isfahan",
+            "Hormozgan",
+            "Mazandaran"
+          ],
+          "ans": 2,
+          "explain": "کوشک در استان هرمزگان (جنوب ایران) قرار دارد.",
+          "lessonRef": "en8_l6_wb"
+        },
+        {
+          "q": "Which word means \"جمعیت\" in English?",
+          "opts": [
+            "products",
+            "population",
+            "martyrs",
+            "fields"
+          ],
+          "ans": 1,
+          "explain": "population به معنی جمعیت است.",
+          "lessonRef": "en8_l6_wb"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "short": "Lesson 7",
+      "title": "Lesson 7: My Hobbies (سرگرمی‌های من)",
+      "lessons": [
+        {
+          "id": "en8_l7_sb",
+          "title": "سرگرمی‌ها و اوقات فراغت (Student Book pp. 54–59)",
+          "summary": "پرسش و پاسخ درباره سرگرمی‌های موردعلاقه و کارهای اوقات فراغت، استفاده از فعل‌های ing‌دار، و تلفظ -ing, ow, ou.",
+          "prerequisite": "آشنایی با فعل‌های روزمره (درس ۲) و ساختار فعل با -ing (درس ۳).",
+          "sections": [
+            {
+              "heading": "Practice 1–3 · Talking about Hobbies & Free Time",
+              "pageNumber": "54–56",
+              "body": "برای صحبت درباره سرگرمی (hobby) و فعالیت‌های اوقات فراغت (free time activities) از فعل like + V-ing یا عبارت I usually + فعل ساده استفاده می‌کنیم.",
+              "bullets": [
+                "پرسش درباره سرگرمی: Do you have any hobbies? → Yes, reading magazines / playing tennis.",
+                "پرسش مستقیم: What’s your hobby? → Listening to stories on the radio.",
+                "پرسش با like: Do you like fishing? → Yes, very much. / No, not really.",
+                "اوقات فراغت با do: What do you do in your free time? → I usually go shopping.",
+                "اوقات فراغت با like to: What do you like to do in your free time? → I like playing / to play computer games.",
+                "پرسیدن متقابل: How about you?"
+              ],
+              "bookExcerpt": {
+                "sectionLabel": "تفاوت پاسخ به دو سؤال اوقات فراغت",
+                "bookPageLabel": "Student Book pp. 54–56 & 90–91",
+                "tableHeaders": [
+                  "سؤال",
+                  "نمونه پاسخ درست"
+                ],
+                "tableRows": [
+                  [
+                    "What’s your hobby?",
+                    "Playing ping-pong. / Reading books."
+                  ],
+                  [
+                    "What do you do in your free time?",
+                    "I usually walk in the park."
+                  ],
+                  [
+                    "Do you like mountain climbing?",
+                    "Yes, I do. / Yes, very much."
+                  ],
+                  [
+                    "What do you like to do?",
+                    "I like to watch movies."
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "Spelling & Pronunciation (-ing, ow, ou)",
+              "pageNumber": "57–59",
+              "body": "در تلفظ پسوند -ing (مثل reading, playing, walking, browsing)، حرف g در پایان به‌صورت صدای سخت /g/ تلفظ نمی‌شود و صدا از بینی بیرون می‌آید (/ŋ/). همچنین الگوهای املایی و تلفظی ow (snow, window, now) و ou (mountain, house, out) تمرین می‌شوند.",
+              "bullets": [
+                "پسوند -ing → /ɪŋ/: reading, playing, fishing, browsing (بدون صدای /g/ سخت در آخر).",
+                "ow: snow (برف)، window (پنجره)، yellow (زرد) یا down/town.",
+                "ou: mountain (کوه)، house (خانه)، mouse (موش)."
+              ]
+            }
+          ],
+          "vocab": [
+            {
+              "word": "hobby",
+              "ipa": "/ˈhɒbi/",
+              "meaningFa": "سرگرمی",
+              "example": "Reading is my favorite hobby."
+            },
+            {
+              "word": "free time",
+              "ipa": "/friː taɪm/",
+              "meaningFa": "اوقات فراغت",
+              "example": "I walk in the park in my free time."
+            },
+            {
+              "word": "magazine",
+              "ipa": "/ˌmæɡəˈziːn/",
+              "meaningFa": "مجله",
+              "example": "He reads a sports magazine every week."
+            },
+            {
+              "word": "fishing",
+              "ipa": "/ˈfɪʃɪŋ/",
+              "meaningFa": "ماهیگیری",
+              "example": "My uncle loves going fishing."
+            },
+            {
+              "word": "skiing",
+              "ipa": "/ˈskiːɪŋ/",
+              "meaningFa": "اسکی",
+              "example": "Skiing is fun in winter."
+            },
+            {
+              "word": "mountain climbing",
+              "ipa": "/ˈmaʊntən ˈklaɪmɪŋ/",
+              "meaningFa": "کوهنوردی",
+              "example": "We go mountain climbing on Fridays."
+            },
+            {
+              "word": "horse riding",
+              "ipa": "/hɔːrs ˈraɪdɪŋ/",
+              "meaningFa": "اسب‌سواری",
+              "example": "Horse riding is popular in villages."
+            },
+            {
+              "word": "browsing",
+              "ipa": "/ˈbraʊzɪŋ/",
+              "meaningFa": "وب‌گردی / مرور کردن",
+              "example": "Browsing the Internet helps me learn."
+            },
+            {
+              "word": "sports news",
+              "ipa": "/spɔːrts njuːz/",
+              "meaningFa": "اخبار ورزشی",
+              "example": "My father watches the sports news."
+            },
+            {
+              "word": "garden",
+              "ipa": "/ˈɡɑːrdn/",
+              "meaningFa": "باغ / باغچه",
+              "example": "She enjoys working in the garden."
+            }
+          ],
+          "dialogue": {
+            "title": "مکالمه تمرینی هم‌موضوع با درس ۷: صحبت درباره سرگرمی‌ها",
+            "bookPageRef": 54,
+            "lines": [
+              {
+                "speaker": "Sara",
+                "en": "Do you have any hobbies, Narges?",
+                "fa": "نرگس، آیا سرگرمی خاصی داری؟"
+              },
+              {
+                "speaker": "Narges",
+                "en": "Yes, I love reading short stories and working in the garden.",
+                "fa": "بله، خواندن داستان‌های کوتاه و کار کردن در باغچه را دوست دارم."
+              },
+              {
+                "speaker": "Sara",
+                "en": "What do you usually do on weekends?",
+                "fa": "آخر هفته‌ها معمولاً چه کار می‌کنی؟"
+              },
+              {
+                "speaker": "Narges",
+                "en": "I often walk in the park with my family. How about you?",
+                "fa": "اغلب با خانواده‌ام در پارک قدم می‌زنم. تو چطور؟"
+              },
+              {
+                "speaker": "Sara",
+                "en": "I like playing table tennis and sometimes browsing educational websites.",
+                "fa": "من تنیس روی میز بازی کردن و گاهی مرور وب‌سایت‌های آموزشی را دوست دارم."
+              }
+            ]
+          },
+          "exercises": [
+            {
+              "id": "en8_l7_e1",
+              "type": "mcq",
+              "prompt": "A: What’s your favorite hobby?  B: ______.",
+              "options": [
+                "At school",
+                "Watching movies",
+                "In the center",
+                "I have a cold"
+              ],
+              "acceptedAnswers": [
+                "Watching movies"
+              ],
+              "ansIndex": 1,
+              "hint": "سرگرمی معمولاً با اسم فعل (فعل + ing) بیان می‌شود.",
+              "solutionSteps": [
+                "در میان گزینه‌ها تنها Watching movies یک فعالیت سرگرم‌کننده است."
+              ],
+              "explain": "Watching movies (تماشای فیلم) پاسخ مناسبی است.",
+              "variants": [
+                {
+                  "prompt": "A: Do you like fishing?  B: Yes, ______.",
+                  "options": [
+                    "I am",
+                    "very much",
+                    "it does",
+                    "there is"
+                  ],
+                  "acceptedAnswers": [
+                    "very much"
+                  ],
+                  "ansIndex": 1,
+                  "hint": "پاسخ طبیعی کوتاه مثبت برای علاقه.",
+                  "explain": "Yes, very much (بله، خیلی زیاد) رایج‌ترین پاسخ است."
+                }
+              ]
+            },
+            {
+              "id": "en8_l7_e2",
+              "type": "fill",
+              "prompt": "ترجمه انگلیسی عبارت «کوهنوردی» را بنویسید:",
+              "acceptedAnswers": [
+                "mountain climbing",
+                "Mountain climbing"
+              ],
+              "hint": "دو کلمه است؛ کلمه اول mountain.",
+              "solutionSteps": [
+                "mountain (کوه) + climbing (بالا رفتن) = mountain climbing."
+              ],
+              "explain": "mountain climbing یعنی کوهنوردی."
+            },
+            {
+              "id": "en8_l7_e3",
+              "type": "mcq",
+              "prompt": "در جمله «I usually ______ the Internet in my free time.» کدام فعل درست است؟",
+              "options": [
+                "climb",
+                "ride",
+                "browse",
+                "plow"
+              ],
+              "acceptedAnswers": [
+                "browse"
+              ],
+              "ansIndex": 2,
+              "hint": "فعل مخصوص مرور صفحات اینترنت.",
+              "solutionSteps": [
+                "همنشینی درست (collocation): browse the Internet."
+              ],
+              "explain": "browse the Internet یعنی وب‌گردی کردن."
+            },
+            {
+              "id": "en8_l7_e4",
+              "type": "mcq",
+              "prompt": "کدام نکته درباره تلفظ پسوند \"-ing\" در کلماتی مثل reading و playing درست است؟",
+              "options": [
+                "حرف g با صدای سخت /g/ در آخر تلفظ می‌شود.",
+                "صدای /ŋ/ دارد و g سخت تلفظ نمی‌شود.",
+                "اصلاً تلفظ نمی‌شود.",
+                "مانند /k/ تلفظ می‌شود."
+              ],
+              "acceptedAnswers": [
+                "صدای /ŋ/ دارد و g سخت تلفظ نمی‌شود."
+              ],
+              "ansIndex": 1,
+              "hint": "درس ۷ بخش تلفظ صفحه ۵۷.",
+              "solutionSteps": [
+                "پسوند -ing همیشه به‌صورت صدای تو‌دماغی /ɪŋ/ تلفظ می‌شود."
+              ],
+              "explain": "در reading، playing و fishing صدای /g/ سخت نداریم."
+            }
+          ]
+        },
+        {
+          "id": "en8_l7_wb",
+          "title": "تمرین‌های خواندن و نوشتن (Workbook pp. 41–48)",
+          "summary": "مرور فعالیت‌های کتاب کار درس ۷: تطبیق فلش‌کارت‌های سرگرمی، دسته‌بندی شهری/روستایی (C/V/VC)، فرم ثبت‌نام و نقشه ذهنی برنامه هفته.",
+          "prerequisite": "تسلط بر واژگان سرگرمی و اوقات فراغت درس ۷.",
+          "sections": [
+            {
+              "heading": "Workbook Reading (WB pp. 41–44)",
+              "pageNumber": "41–44",
+              "body": "در کتاب کار، ۶ فلش‌کارت سرگرمی (walking in the park, going shopping, horse riding, going fishing, mountain climbing, playing ping-pong) با تصاویر تطبیق داده می‌شوند، جدول علاقه‌مندی‌ها از ۱ تا ۵ پر می‌شود و فعالیت‌ها به سه دسته شهری (C)، روستایی (V) و مشترک (VC) تقسیم می‌شوند.",
+              "bookExcerpt": {
+                "sectionLabel": "نمونه دسته‌بندی فعالیت‌های اوقات فراغت (تمرین ۴ ص ۴۴)",
+                "bookPageLabel": "Workbook p. 44",
+                "tableHeaders": [
+                  "فعالیت",
+                  "دسته رایج (C / V / VC)",
+                  "ترجمه"
+                ],
+                "tableRows": [
+                  [
+                    "working in the garden",
+                    "V / VC",
+                    "کار در باغچه"
+                  ],
+                  [
+                    "horse riding",
+                    "V",
+                    "اسب‌سواری"
+                  ],
+                  [
+                    "fishing",
+                    "V / VC",
+                    "ماهیگیری"
+                  ],
+                  [
+                    "going shopping",
+                    "C / VC",
+                    "به خرید رفتن"
+                  ],
+                  [
+                    "visiting relatives",
+                    "VC",
+                    "دیدار از اقوام"
+                  ],
+                  [
+                    "browsing the Internet",
+                    "C / VC",
+                    "وب‌گردی"
+                  ],
+                  [
+                    "reading poems",
+                    "VC",
+                    "شعر خواندن"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "Workbook Writing (WB pp. 45–48)",
+              "pageNumber": "45–48",
+              "body": "در بخش نوشتاری، دانش‌آموز فرم ثبت‌نام مرکز آموزشی (Registration Form: first name, last name, father’s name, age, e-mail, phone, address, favorite class time, hobbies) را پر می‌کند، سرگرمی اعضای گروه را می‌نویسد، به سؤالات امنیتی حساب کاربری پاسخ می‌دهد و نقشه ذهنی (brainstorming) فعالیت‌های هفت روز هفته را تکمیل می‌نماید."
+            }
+          ],
+          "exercises": [
+            {
+              "id": "en8_l7_wb_e1",
+              "type": "mcq",
+              "prompt": "در فرم ثبت‌نام (Registration Form) صفحه ۴۵ کتاب کار، کدام مورد به معنی «نام خانوادگی» است؟",
+              "options": [
+                "First name",
+                "Last name",
+                "Father’s name",
+                "Home address"
+              ],
+              "acceptedAnswers": [
+                "Last name"
+              ],
+              "ansIndex": 1,
+              "hint": "در برابر First name (نام کوچک).",
+              "solutionSteps": [
+                "First name = نام، Last name = نام خانوادگی."
+              ],
+              "explain": "Last name یعنی نام خانوادگی."
+            },
+            {
+              "id": "en8_l7_wb_e2",
+              "type": "mcq",
+              "prompt": "کدام گزینه معادل انگلیسی «رفتن به ماهیگیری» است؟",
+              "options": [
+                "going shopping",
+                "going fishing",
+                "horse riding",
+                "working in the garden"
+              ],
+              "acceptedAnswers": [
+                "going fishing"
+              ],
+              "ansIndex": 1,
+              "hint": "از فلش‌کارت‌های صفحه ۴۱ کتاب کار.",
+              "solutionSteps": [
+                "fish = ماهی، fishing = ماهیگیری، going fishing = رفتن به ماهیگیری."
+              ],
+              "explain": "going fishing صحیح است."
+            },
+            {
+              "id": "en8_l7_wb_e3",
+              "type": "fill",
+              "prompt": "ترجمه انگلیسی «خواندن شعر» (از جدول ص ۴۴ کتاب کار) را بنویسید:",
+              "acceptedAnswers": [
+                "reading poems",
+                "Reading poems"
+              ],
+              "hint": "فعل reading + جمع poem.",
+              "solutionSteps": [
+                "reading = خواندن، poems = شعرها."
+              ],
+              "explain": "reading poems یعنی شعر خواندن."
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "q": "What do you do ______ your free time?",
+          "opts": [
+            "at",
+            "on",
+            "in",
+            "to"
+          ],
+          "ans": 2,
+          "explain": "عبارت ثابت: in your free time.",
+          "lessonRef": "en8_l7_sb"
+        },
+        {
+          "q": "Do you have any hobbies? — Yes, ______ tennis.",
+          "opts": [
+            "play",
+            "plays",
+            "playing",
+            "played"
+          ],
+          "ans": 2,
+          "explain": "برای نام بردن از یک سرگرمی، شکل ing‌دار فعل به کار می‌رود.",
+          "lessonRef": "en8_l7_sb"
+        },
+        {
+          "q": "He likes ______ the radio in the morning.",
+          "opts": [
+            "listening to",
+            "watching",
+            "browsing",
+            "climbing"
+          ],
+          "ans": 0,
+          "explain": "حرف اضافه listen همیشه to است: listening to the radio.",
+          "lessonRef": "en8_l7_sb"
+        },
+        {
+          "q": "Which word has the \"ou\" vowel pattern?",
+          "opts": [
+            "snow",
+            "mountain",
+            "window",
+            "yellow"
+          ],
+          "ans": 1,
+          "explain": "mountain با ترکیب ou نوشته می‌شود.",
+          "lessonRef": "en8_l7_sb"
+        },
+        {
+          "q": "In a registration form, \"First name\" means ______.",
+          "opts": [
+            "نام خانوادگی",
+            "نشانی",
+            "نام کوچک",
+            "شماره تماس"
+          ],
+          "ans": 2,
+          "explain": "First name به معنی نام کوچک است.",
+          "lessonRef": "en8_l7_wb"
+        },
+        {
+          "q": "______ is a common hobby in winter mountains.",
+          "opts": [
+            "Skiing",
+            "Swimming outside",
+            "Browsing",
+            "Shopping"
+          ],
+          "ans": 0,
+          "explain": "اسکی (skiing) سرگرمی محبوب زمستانی است.",
+          "lessonRef": "en8_l7_sb"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "short": "Review 3",
+      "title": "Review 3: Lessons 5–7 (مرور درس‌های ۵ تا ۷)",
+      "lessons": [
+        {
+          "id": "en8_rev3",
+          "title": "مرور جامع شهر، روستا، آب‌وهوا و سرگرمی‌ها (Student Book pp. 60–63)",
+          "summary": "جمع‌بندی و آزمون خودارزیابی سه درس آخر کتاب پایه هشتم (My City, My Village, My Hobbies) به همراه مرور کامل املا و تلفظ.",
+          "prerequisite": "مطالعه کامل درس‌های ۵، ۶ و ۷.",
+          "sections": [
+            {
+              "heading": "Self-Check: City, Village & Weather (درس‌های ۵ و ۶)",
+              "pageNumber": "60–61",
+              "body": "مرور کنید آیا می‌توانید یک شهر یا روستا را از نظر موقعیت، امکانات، شهرت، شغل مردم و آب‌وهوا معرفی کنید.",
+              "bullets": [
+                "موقعیت: It’s in the north / south / east / west / center of Iran.",
+                "معرفی: It’s a clean city. · It’s famous for its bridges.",
+                "وجود مکان: Is there a shrine? / Are there any old palaces?",
+                "آب‌وهوا: What’s the weather like? → It’s warm and wet / cold and snowy / hot and dry."
+              ]
+            },
+            {
+              "heading": "Self-Check: Hobbies & Pronunciation (درس ۷ و مرور سه درس)",
+              "pageNumber": "61–63",
+              "body": "بررسی کنید آیا می‌توانید سرگرمی و برنامه اوقات فراغت خود را بگویید و املا و تلفظ ترکیب‌های حروفی درس‌های ۵ تا ۷ را تشخیص دهید.",
+              "bullets": [
+                "سرگرمی‌ها: What’s your hobby? Reading. · What do you do in your free time? I usually go shopping.",
+                "مرور املا و تلفظ: th (south / they)، ph (photo)، que (mosque)، wh (where)، fl (flower)، tr (tractor)، -ing (reading)، ow (snow)، ou (mountain)."
+              ],
+              "bookExcerpt": {
+                "sectionLabel": "نقشه مرور ترکیب‌های املایی و تلفظی کل کتاب Prospect 2",
+                "bookPageLabel": "Student Book pp. 60–63",
+                "tableHeaders": [
+                  "بخش",
+                  "ترکیب‌های حروفی",
+                  "نمونه واژه‌ها"
+                ],
+                "tableRows": [
+                  [
+                    "Review 1 (L1–L2)",
+                    "ch, sh, fr, sp, br, a, e, ee, th, wh, r",
+                    "chair, shoes, Friday, week, Thursday"
+                  ],
+                  [
+                    "Review 2 (L3–L4)",
+                    "oo, ll, pl, sw, ch /k/, ea",
+                    "cook, well, play, swim, toothache, head"
+                  ],
+                  [
+                    "Review 3 (L5–L7)",
+                    "th, ph, que, wh, fl, tr, -ing, ow, ou",
+                    "south, photo, mosque, flower, tractor, reading, snow, mountain"
+                  ]
+                ]
+              }
+            }
+          ],
+          "exercises": [
+            {
+              "id": "en8_rev3_e1",
+              "type": "mcq",
+              "prompt": "کدام پرسش و پاسخ درباره شهر کاملاً منطقی و درست است؟",
+              "options": [
+                "A: What’s it famous for?  B: Its old bridges.",
+                "A: Where is it?  B: It’s very sunny.",
+                "A: What’s the weather like?  B: Yes, there is.",
+                "A: Are there any parks?  B: Playing tennis."
+              ],
+              "acceptedAnswers": [
+                "A: What’s it famous for?  B: Its old bridges."
+              ],
+              "ansIndex": 0,
+              "hint": "هر پرسش باید پاسخ متناسب با کلمه پرسشی خود بگیرد.",
+              "solutionSteps": [
+                "«به چه چیزی معروف است؟» → «پل‌های قدیمی‌اش». سایر گزینه‌ها با سؤال همخوانی ندارند."
+              ],
+              "explain": "گزینه اول تنها جفت پرسش و پاسخ درست است."
+            },
+            {
+              "id": "en8_rev3_e2",
+              "type": "mcq",
+              "prompt": "کدام واژه از نظر املا و گروه معنایی با بقیه هماهنگ نیست؟",
+              "options": [
+                "sunny",
+                "windy",
+                "cloudy",
+                "stadium"
+              ],
+              "acceptedAnswers": [
+                "stadium"
+              ],
+              "ansIndex": 3,
+              "hint": "سه کلمه صفت آب‌وهوایی هستند.",
+              "solutionSteps": [
+                "sunny، windy و cloudy مربوط به درس آب‌وهوا هستند، اما stadium مکان شهری است."
+              ],
+              "explain": "stadium گزینه ناهماهنگ است."
+            },
+            {
+              "id": "en8_rev3_e3",
+              "type": "fill",
+              "prompt": "نام فصل «پاییز» را به انگلیسی (طبق کتاب درسی Prospect 2) بنویسید:",
+              "acceptedAnswers": [
+                "fall",
+                "Fall",
+                "autumn",
+                "Autumn"
+              ],
+              "hint": "در کتاب درسی بیشتر شکل ۴ حرفی آن استفاده می‌شود.",
+              "solutionSteps": [
+                "فصل‌های سال در کتاب: spring, summer, fall, winter."
+              ],
+              "explain": "fall (و همچنین autumn) به معنی پاییز است."
+            },
+            {
+              "id": "en8_rev3_e4",
+              "type": "mcq",
+              "prompt": "A: What do you like to do in your free time?  B: ______",
+              "options": [
+                "It’s in the north of Iran.",
+                "I like reading magazines.",
+                "There is a bridge.",
+                "It’s hot and dry."
+              ],
+              "acceptedAnswers": [
+                "I like reading magazines."
+              ],
+              "ansIndex": 1,
+              "hint": "پاسخ باید یک فعالیت اوقات فراغت را معرفی کند.",
+              "solutionSteps": [
+                "I like + V-ing مناسب‌ترین پاسخ برای پرسش اوقات فراغت است."
+              ],
+              "explain": "I like reading magazines پاسخ درست است."
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Are there ______ old bridges in your town?",
+          "opts": [
+            "a",
+            "an",
+            "any",
+            "is"
+          ],
+          "ans": 2,
+          "explain": "در جملات پرسشی و جمع، از any استفاده می‌کنیم.",
+          "lessonRef": "en8_rev3"
+        },
+        {
+          "q": "In which word does \"ph\" make the /f/ sound?",
+          "opts": [
+            "elephant",
+            "where",
+            "flower",
+            "mosque"
+          ],
+          "ans": 0,
+          "explain": "در elephant ترکیب ph صدای /f/ دارد.",
+          "lessonRef": "en8_rev3"
+        },
+        {
+          "q": "What’s the weather like in summer? — It’s ______.",
+          "opts": [
+            "hot and sunny",
+            "cold and snowy",
+            "icy and wet",
+            "reading"
+          ],
+          "ans": 0,
+          "explain": "تابستان معمولاً گرم و آفتابی است.",
+          "lessonRef": "en8_rev3"
+        },
+        {
+          "q": "What’s your hobby? — ______ in the park.",
+          "opts": [
+            "Walking",
+            "Walks",
+            "Walked",
+            "Bridge"
+          ],
+          "ans": 0,
+          "explain": "پاسخ سرگرمی با فعل ing‌دار (Walking) بیان می‌شود.",
+          "lessonRef": "en8_rev3"
+        },
+        {
+          "q": "Farmers live in a ______ and work on farms.",
+          "opts": [
+            "metro",
+            "village",
+            "airport",
+            "museum"
+          ],
+          "ans": 1,
+          "explain": "کشاورزان در روستا (village) زندگی و کار می‌کنند.",
+          "lessonRef": "en8_rev3"
+        }
+      ]
+    }
+  ]
+}

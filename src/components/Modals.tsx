@@ -83,10 +83,12 @@ export async function triggerOfflineHtmlDownload(options?: {
 
   try {
     const res = await fetch(cacheBustTarget, { cache: 'no-store' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const text = await res.text();
-    if (text.includes('/src/main.tsx') || text.length < 50000) {
-      throw new Error('فایل آفلاین آماده نیست');
+    const isUnbundledDevHtml = /<script[^>]+src=["']\/?src\/main\.tsx(?:\?[^"']*)?["'][^>]*>/i.test(text);
+    const hasRootContainer = /id=["']root["']/i.test(text);
+    if (isUnbundledDevHtml || !hasRootContainer || text.length < 50000) {
+      throw new Error('INVALID_OFFLINE_HTML');
     }
     const finalHtml = injectEmbeddedStateIntoOfflineHtml(text, backupBundle);
     const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
@@ -104,7 +106,14 @@ export async function triggerOfflineHtmlDownload(options?: {
         ? 'نسخه جدید فایل آفلاین از اینترنت دریافت شد و تمام دروس، نمرات و پروفایل قبلی شما داخل آن ذخیره گردید.'
         : 'فایل تک‌فایلی آماده آفلاین (amoozeshyar-offline.html) همراه با اطلاعات شما دانلود شد.',
     };
-  } catch {
+  } catch (err) {
+    const errMsg = err instanceof Error ? err.message : '';
+    if (errMsg === 'INVALID_OFFLINE_HTML') {
+      return {
+        ok: false,
+        msg: 'فایل آفلاین دریافت‌شده معتبر یا آماده نیست.',
+      };
+    }
     return {
       ok: false,
       msg: sourceUrl
@@ -183,7 +192,7 @@ export function FormulasModal({
         <div className="space-y-3">
           {customFormulas!.map((grp, gi) => (
             <RuleBox key={gi}>
-              <strong>{grp.title}</strong>
+              <strong><BidiText text={grp.title} /></strong>
               <ul className="list-disc pr-5 mt-1.5 space-y-1 text-sm">
                 {grp.items.map((it, ii) => (
                   <li key={ii}>

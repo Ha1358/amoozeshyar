@@ -306,6 +306,18 @@ export const BUILTIN_COURSE_CATALOG: CatalogCourseEntry[] = [
     url: 'https://ha1358.github.io/amoozeshyar/courses/science8.json',
   },
   {
+    id: 'english_grade8_prospect2',
+    title: 'زبان انگلیسی پایه هشتم (Prospect 2)',
+    subtitle: 'کد کتاب دانش‌آموز ۸۱۰ و کتاب کار ۸۱۱ (چاپ ۱۴۰۵-۱۴۰۶) · ۷ درس اصلی + ۳ مرور کامل با الگوهای مکالمه، املا و تلفظ، واژگان مصور، تمرین‌های هم‌سطح کتاب کار و آزمون پایان فصل',
+    version: '1.0.0',
+    category: 'english',
+    isExtracurricular: false,
+    educationLevels: ['middle'],
+    grades: ['پایه هشتم'],
+    localPath: 'courses/english8.json',
+    url: 'https://ha1358.github.io/amoozeshyar/courses/english8.json',
+  },
+  {
     id: 'math_grade10_riazi1',
     title: 'ریاضی ۱ — پایه دهم (نظری)',
     subtitle: 'رشته‌های ریاضی و فیزیک و علوم تجربی · ۷ فصل کامل (۲۳ درس) همراه با درسنامه جامع، فرمول‌ها، تمرین‌های چندسری و آزمون فصل',

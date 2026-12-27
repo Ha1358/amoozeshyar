@@ -1681,7 +1681,7 @@ export function CustomSubjectModule({
                   <div className="px-4 sm:px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
                     <div className="min-w-0 space-y-0.5">
                       <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-slate-100">
-                        {formatChapterTitle(c)}
+                        <BidiText text={formatChapterTitle(c)} />
                       </h3>
                       <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 tabular-nums flex flex-wrap items-center gap-2">
                         <span>

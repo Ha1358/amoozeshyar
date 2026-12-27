@@ -471,7 +471,7 @@ export function CustomMultiChapterQuiz({
       <div className="mt-4 space-y-4">
         {/* Final Score Card */}
         <div className="p-5 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white space-y-3 text-center">
-          <div className="text-xs text-slate-300 font-semibold">{summarySheet.chapterTitle}</div>
+          <div className="text-xs text-slate-300 font-semibold"><BidiText text={summarySheet.chapterTitle} /></div>
           <div className="text-base sm:text-xl font-extrabold tabular-nums">
             نمره نهایی: {toPersianDigits(summarySheet.grade20)} از ۲۰ ({toPersianDigits(summarySheet.pct)}٪)
           </div>
@@ -774,7 +774,7 @@ export function CustomMultiChapterQuiz({
                   </span>
                   <div className="min-w-0 space-y-0.5">
                     <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 leading-snug line-clamp-2">
-                      {formatChapterHeading(ch)}
+                      <BidiText text={formatChapterHeading(ch)} />
                     </div>
                     <div className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
                       {availableCount > 0
@@ -945,7 +945,7 @@ export function CustomMultiChapterQuiz({
                         : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400'
                     }`}
                   >
-                    <div>{sh.chapterTitle}</div>
+                    <div><BidiText text={sh.chapterTitle} /></div>
                     <div className="text-[11px] opacity-85">
                       نمره {toPersianDigits(sh.grade20)} از ۲۰ ({toPersianDigits(sh.score)}/{toPersianDigits(sh.total)}) ·{' '}
                       {dateLabel}
